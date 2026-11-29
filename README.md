@@ -6,6 +6,10 @@ Fight Invaders 3D revisite le classique *Space Invaders* avec une esthétique sy
 rendu 3D procédural, musique chiptune et effets sonores synthétisés à la volée — sans aucune
 requête réseau, sans serveur, sans compte.
 
+![Fight Invaders 3D — le niveau 6 et son boss crab](screenshots/gameplay.png)
+
+*Le niveau 6 et son boss, dans l'application Electron.*
+
 ## Lancer le jeu
 
 Ouvrir `index.html` dans un navigateur moderne (Chrome, Firefox, Edge, Safari), en double-cliquant
