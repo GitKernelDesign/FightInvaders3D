@@ -41,7 +41,6 @@ APPIMAGE_EXTRACT_AND_RUN=1 ./FightInvaders3D-1.1.1-x86_64.AppImage
 - **Tableau des scores local** (top 5) conservé dans le `localStorage`.
 - **Responsive** : clavier sur ordinateur ; sur mobile, glissement du doigt, bouton `FIRE` et
   **bouton pause** en bas à gauche de l'écran.
-- **Code secret** : taper `taito` sur l'écran titre pour choisir son niveau de départ.
 - **Application de bureau** : AppImage Electron, icône applicative et `F11` pour le plein écran.
 
 ## Contrôles
