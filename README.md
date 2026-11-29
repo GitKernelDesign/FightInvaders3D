@@ -1,6 +1,6 @@
 # Fight Invaders 3D
 
-**Version 1.0.0** · Un jeu d'arcade rétro en 3D, dans **un seul fichier HTML**, 100 % hors ligne.
+**Version 1.1.1** · Un jeu d'arcade rétro en 3D, dans **un seul fichier HTML**, 100 % hors ligne.
 
 Fight Invaders 3D revisite le classique *Space Invaders* avec une esthétique synthwave néon :
 rendu 3D procédural, musique chiptune et effets sonores synthétisés à la volée — sans aucune
@@ -10,22 +10,39 @@ requête réseau, sans serveur, sans compte.
 
 *Le niveau 6 et son boss, dans l'application Electron.*
 
-## Lancer le jeu
+## Télécharger
 
-Ouvrir `index.html` dans un navigateur moderne (Chrome, Firefox, Edge, Safari), en double-cliquant
-le fichier ou via `file://`. Rien à installer, rien à compiler.
+**Application de bureau (Linux x86_64)** — [dernière release](https://github.com/GitKernelDesign/FightInvaders3D/releases/latest)
+
+AppImage autonome : Electron et Chromium sont embarqués, rien à installer sur la machine.
+
+```bash
+chmod +x FightInvaders3D-1.1.1-x86_64.AppImage
+./FightInvaders3D-1.1.1-x86_64.AppImage
+```
+
+Sur une distribution sans `libfuse2` (Ubuntu 22.04 et suivants) :
+
+```bash
+APPIMAGE_EXTRACT_AND_RUN=1 ./FightInvaders3D-1.1.1-x86_64.AppImage
+```
+
+**Dans le navigateur** — rien à télécharger : ouvrir `index.html` dans un navigateur moderne
+(Chrome, Firefox, Edge, Safari), en double-cliquant le fichier ou via `file://`.
 
 ## Fonctionnalités
 
 - **Un seul fichier** : tout est embarqué (moteur 3D, police, icône, sons). Aucun asset externe.
 - **Aucune requête réseau** : la page est verrouillée par une CSP stricte
-  (`default-src 'none'`), seules les ressources `data:` internes sont autorisées.
+  (`default-src 'none'`, `connect-src 'none'`), seules les ressources `data:` internes sont autorisées.
 - **3D procédurale** : géométrie et animations générées au chargement, pas de modèle ni de texture.
 - **Audio synthétisé** : musique chiptune et SFX générés par la Web Audio API.
-- **6 niveaux** progressifs, un **boss** au niveau final.
+- **12 niveaux** : un **boss** au niveau 6, des niveaux *rush* du 7 au 11, un **boss final** au niveau 12.
 - **Tableau des scores local** (top 5) conservé dans le `localStorage`.
-- **Responsive** : clavier sur ordinateur, bouton `FIRE` et zone tactile sur mobile.
+- **Responsive** : clavier sur ordinateur ; sur mobile, glissement du doigt, bouton `FIRE` et
+  **bouton pause** en bas à gauche de l'écran.
 - **Code secret** : taper `taito` sur l'écran titre pour choisir son niveau de départ.
+- **Application de bureau** : AppImage Electron, icône applicative et `F11` pour le plein écran.
 
 ## Contrôles
 
@@ -33,27 +50,35 @@ le fichier ou via `file://`. Rien à installer, rien à compiler.
 | --- | --- | --- |
 | Déplacer | `←` `→` ou `A` `D` | glisser le doigt horizontalement |
 | Tirer | `Espace` | bouton `FIRE` |
-| Pause | `P` | — |
+| Pause | `P` | bouton pause, en bas à gauche |
+| Reprendre | `P` | toucher l'écran |
+| Recommencer | `R` | — |
 | Son on/off | `M` | bouton `♪` |
+| Abandonner la partie (en pause) | `Échap` | bouton `MAIN MENU` |
+| Plein écran (application de bureau) | `F11` | — |
 
 ## Structure du dépôt
 
 ```
 index.html            # le jeu complet (moteur 3D, audio, UI)
 fightInvaders3D.svg   # icône du jeu (source du favicon embarqué)
+screenshots/          # captures utilisées dans ce README
 LICENSE               # GNU GPL v3.0
 README.md
 ```
 
 ## Version
 
-`1.0.0` — première version stable. La version est aussi déclarée dans `index.html`
-(`<meta name="version" content="1.0.0" />`) et affichée sur l'écran titre.
+`1.1.1` — bouton pause tactile, correctif du bouton `FIRE` après une reprise, annonce des vies
+gagnées sur sa propre ligne, titres de menu qui ne débordent plus sur petit écran. Première
+distribution sous forme d'AppImage. La version est aussi déclarée dans `index.html`
+(`<meta name="version" content="1.1.1" />`) et affichée sur l'écran titre.
 
 ## Crédits
 
 - **three.js r128** — MIT, embarqué dans `index.html`.
 - **Press Start 2P** — SIL Open Font License 1.1, police embarquée en `data:` URI.
+- **Electron** — MIT, embarqué dans l'AppImage de bureau.
 
 ## Licence
 
