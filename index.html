@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  Fight Invaders 3D v1.1.0 — vintage neon arcade in a single HTML file
+  Fight Invaders 3D v1.1.1 — vintage neon arcade in a single HTML file
   Copyright (C) 2026 GitKernelDesign
 
   This program is free software: you can redistribute it and/or modify it under
@@ -12,7 +12,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
-<meta name="version" content="1.1.0" />
+<meta name="version" content="1.1.1" />
 <meta name="description" content="Fight Invaders 3D — a vintage retro arcade game in a single HTML file. Procedural 3D, synthwave aesthetics, synthesized chiptune music and SFX." />
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImxpbmVhci1ncmFkaWVudC0xIiB4MT0iMTIuODYzIiB5MT0iOC4yNzEiIHgyPSIxMi44NjMiIHkyPSIxNy4xMDEiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjYjFhMDc0Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzdkNDM1ZSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHRpdGxlPmZpZ2h0SW52YWRlcnMzRC5zdmc8L3RpdGxlPgogIDxnIGlkPSJMYXllcl8xIiBkYXRhLW5hbWU9IkxheWVyIDEiPgogICAgPHBhdGggZD0iTTUgMCBMMTkgMCBDMjEuNzYxIDAgMjQgMi4yMzkgMjQgNSBMMjQgMTkgQzI0IDIxLjc2MSAyMS43NjEgMjQgMTkgMjQgTDUgMjQgQzIuMjM5IDI0IDAgMjEuNzYxIDAgMTkgTDAgNSBDMCAyLjIzOSAyLjIzOSAwIDUgMCBaIiBmaWxsPSIjMGQwZTIyIi8+CiAgICA8cGF0aCBkPSJNMy40OTcgMTMuNDY1IEMyLjUxMSA4LjMzOSA2LjIxNiAzLjIyIDEyIDMuMjIgQzE3Ljc4NCAzLjIyIDIxLjQ4OSA4LjMzOSAyMC41MDMgMTMuNDY1IFogTTMuODI0IDE0LjY4NCBDMy43MjMgMTQuMzkzIDMuNjM2IDE0LjA5NCAzLjU2NCAxMy43ODUgTDIwLjQzNiAxMy43ODUgQzIwLjM2NCAxNC4wOTQgMjAuMjc3IDE0LjM5MyAyMC4xNzYgMTQuNjg0IFogTTQuNjc5IDE2LjQ1IEM0LjQ3IDE2LjEyMSA0LjI4MSAxNS43NzQgNC4xMTYgMTUuNDEgTDE5Ljg4NCAxNS40MSBDMTkuNzE5IDE1Ljc3NCAxOS41MyAxNi4xMjEgMTkuMzIxIDE2LjQ1IFogTTYuMDk4IDE4LjE1MyBDNS43OTggMTcuODc0IDUuNTE1IDE3LjU3MyA1LjI1NCAxNy4yNSBMMTguNzQ2IDE3LjI1IEMxOC40ODUgMTcuNTczIDE4LjIwMiAxNy44NzQgMTcuOTAyIDE4LjE1MyBaIE04LjYzMyAxOS43ODkgQzguMDYxIDE5LjU0OCA3LjUxNiAxOS4yNDUgNy4wMDkgMTguODg5IEwxNi45OTEgMTguODg5IEMxNi40ODQgMTkuMjQ1IDE1LjkzOSAxOS41NDggMTUuMzY3IDE5Ljc4OSBaIiBmaWxsPSJ1cmwoI2xpbmVhci1ncmFkaWVudC0xKSIvPgogICAgPGc+CiAgICAgIDxwYXRoIGQ9Ik05Ljc0IDEwLjgwOSBMMTQuMjYgMTAuODA5IEMxNC4zOCAxMC44MDkgMTQuNDc4IDEwLjkwNyAxNC40NzggMTEuMDI3IEwxNC40NzggMTIuNzcyIEMxNC40NzggMTIuODkyIDE0LjM4IDEyLjk5IDE0LjI2IDEyLjk5IEw5Ljc0IDEyLjk5IEM5LjYyIDEyLjk5IDkuNTIyIDEyLjg5MiA5LjUyMiAxMi43NzIgTDkuNTIyIDExLjAyNyBDOS41MjIgMTAuOTA3IDkuNjIgMTAuODA5IDkuNzQgMTAuODA5IFoiIGZpbGw9IiMwZDBlMjIiLz4KICAgICAgPHBhdGggZD0iTTExLjc4MSA3LjMyIEwxMi4yMTkgNy4zMiBDMTIuMjY2IDcuMzIgMTIuMzA0IDcuMzU4IDEyLjMwNCA3LjQwNSBMMTIuMzA0IDExLjMyIEMxMi4zMDQgMTEuMzY3IDEyLjI2NiAxMS40MDUgMTIuMjE5IDExLjQwNSBMMTEuNzgxIDExLjQwNSBDMTEuNzM0IDExLjQwNSAxMS42OTYgMTEuMzY3IDExLjY5NiAxMS4zMiBMMTEuNjk2IDcuNDA1IEMxMS42OTYgNy4zNTggMTEuNzM0IDcuMzIgMTEuNzgxIDcuMzIgWiIgZmlsbD0iIzBkMGUyMiIvPgogICAgICA8cGF0aCBkPSJNMTAuOTAyIDkuMzYzIEwxMy4wOTggOS4zNjMgQzEzLjE5NiA5LjM2MyAxMy4yNzUgOS40NDIgMTMuMjc1IDkuNTM5IEwxMy4yNzUgMTEuNzIzIEMxMy4yNzUgMTEuODIgMTMuMTk2IDExLjkgMTMuMDk4IDExLjkgTDEwLjkwMiAxMS45IEMxMC44MDQgMTEuOSAxMC43MjUgMTEuODIgMTAuNzI1IDExLjcyMyBMMTAuNzI1IDkuNTM5IEMxMC43MjUgOS40NDIgMTAuODA0IDkuMzYzIDEwLjkwMiA5LjM2MyBaIiBmaWxsPSIjMGQwZTIyIi8+CiAgICAgIDxwYXRoIGQ9Ik00LjQ2MSAxMiBMMTkuNTM5IDEyIEMxOS41ODMgMTIgMTkuNjE4IDEyLjAzNiAxOS42MTggMTIuMDc5IEwxOS42MTggMTIuNTA4IEMxOS42MTggMTIuNTUxIDE5LjU4MyAxMi41ODcgMTkuNTM5IDEyLjU4NyBMNC40NjEgMTIuNTg3IEM0LjQxNyAxMi41ODcgNC4zODIgMTIuNTUxIDQuMzgyIDEyLjUwOCBMNC4zODIgMTIuMDc5IEM0LjM4MiAxMi4wMzYgNC40MTcgMTIgNC40NjEgMTIgWiIgZmlsbD0iIzBkMGUyMiIvPgogICAgICA8cGF0aCBkPSJNNy45NDggMTEuMTY3IEwxNi4wNTIgMTEuMTY3IEMxNi4wNzYgMTEuMTY3IDE2LjA5NCAxMS4xODYgMTYuMDk0IDExLjIwOSBMMTYuMDk0IDExLjQ0IEMxNi4wOTQgMTEuNDYzIDE2LjA3NiAxMS40ODIgMTYuMDUyIDExLjQ4MiBMNy45NDggMTEuNDgyIEM3LjkyNCAxMS40ODIgNy45MDYgMTEuNDYzIDcuOTA2IDExLjQ0IEw3LjkwNiAxMS4yMDkgQzcuOTA2IDExLjE4NiA3LjkyNCAxMS4xNjcgNy45NDggMTEuMTY3IFoiIGZpbGw9IiMwZDBlMjIiLz4KICAgIDwvZz4KICA8L2c+Cjwvc3ZnPgo=" />
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'" />
@@ -131,11 +131,20 @@
   }
   .ov-icon { display:block; width:clamp(56px,13vw,88px); height:auto; margin:0 auto 12px;
     filter:drop-shadow(0 0 10px rgba(255,47,214,.85)) drop-shadow(0 0 26px rgba(125,249,255,.45)); }
+  /* Titles wrap instead of running past the panel: "HEARTS RESTORED x3" and
+     "PROF. CRABTNIK DESTROYED!" are sentences, not single words, and the panel
+     clips whatever sticks out (it is a scroll container). Short titles still
+     render on one line, so the arcade look is unchanged. */
   .ov-title { margin:0 0 8px; font-size:clamp(11px,2.6vw,22px); line-height:1.25; letter-spacing:.04em;
-    white-space:nowrap; max-width:100%; color:var(--yellow);
+    white-space:normal; overflow-wrap:break-word; text-wrap:balance;
+    max-width:100%; color:var(--yellow);
     text-shadow:0 0 9px #ffae00, 0 0 26px rgba(255,158,60,.5), 3px 3px 0 #c2185b; }
   @media (max-width:430px) { .ov-title { font-size:10px; letter-spacing:.02em; text-shadow:0 0 7px #ffae00, 2px 2px 0 #c2185b; } }
   .ov-sub { margin:0 0 18px; font-size:clamp(8px,1.6vw,12px); color:var(--cyan); letter-spacing:.3em; text-shadow:0 0 10px #39c7ff; }
+  /* level-clear banner, second line: the hearts notice gets its own line under
+     the headline, in the same green as the LIVES counter it announces (the
+     wording no longer has to rely on where the line happens to wrap). */
+  .ov-sub-lives { color:var(--green); letter-spacing:.16em; text-shadow:0 0 10px rgba(87,242,155,.8); }
   .ov-score { margin:0 0 18px; font-size:clamp(10px,1.9vw,14px); color:#e8f6ff; line-height:2; text-shadow:0 0 8px rgba(125,249,255,.6); }
   .ov-text { margin:0 0 18px; font-size:clamp(9px,1.9vw,13px); color:#fff; letter-spacing:.12em; text-shadow:0 0 10px #7df9ff; animation:blink 1.1s steps(2) infinite; }
   .ov-hint { margin:16px 0 0; font-size:clamp(7px,1.4vw,9px); color:#9db4d8; letter-spacing:.1em; line-height:2; }
@@ -200,6 +209,21 @@
     touch-action:none; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none;
   }
   #fireBtn:active { transform:scale(.93); filter:brightness(1.25); }
+  #pauseBtn {
+    position:absolute; left:20px; bottom:24px; width:clamp(54px,15vw,70px); height:clamp(54px,15vw,70px);
+    border-radius:50%; pointer-events:auto; padding:0; display:flex; align-items:center; justify-content:center;
+    font-family:inherit; color:#fff; background:radial-gradient(circle at 35% 30%, #59e6ff, #0b5f8f 72%);
+    border:3px solid var(--cyan); box-shadow:0 0 20px rgba(125,249,255,.65);
+    touch-action:none; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none;
+  }
+  /* Pause glyph drawn with CSS: identical on every device, no font dependency. */
+  #pauseBtn::before {
+    content:''; width:.72em; height:1em; font-size:clamp(15px,4.2vw,19px);
+    background:linear-gradient(to right, #fff 0 34%, transparent 34% 66%, #fff 66% 100%);
+    filter:drop-shadow(0 0 3px rgba(255,255,255,.95));
+  }
+  #pauseBtn:active { transform:scale(.93); filter:brightness(1.25); }
+  #pauseBtn.hidden { display:none; }
   @media (pointer:coarse) { #touchUI { display:block; } }
 
   #loadMsg { position:absolute; inset:0; z-index:40; display:flex; align-items:center; justify-content:center;
@@ -231,6 +255,7 @@
   </div>
 
   <div id="touchUI">
+    <button id="pauseBtn" class="hidden" aria-label="Pause"></button>
     <button id="fireBtn" aria-label="Fire">FIRE</button>
   </div>
 
@@ -255,7 +280,7 @@
       <!-- hidden cheat: type "taito" on the title screen to pick a starting level -->
       <div id="levelPick" class="hidden"></div>
       <p id="ovHint" class="ov-hint"><span class="keys">← → / A·D</span> MOVE &nbsp;·&nbsp; <span class="keys">SPACE</span> FIRE &nbsp;·&nbsp; <span class="keys">P</span> PAUSE &nbsp;·&nbsp; <span class="keys">M</span> SOUND</p>
-      <p id="ovVersion" class="ov-version">v1.1.0</p>
+      <p id="ovVersion" class="ov-version">v1.1.1</p>
     </div>
   </div>
 
@@ -1559,6 +1584,7 @@
   var ovHint = document.getElementById('ovHint');
   var scoreBoard = document.getElementById('scoreBoard');
   var scoreBody = document.getElementById('scoreBody');
+  var pauseBtn = document.getElementById('pauseBtn');
 
   function pad6(n) { return String(Math.max(0, Math.floor(Number(n) || 0))).padStart(6, '0'); }
 
@@ -1673,6 +1699,7 @@
     ovBtn2.style.display = 'none';
     ovHint.style.display = '';
     levelPick.classList.add('hidden');
+    ovSub.classList.remove('ov-sub-lives');
     var boardOn = (kind === 'title' || kind === 'over' || kind === 'win');
     scoreBoard.classList.toggle('hidden', !boardOn);
     if (boardOn) renderScoreboard();
@@ -1719,7 +1746,8 @@
       syncLevelSel();
     } else if (kind === 'levelup') {
       ovTitle.textContent = data.text || 'LEVEL CLEARED!';
-      ovSub.textContent = '';
+      ovSub.textContent = data.sub || '';
+      ovSub.classList.toggle('ov-sub-lives', !!data.sub);
       ovText.textContent = '';
       ovScore.textContent = '';
       ovBtn.classList.add('hidden');
@@ -1727,10 +1755,26 @@
       overlay.style.pointerEvents = 'none';
       overlay.style.cursor = 'default';
     }
+    syncPauseBtn();
   }
 
   function hideOverlay() {
     overlay.classList.add('hidden');
+    /* showOverlay() writes these inline, and an inline value outranks the
+       `.overlay.hidden { pointer-events:none }` rule. Left in place, the faded
+       overlay kept catching every tap: after a pause/resume the invisible panel
+       sat on top of the touch layer (z-index 30 > 22) and swallowed each FIRE
+       press, so the button looked dead. Clearing them hands the hits back to
+       the canvas and the touch buttons. */
+    overlay.style.pointerEvents = '';
+    overlay.style.cursor = '';
+  }
+
+  /* ---------- touch pause button (bottom-left), live runs only ----------
+     Pausing is only meaningful while the ship is in play; on every other screen
+     the overlay already carries the action (START / RESUME / RETRY / MAIN MENU). */
+  function syncPauseBtn() {
+    pauseBtn.classList.toggle('hidden', game.state !== 'playing');
   }
 
   /* ---------- flow ---------- */
@@ -1755,6 +1799,7 @@
     startMusic();
     SFX.start();
     updateHUD();
+    syncPauseBtn();
   }
 
   function togglePause() {
@@ -1769,6 +1814,7 @@
       hideOverlay();
       game.state = 'playing';
     }
+    syncPauseBtn();
   }
 
   function gameOver() {
@@ -1823,7 +1869,7 @@
       game.score += 5000;
       game.lives = 3;   // the crew is rallied up once the boss is down
       SFX.levelUp();
-      showOverlay('levelup', { text: 'BOSS CRAB DESTROYED! — HEARTS RESTORED x3' });
+      showOverlay('levelup', { text: 'BOSS CRAB DESTROYED!', sub: 'HEARTS RESTORED x3' });
     } else if (game.level === FINAL_BOSS_LEVEL) {
       game.score += 8000;
       SFX.levelUp();
@@ -1856,6 +1902,7 @@
       game.state = 'playing';
       hideOverlay();
       updateHUD();
+      syncPauseBtn();
     }
   }
 
@@ -3095,6 +3142,14 @@
       muteBtn.textContent = '♪ SOUND ON';
     }
   } catch (e) {}
+
+  /* touch pause button (bottom-left) — click covers finger, mouse and pen alike;
+     the page-wide contextmenu/selectstart blockers already take care of the
+     long-press loupe FIRE has to fight explicitly. */
+  pauseBtn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    togglePause();
+  });
 
   var fireBtn = document.getElementById('fireBtn');
   fireBtn.addEventListener('pointerdown', function (e) {
