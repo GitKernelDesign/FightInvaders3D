@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  Fight Invaders 3D v1.0.0 — vintage neon arcade in a single HTML file
+  Fight Invaders 3D v1.1.0 — vintage neon arcade in a single HTML file
   Copyright (C) 2026 GitKernelDesign
 
   This program is free software: you can redistribute it and/or modify it under
@@ -12,7 +12,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
-<meta name="version" content="1.0.0" />
+<meta name="version" content="1.1.0" />
 <meta name="description" content="Fight Invaders 3D — a vintage retro arcade game in a single HTML file. Procedural 3D, synthwave aesthetics, synthesized chiptune music and SFX." />
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImxpbmVhci1ncmFkaWVudC0xIiB4MT0iMTIuODYzIiB5MT0iOC4yNzEiIHgyPSIxMi44NjMiIHkyPSIxNy4xMDEiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjYjFhMDc0Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzdkNDM1ZSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHRpdGxlPmZpZ2h0SW52YWRlcnMzRC5zdmc8L3RpdGxlPgogIDxnIGlkPSJMYXllcl8xIiBkYXRhLW5hbWU9IkxheWVyIDEiPgogICAgPHBhdGggZD0iTTUgMCBMMTkgMCBDMjEuNzYxIDAgMjQgMi4yMzkgMjQgNSBMMjQgMTkgQzI0IDIxLjc2MSAyMS43NjEgMjQgMTkgMjQgTDUgMjQgQzIuMjM5IDI0IDAgMjEuNzYxIDAgMTkgTDAgNSBDMCAyLjIzOSAyLjIzOSAwIDUgMCBaIiBmaWxsPSIjMGQwZTIyIi8+CiAgICA8cGF0aCBkPSJNMy40OTcgMTMuNDY1IEMyLjUxMSA4LjMzOSA2LjIxNiAzLjIyIDEyIDMuMjIgQzE3Ljc4NCAzLjIyIDIxLjQ4OSA4LjMzOSAyMC41MDMgMTMuNDY1IFogTTMuODI0IDE0LjY4NCBDMy43MjMgMTQuMzkzIDMuNjM2IDE0LjA5NCAzLjU2NCAxMy43ODUgTDIwLjQzNiAxMy43ODUgQzIwLjM2NCAxNC4wOTQgMjAuMjc3IDE0LjM5MyAyMC4xNzYgMTQuNjg0IFogTTQuNjc5IDE2LjQ1IEM0LjQ3IDE2LjEyMSA0LjI4MSAxNS43NzQgNC4xMTYgMTUuNDEgTDE5Ljg4NCAxNS40MSBDMTkuNzE5IDE1Ljc3NCAxOS41MyAxNi4xMjEgMTkuMzIxIDE2LjQ1IFogTTYuMDk4IDE4LjE1MyBDNS43OTggMTcuODc0IDUuNTE1IDE3LjU3MyA1LjI1NCAxNy4yNSBMMTguNzQ2IDE3LjI1IEMxOC40ODUgMTcuNTczIDE4LjIwMiAxNy44NzQgMTcuOTAyIDE4LjE1MyBaIE04LjYzMyAxOS43ODkgQzguMDYxIDE5LjU0OCA3LjUxNiAxOS4yNDUgNy4wMDkgMTguODg5IEwxNi45OTEgMTguODg5IEMxNi40ODQgMTkuMjQ1IDE1LjkzOSAxOS41NDggMTUuMzY3IDE5Ljc4OSBaIiBmaWxsPSJ1cmwoI2xpbmVhci1ncmFkaWVudC0xKSIvPgogICAgPGc+CiAgICAgIDxwYXRoIGQ9Ik05Ljc0IDEwLjgwOSBMMTQuMjYgMTAuODA5IEMxNC4zOCAxMC44MDkgMTQuNDc4IDEwLjkwNyAxNC40NzggMTEuMDI3IEwxNC40NzggMTIuNzcyIEMxNC40NzggMTIuODkyIDE0LjM4IDEyLjk5IDE0LjI2IDEyLjk5IEw5Ljc0IDEyLjk5IEM5LjYyIDEyLjk5IDkuNTIyIDEyLjg5MiA5LjUyMiAxMi43NzIgTDkuNTIyIDExLjAyNyBDOS41MjIgMTAuOTA3IDkuNjIgMTAuODA5IDkuNzQgMTAuODA5IFoiIGZpbGw9IiMwZDBlMjIiLz4KICAgICAgPHBhdGggZD0iTTExLjc4MSA3LjMyIEwxMi4yMTkgNy4zMiBDMTIuMjY2IDcuMzIgMTIuMzA0IDcuMzU4IDEyLjMwNCA3LjQwNSBMMTIuMzA0IDExLjMyIEMxMi4zMDQgMTEuMzY3IDEyLjI2NiAxMS40MDUgMTIuMjE5IDExLjQwNSBMMTEuNzgxIDExLjQwNSBDMTEuNzM0IDExLjQwNSAxMS42OTYgMTEuMzY3IDExLjY5NiAxMS4zMiBMMTEuNjk2IDcuNDA1IEMxMS42OTYgNy4zNTggMTEuNzM0IDcuMzIgMTEuNzgxIDcuMzIgWiIgZmlsbD0iIzBkMGUyMiIvPgogICAgICA8cGF0aCBkPSJNMTAuOTAyIDkuMzYzIEwxMy4wOTggOS4zNjMgQzEzLjE5NiA5LjM2MyAxMy4yNzUgOS40NDIgMTMuMjc1IDkuNTM5IEwxMy4yNzUgMTEuNzIzIEMxMy4yNzUgMTEuODIgMTMuMTk2IDExLjkgMTMuMDk4IDExLjkgTDEwLjkwMiAxMS45IEMxMC44MDQgMTEuOSAxMC43MjUgMTEuODIgMTAuNzI1IDExLjcyMyBMMTAuNzI1IDkuNTM5IEMxMC43MjUgOS40NDIgMTAuODA0IDkuMzYzIDEwLjkwMiA5LjM2MyBaIiBmaWxsPSIjMGQwZTIyIi8+CiAgICAgIDxwYXRoIGQ9Ik00LjQ2MSAxMiBMMTkuNTM5IDEyIEMxOS41ODMgMTIgMTkuNjE4IDEyLjAzNiAxOS42MTggMTIuMDc5IEwxOS42MTggMTIuNTA4IEMxOS42MTggMTIuNTUxIDE5LjU4MyAxMi41ODcgMTkuNTM5IDEyLjU4NyBMNC40NjEgMTIuNTg3IEM0LjQxNyAxMi41ODcgNC4zODIgMTIuNTUxIDQuMzgyIDEyLjUwOCBMNC4zODIgMTIuMDc5IEM0LjM4MiAxMi4wMzYgNC40MTcgMTIgNC40NjEgMTIgWiIgZmlsbD0iIzBkMGUyMiIvPgogICAgICA8cGF0aCBkPSJNNy45NDggMTEuMTY3IEwxNi4wNTIgMTEuMTY3IEMxNi4wNzYgMTEuMTY3IDE2LjA5NCAxMS4xODYgMTYuMDk0IDExLjIwOSBMMTYuMDk0IDExLjQ0IEMxNi4wOTQgMTEuNDYzIDE2LjA3NiAxMS40ODIgMTYuMDUyIDExLjQ4MiBMNy45NDggMTEuNDgyIEM3LjkyNCAxMS40ODIgNy45MDYgMTEuNDYzIDcuOTA2IDExLjQ0IEw3LjkwNiAxMS4yMDkgQzcuOTA2IDExLjE4NiA3LjkyNCAxMS4xNjcgNy45NDggMTEuMTY3IFoiIGZpbGw9IiMwZDBlMjIiLz4KICAgIDwvZz4KICA8L2c+Cjwvc3ZnPgo=" />
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'" />
@@ -29,8 +29,20 @@
   :root {
     --cyan:#7df9ff; --pink:#ff2fd6; --yellow:#ffe14f; --green:#57f29b; --orange:#ffa040; --bg:#05010f;
   }
-  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  html, body { margin:0; padding:0; height:100%; overflow:hidden; background:var(--bg); }
+  * {
+    box-sizing: border-box; -webkit-tap-highlight-color: transparent;
+    /* mobile: keep the arcade UI unselectable. A double tap or a long press on
+       "FIRE" used to select the word and bring up the iOS copy / translate
+       callout, and the equivalent selection menu on Android, right over the
+       game. -webkit-touch-callout kills the iOS press bubble, -webkit-user-drag
+       the image drag ghost. */
+    -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none;
+    -webkit-touch-callout: none; -webkit-user-drag: none;
+  }
+  html, body {
+    margin:0; padding:0; height:100%; overflow:hidden; background:var(--bg);
+    overscroll-behavior:none;            /* no pull-to-refresh while playing */
+  }
   body { font-family:'Press Start 2P', ui-monospace, SFMono-Regular, Menlo, monospace; color:#e8f6ff; }
 
   #game-root { position:fixed; inset:0; overflow:hidden; touch-action:none; }
@@ -119,8 +131,10 @@
   }
   .ov-icon { display:block; width:clamp(56px,13vw,88px); height:auto; margin:0 auto 12px;
     filter:drop-shadow(0 0 10px rgba(255,47,214,.85)) drop-shadow(0 0 26px rgba(125,249,255,.45)); }
-  .ov-title { margin:0 0 8px; font-size:clamp(18px,4.4vw,36px); color:var(--yellow); line-height:1.35;
-    text-shadow:0 0 12px #ffae00, 0 0 34px rgba(255,158,60,.55), 4px 4px 0 #c2185b; }
+  .ov-title { margin:0 0 8px; font-size:clamp(11px,2.6vw,22px); line-height:1.25; letter-spacing:.04em;
+    white-space:nowrap; max-width:100%; color:var(--yellow);
+    text-shadow:0 0 9px #ffae00, 0 0 26px rgba(255,158,60,.5), 3px 3px 0 #c2185b; }
+  @media (max-width:430px) { .ov-title { font-size:10px; letter-spacing:.02em; text-shadow:0 0 7px #ffae00, 2px 2px 0 #c2185b; } }
   .ov-sub { margin:0 0 18px; font-size:clamp(8px,1.6vw,12px); color:var(--cyan); letter-spacing:.3em; text-shadow:0 0 10px #39c7ff; }
   .ov-score { margin:0 0 18px; font-size:clamp(10px,1.9vw,14px); color:#e8f6ff; line-height:2; text-shadow:0 0 8px rgba(125,249,255,.6); }
   .ov-text { margin:0 0 18px; font-size:clamp(9px,1.9vw,13px); color:#fff; letter-spacing:.12em; text-shadow:0 0 10px #7df9ff; animation:blink 1.1s steps(2) infinite; }
@@ -183,6 +197,7 @@
     border-radius:50%; pointer-events:auto; font-family:inherit; font-size:clamp(9px,2.4vw,12px); color:#fff;
     background:radial-gradient(circle at 35% 30%, #ff6ee0, #a913a6 72%); border:3px solid var(--yellow);
     box-shadow:0 0 22px rgba(255,47,214,.75); letter-spacing:.1em;
+    touch-action:none; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none;
   }
   #fireBtn:active { transform:scale(.93); filter:brightness(1.25); }
   @media (pointer:coarse) { #touchUI { display:block; } }
@@ -240,7 +255,7 @@
       <!-- hidden cheat: type "taito" on the title screen to pick a starting level -->
       <div id="levelPick" class="hidden"></div>
       <p id="ovHint" class="ov-hint"><span class="keys">← → / A·D</span> MOVE &nbsp;·&nbsp; <span class="keys">SPACE</span> FIRE &nbsp;·&nbsp; <span class="keys">P</span> PAUSE &nbsp;·&nbsp; <span class="keys">M</span> SOUND</p>
-      <p id="ovVersion" class="ov-version">v1.0.0</p>
+      <p id="ovVersion" class="ov-version">v1.1.0</p>
     </div>
   </div>
 
@@ -308,7 +323,7 @@
   // the boss arena is deeper than the classic waves: widen the fog so the boss is not a silhouette
   function applyFog() {
     // `game` is still undefined when frameCamera() first runs, hence the guard
-    var boost = (game && game.level === BOSS_LEVEL) ? 1.5 : 1;
+    var boost = (game && (game.level === BOSS_LEVEL || game.level === FINAL_BOSS_LEVEL)) ? 1.5 : 1;
     scene.fog.near = fogDz * 0.85 * boost;
     scene.fog.far = fogDz * 2.7 * boost;
   }
@@ -885,6 +900,21 @@
      7. BULLET POOL
      ============================================================ */
   var bullets = [];
+  var BULLET_SPEED = 34;
+  var BULLET_START_Y = 1.55, BULLET_START_Z = 4.45;
+
+  /* Level 12: the saucer hovers a good two units above the plane's nose, so a
+     flat bolt would sail underneath it. Bolts get a small climb, aimed at the
+     hull, so the impact really lands on the saucer instead of the empty space
+     below it. Returns the vertical speed (0 = straight shot). */
+  function saucerAimVy() {
+    if (!FINAL_BOSS.alive || !FINAL_BOSS.group) return 0;
+    var fp = FINAL_BOSS.group.position;
+    var dz = BULLET_START_Z - (fp.z + 1.45);      // distance to the front rim
+    if (dz < 1) return 0;
+    return (fp.y - BULLET_START_Y) / dz * BULLET_SPEED;
+  }
+
   (function initBullets() {
     for (var i = 0; i < 4; i++) {
       var grp = new THREE.Group();
@@ -899,7 +929,7 @@
       grp.add(core); grp.add(glow);
       grp.visible = false;
       scene.add(grp);
-      bullets.push({ grp: grp, active: false, speed: 34 });
+      bullets.push({ grp: grp, active: false, speed: BULLET_SPEED, vy: 0 });
     }
   })();
 
@@ -909,7 +939,18 @@
       if (!b.active) {
         b.active = true;
         b.grp.visible = true;
-        b.grp.position.set(x, 1.55, 4.45);
+        b.speed = BULLET_SPEED;
+        b.vy = 0;
+        b.aimY = Infinity;
+        b.grp.position.set(x, BULLET_START_Y, BULLET_START_Z);
+        b.grp.rotation.set(0, 0, 0);
+        if (game.level === FINAL_BOSS_LEVEL) {
+          b.vy = saucerAimVy();
+          if (b.vy) {
+            b.grp.rotation.x = Math.atan2(b.vy, b.speed);   // streak follows its climb
+            b.aimY = FINAL_BOSS.group.position.y + 0.35;    // misses level off at the hull
+          }
+        }
         return b;
       }
     }
@@ -923,9 +964,14 @@
       var b = bullets[i];
       if (!b.active) continue;
       b.grp.position.z -= b.speed * dt;
+      if (b.vy) {
+        b.grp.position.y += b.vy * dt;
+        if (b.grp.position.y > b.aimY) b.grp.position.y = b.aimY;
+      }
       if (b.grp.position.z < -34) { deactivateBullet(b); continue; }
       if (Math.random() < 0.55) {
-        spawnParticle(b.grp.position.x, b.grp.position.y, b.grp.position.z + 0.9, 0x7df9ff, 0.28, 0.34, 0.85, 0, 0, 1.6);
+        var tail = b.speed ? b.vy / b.speed : 0;
+        spawnParticle(b.grp.position.x, b.grp.position.y - tail * 0.9, b.grp.position.z + 0.9, 0x7df9ff, 0.28, 0.34, 0.85, 0, 0, 1.6);
       }
     }
   }
@@ -967,6 +1013,8 @@
 
   function throwIntervalForLevel() {
     if (game.level === BOSS_LEVEL) return 2.4;   // the boss does most of the throwing here
+    if (game.level === FINAL_BOSS_LEVEL) return 1.15;   // the final boss's minions keep the pressure on
+    if (typeof isRushLevel === 'function' && isRushLevel()) return Math.max(1.9 - (game.level - 7) * 0.25, 0.85);
     return Math.max(2.8 - (game.level - 1) * 0.5, 0.75);
   }
 
@@ -1264,7 +1312,23 @@
   /* ============================================================
      9. GAME STATE / FORMATION / COLLISIONS / FLOW
      ============================================================ */
-  var ROWS = 4, COLS = 8, MAX_LEVEL = 6, BOSS_LEVEL = 6;
+  var ROWS = 4, COLS = 8, MAX_LEVEL = 12, BOSS_LEVEL = 6, FINAL_BOSS_LEVEL = 12;
+
+  /* Rush levels 7-11: shoot'em-up mode. Crabs stream in random columns and
+     dive fast toward the ship line — do not let any of them pass. Speed and
+     pressure escalate from level 7 to level 11. */
+  var RUSH_CONFIGS = {
+    7:  { count: 24, speed: 3.4, swayAmp: 0.55, swayFreq: 1.4, spawnInterval: 0.50, hue: 0.58, scale: 1.00 },
+    8:  { count: 27, speed: 4.15, swayAmp: 0.75, swayFreq: 1.65, spawnInterval: 0.38, hue: 0.72, scale: 1.02 },
+    9:  { count: 20, speed: 4.95, swayAmp: 0.95, swayFreq: 1.90, spawnInterval: 0.37, hue: 0.08, scale: 1.05 },
+    10: { count: 25, speed: 5.80, swayAmp: 1.20, swayFreq: 2.20, spawnInterval: 0.30, hue: 0.15, scale: 1.08 },
+    11: { count: 30, speed: 6.80, swayAmp: 1.45, swayFreq: 2.60, spawnInterval: 0.24, hue: 0.93, scale: 1.12 }
+  };
+  function isRushLevel(n) {
+    n = (n === undefined) ? game.level : n;
+    return n >= 7 && n < FINAL_BOSS_LEVEL;
+  }
+  function rushCfg() { return RUSH_CONFIGS[game.level] || null; }
   var SPACING_X = 2.05, SPACING_Z = 2.05;
   var ROW_POINTS = [150, 100, 75, 50];
   var ROW_HUES = [0.0, 0.12, 0.38, 0.55];
@@ -1373,7 +1437,10 @@
     applyFog();
     var f = game.formation;
     f.fx = 0; f.fz = 0; f.tick = 0;
-    if (game.level === BOSS_LEVEL) { buildBossArena(); return; }
+    if (game.level === BOSS_LEVEL) { game.rush = null; buildBossArena(); return; }
+    if (game.level === FINAL_BOSS_LEVEL) { game.rush = null; buildFinalBossArena(); return; }
+    if (isRushLevel()) { buildRushRun(); return; }
+    game.rush = null;
     f.step = 0.50; f.drop = 0.36;
     f.dir = (game.level % 2 === 0) ? 1 : -1;
     f.interval = computeIntervalForLevel();
@@ -1403,7 +1470,68 @@
 
   function computeIntervalForLevel() {
     if (game.level === BOSS_LEVEL) return 0.62;
+    if (isRushLevel()) return 0.50;
     return Math.max(0.50 - (game.level - 1) * 0.05, 0.24);
+  }
+
+  /* ------ rush levels 7-11: random-column shoot'em-up dive ------ */
+  function buildRushRun() {
+    var cfg = rushCfg();
+    var f = game.formation;
+    f.fx = 0; f.fz = 0; f.tick = 0; f.step = 0; f.drop = 0;
+    f.dir = 1; f.interval = 1.0;
+    game.rush = {
+      cfg: cfg,
+      remaining: cfg.count,
+      spawnT: 0.2,
+      interval: cfg.spawnInterval
+    };
+    updateHUD();
+  }
+
+  function spawnRushCrab() {
+    var rus = game.rush;
+    if (!rus || !rus.remaining) return;
+    var cfg = rus.cfg;
+    rus.remaining -= 1;
+    var tier = Math.random() < 0.5 ? 0 : 1;
+    var group = buildCrab(tier);
+    var sc = ROW_SIZES[Math.floor(Math.random() * 4)] * cfg.scale;
+    group.scale.setScalar(CRAB_TIERS[tier].scale * sc);
+    var x = (Math.random() - 0.5) * 2 * 8.1;
+    var u = group.userData;
+    u.shellHue = cfg.hue + (Math.random() - 0.5) * 0.06;
+    u.shellSat = 0.95;
+    u.shellLight = 0.60;
+    var row = Math.floor(Math.random() * 4);
+    game.crabs.push({
+      group: group, row: row, col: 0, colX: x, rowZ: -18,
+      alive: true, phase: Math.random() * Math.PI * 2,
+      speed: cfg.speed * (0.92 + Math.random() * 0.16),
+      baseX: x,
+      swayAmp: cfg.swayAmp * (0.7 + Math.random() * 0.6),
+      swayFreq: cfg.swayFreq * (0.8 + Math.random() * 0.45),
+      swayPhase: Math.random() * Math.PI * 2
+    });
+    group.position.set(x, 2.0, -18 - Math.random() * 2);
+    scene.add(group);
+  }
+
+  function updateRush(dt, t) {
+    var rus = game.rush;
+    if (!rus) return;
+    rus.spawnT -= dt;
+    if (rus.remaining > 0 && rus.spawnT <= 0) {
+      spawnRushCrab();
+      rus.spawnT = rus.interval;
+    }
+    for (var i = 0; i < game.crabs.length; i++) {
+      var c = game.crabs[i];
+      if (!c.alive) continue;
+      var p = c.group.position;
+      p.z += c.speed * dt;
+      p.x = c.baseX + Math.sin(t * c.swayFreq + c.swayPhase) * c.swayAmp;
+    }
   }
 
   function removeCrabNow(crab) {
@@ -1515,6 +1643,7 @@
     clearParticles();
     clearCubes();
     resetBoss();
+    resetFinalBoss();
     game.score = 0; game.lives = 3; game.level = 1;
     game.playerX = 0; game.playerVX = 0;
     game.firing = false; game.fireCooldown = 0;
@@ -1618,6 +1747,7 @@
     game.invuln = 0; game.shake = 0;
     clearBullets(); clearParticles(); clearCubes();
     resetBoss();
+    resetFinalBoss();
     game.throwT = 1.4;
     buildFormation();
     hideOverlay();
@@ -1646,6 +1776,7 @@
     game.state = 'over';
     clearCubes();
     clearBossShots();
+    clearFinalShots();
     hideBossBar();
     stopMusic();
     SFX.gameOver();
@@ -1656,6 +1787,7 @@
     var rank = submitScore(game.score, game.level);
     game.state = 'win';
     clearBossShots();
+    clearFinalShots();
     hideBossBar();
     stopMusic();
     SFX.victory();
@@ -1672,8 +1804,14 @@
     burst(game.playerX, 0.95, 7.5, 0xffa040, 28, 7, 0.85);
     game.shake = 1.35;
     if (game.lives <= 0) { gameOver(); return; }
-    buildFormation();
-    game.playerX = 0; game.playerVX = 0;
+    if (isRushLevel()) {
+      // Rush levels (7-11) are one continuous wave: a hit costs a life, but the
+      // run keeps its progress — no reset to the first crab, no fresh spawn count.
+      game.playerVX = 0;
+    } else {
+      buildFormation();
+      game.playerX = 0; game.playerVX = 0;
+    }
     game.invuln = 2.5;
     updateHUD();
   }
@@ -1683,8 +1821,17 @@
     game.levelTimer = 2.3;
     if (game.level === BOSS_LEVEL) {
       game.score += 5000;
+      game.lives = 3;   // the crew is rallied up once the boss is down
       SFX.levelUp();
-      showOverlay('levelup', { text: 'BOSS CRAB DESTROYED!' });
+      showOverlay('levelup', { text: 'BOSS CRAB DESTROYED! — HEARTS RESTORED x3' });
+    } else if (game.level === FINAL_BOSS_LEVEL) {
+      game.score += 8000;
+      SFX.levelUp();
+      showOverlay('levelup', { text: 'PROF. CRABTNIK DESTROYED!' });
+    } else if (isRushLevel()) {
+      game.score += 400 * game.level;
+      SFX.levelUp();
+      showOverlay('levelup', { text: 'RUSH LEVEL ' + game.level + ' CLEARED!' });
     } else {
       game.score += 250 * game.level;
       SFX.levelUp();
@@ -1717,11 +1864,16 @@
   function movePlayerLateral(dt) {
     var dir = (keys['ArrowRight'] || keys['KeyD'] ? 1 : 0) - (keys['ArrowLeft'] || keys['KeyA'] ? 1 : 0);
     var oldX = game.playerX;
+    // rush levels (7-11): a slightly stronger pull so the ship can keep pace with
+    // the faster crab descent, while staying controllable (balance difficulty/play)
+    var rus = isRushLevel();
+    var maxV = rus ? 13.5 + (game.level - 7) * 0.6 : 12.5;   // L7: 13.5 → L11: 15.9
+    var lerpIn = rus ? 15 : 12;
     if (activePointer !== null && touchTargetX !== null) {
       var d = touchTargetX - game.playerX;
-      game.playerX += d * Math.min(1, dt * 9);
+      game.playerX += d * Math.min(1, dt * (rus ? 11 : 9));
     } else if (dir !== 0) {
-      game.playerVX = lerp(game.playerVX, dir * 12.5, 1 - Math.exp(-dt * 12));
+      game.playerVX = lerp(game.playerVX, dir * maxV, 1 - Math.exp(-dt * lerpIn));
       game.playerX += game.playerVX * dt;
     } else {
       game.playerVX = lerp(game.playerVX, 0, 1 - Math.exp(-dt * 7));
@@ -1750,7 +1902,7 @@
     if (firing && game.fireCooldown <= 0) {
       var b = spawnBullet(game.playerX);
       if (b) {
-        game.fireCooldown = 0.26;
+        game.fireCooldown = isRushLevel() ? Math.max(0.15, 0.19 - (game.level - 7) * 0.01) : (game.level === FINAL_BOSS_LEVEL ? 0.16 : 0.26);
         SFX.fire();
         flameBoost = 1.0;
       }
@@ -1759,50 +1911,57 @@
     // ---- invulnerability timer
     if (game.invuln > 0) game.invuln -= dt;
 
-    // ---- formation march
-    f.tick += dt;
-    if (f.tick >= f.interval) {
-      f.tick = 0;
-      f.fx += f.dir * f.step;
-      var minX = Infinity, maxX = -Infinity, aliveAny = false;
-      for (var i = 0; i < game.crabs.length; i++) {
-        var c = game.crabs[i];
-        if (!c.alive) continue;
-        aliveAny = true;
-        var x = c.colX + f.fx;
-        if (x < minX) minX = x;
-        if (x > maxX) maxX = x;
+    // ---- formation march / rush dive / final-boss volley
+    if (isRushLevel()) {
+      updateRush(dt, t);
+    } else if (game.level === FINAL_BOSS_LEVEL) {
+      updateFinalBossCrabs(dt, t);
+    } else {
+      f.tick += dt;
+      if (f.tick >= f.interval) {
+        f.tick = 0;
+        f.fx += f.dir * f.step;
+        var minX = Infinity, maxX = -Infinity, aliveAny = false;
+        for (var i = 0; i < game.crabs.length; i++) {
+          var c = game.crabs[i];
+          if (!c.alive) continue;
+          aliveAny = true;
+          var x = c.colX + f.fx;
+          if (x < minX) minX = x;
+          if (x > maxX) maxX = x;
+        }
+        if (aliveAny) {
+          var LIMIT = 7.9;
+          if (f.dir > 0 && maxX >= LIMIT) { f.fx -= (maxX - LIMIT); f.dir = -1; f.fz += f.drop; }
+          else if (f.dir < 0 && minX <= -LIMIT) { f.fx += (minX + LIMIT); f.dir = 1; f.fz += f.drop; }
+        }
+        f.interval = computeInterval();
       }
-      if (aliveAny) {
-        var LIMIT = 7.9;
-        if (f.dir > 0 && maxX >= LIMIT) { f.fx -= (maxX - LIMIT); f.dir = -1; f.fz += f.drop; }
-        else if (f.dir < 0 && minX <= -LIMIT) { f.fx += (minX + LIMIT); f.dir = 1; f.fz += f.drop; }
+
+      // ---- update crab positions + anims handled in updateCrabs
+      for (var j = 0; j < game.crabs.length; j++) {
+        var crab = game.crabs[j];
+        if (!crab.alive) continue;
+        var tx = crab.colX + f.fx, tz = crab.rowZ + f.fz;
+        if (crab.landing > 0) {
+          // freshly launched by the boss: fly from its claws into the grid
+          crab.landT += dt;
+          var lp = Math.min(1, crab.landT / 0.55);
+          var le = 1 - Math.pow(1 - lp, 2);
+          crab.group.position.x = lerp(crab.fromX, tx, le);
+          crab.group.position.z = lerp(crab.fromZ, tz, le);
+          crab.group.position.y = lerp(crab.fromY, 2.0, le) + Math.sin(lp * Math.PI) * 1.4;
+          if (lp >= 1) crab.landing = 0;
+        } else {
+          crab.group.position.x = tx;
+          crab.group.position.z = tz;
+        }
       }
-      f.interval = computeInterval();
     }
 
-    // ---- update crab positions + anims handled in updateCrabs
-    for (var j = 0; j < game.crabs.length; j++) {
-      var crab = game.crabs[j];
-      if (!crab.alive) continue;
-      var tx = crab.colX + f.fx, tz = crab.rowZ + f.fz;
-      if (crab.landing > 0) {
-        // freshly launched by the boss: fly from its claws into the grid
-        crab.landT += dt;
-        var lp = Math.min(1, crab.landT / 0.55);
-        var le = 1 - Math.pow(1 - lp, 2);
-        crab.group.position.x = lerp(crab.fromX, tx, le);
-        crab.group.position.z = lerp(crab.fromZ, tz, le);
-        crab.group.position.y = lerp(crab.fromY, 2.0, le) + Math.sin(lp * Math.PI) * 1.4;
-        if (lp >= 1) crab.landing = 0;
-      } else {
-        crab.group.position.x = tx;
-        crab.group.position.z = tz;
-      }
-    }
-
-    // ---- boss (level 6)
+    // ---- boss (level 6) / final boss (level 12)
     updateBoss(dt, t);
+    updateFinalBoss(dt, t);
 
     // ---- color-cube throws from the crabs
     game.throwT -= dt;
@@ -1813,6 +1972,7 @@
     }
     updateCubes(dt);
     updateBossShots(dt);
+    updateFinalShots(dt);
 
     // ---- bullets
     updateBullets(dt);
@@ -1840,6 +2000,18 @@
           hitBoss(bp);
         }
       }
+      // ---- collisions bullet vs final boss (level 12)
+      if (bullet.active && FINAL_BOSS.alive && FINAL_BOSS.group) {
+        var fp = FINAL_BOSS.group.position;
+        var by = bullet.grp.position.y;
+        if (Math.abs(bx - fp.x) < SAUCER_HIT_X &&
+            Math.abs(bz - fp.z) < SAUCER_HIT_Z &&
+            Math.abs(by - fp.y) < SAUCER_HIT_Y) {
+          var hitAt = saucerImpactPoint(bx, by, bz, fp);
+          deactivateBullet(bullet);
+          hitFinalBoss(fp, hitAt);
+        }
+      }
     }
 
     // ---- crash check (formation reaches the ship)
@@ -1848,17 +2020,27 @@
         var kC = game.crabs[k];
         if (!kC.alive) continue;
         var kZ = kC.group.position.z;
-        if (kZ >= 5.95) { loseLife(); break; }
+        if (kZ < 5.95) continue;
+        if (game.invuln > 0) {
+          // grace period: the crab breaks up on the shield instead of costing a life
+          var kP = kC.group.position;
+          burst(kP.x, kP.y, kP.z, 0xffffff, 4, 3.0, 0.30);
+          removeCrabNow(kC);
+          continue;
+        }
+        loseLife();
+        break;
       }
       if (game.state === 'playing' && boss.alive && boss.group && boss.group.position.z >= 5.6) loseLife();
     }
 
-    // ---- level clear? (boss levels also need the boss itself dead)
+    // ---- level clear? (boss levels also need the boss itself dead; rush levels
+    // must not be declared clear while crabs are still pending spawn)
     var allDead = true;
     for (var q = 0; q < game.crabs.length; q++) { if (game.crabs[q].alive) { allDead = false; break; } }
-    if (allDead && game.state === 'playing') {
-      if (!(game.level === BOSS_LEVEL && boss.alive)) levelClear();
-    }
+    var rushPending = isRushLevel() && game.rush && game.rush.remaining > 0;
+    var bossPending = (game.level === BOSS_LEVEL && boss.alive) || (game.level === FINAL_BOSS_LEVEL && FINAL_BOSS.alive);
+    if (allDead && !rushPending && !bossPending && game.state === 'playing') levelClear();
   }
 
   function hitCrab(crab, cp) {
@@ -1951,13 +2133,19 @@
     bossBarPct = -1;
   }
   function updateBossBar() {
-    var pct = boss.maxHp ? Math.max(0, boss.hp) / boss.maxHp : 0;
+    var b = (game && game.level === FINAL_BOSS_LEVEL) ? FINAL_BOSS : boss;
+    var pct = b.maxHp ? Math.max(0, b.hp) / b.maxHp : 0;
     if (Math.abs(pct - bossBarPct) > 0.004) {
       bossBarPct = pct;
       bossFill.style.width = (pct * 100).toFixed(1) + '%';
     }
-    if (boss.phase >= 3) bossBar.classList.add('rage');
+    if (b.phase >= 3) bossBar.classList.add('rage');
     else bossBar.classList.remove('rage');
+  }
+
+  function setBarName(name) {
+    var n = bossBar.querySelector('.boss-name');
+    if (n && n.textContent !== name) n.textContent = name;
   }
 
   function ensureBossMesh() {
@@ -2100,6 +2288,7 @@
     f.interval = computeIntervalForLevel();
     // opening swarm: the whole back row plus two of the middle row
     for (var i = 0; i < 8 && i < BOSS_SLOTS.length; i++) addBossCrab(BOSS_SLOTS[i], false);
+    setBarName('BOSS CRAB');
     showBossBar();
     updateBossBar();
     updateHUD();
@@ -2272,6 +2461,450 @@
   }
 
   /* ============================================================
+     9b. FINAL BOSS — LEVEL 12 · PROF. CRABTNIK
+     A mid-sized crab flying in a flying saucer in the back row,
+     a mad-scientist crab in the spirit of the classic Dr. Robotnik
+     fights. He lobs magenta bolts at the plane and launches volleys
+     of small crabs that dive toward the ship line — Shoot'em-up
+     style, fast and intense.
+     The plane's bolts climb into the saucer's hull (see saucerAimVy)
+     so every hit is a visible impact on the disc, never a shot that
+     vanishes in the empty space underneath it.
+     ============================================================ */
+  var FINAL_BOSS = {
+    group: null, alive: false, defeated: false, hp: 0, maxHp: 46, phase: 1,
+    x: 0, y: 3.0, z: -13.5, sweep: 0, hitT: 0, flashT: 0,
+    shotT: 2.2, crabT: 2.6
+  };
+  /* Each phase fires harder: shorter fuse, more bolts per volley, faster bolts
+     (shorter flight time) and a wider spawn rate of diving crabs. */
+  var FINAL_BOSS_TUNING = {
+    1: { sweep: 0.45, shot: 1.30, volley: 1, spread: 0.00, flight: 1.00, jitter: 2.6,
+         crabEvery: 2.80, crabSpeed: 4.20, launch: 2 },
+    2: { sweep: 0.62, shot: 0.95, volley: 2, spread: 1.10, flight: 0.92, jitter: 2.0,
+         crabEvery: 2.10, crabSpeed: 5.00, launch: 3 },
+    3: { sweep: 0.80, shot: 0.70, volley: 3, spread: 1.60, flight: 0.84, jitter: 1.5,
+         crabEvery: 1.55, crabSpeed: 5.80, launch: 3 },
+    4: { sweep: 1.00, shot: 0.50, volley: 3, spread: 2.00, flight: 0.72, jitter: 1.0,
+         crabEvery: 1.35, crabSpeed: 6.60, launch: 4 }
+  };
+
+  // the saucer's hit volume — matches the disc silhouette, so bolts stop on the hull
+  var SAUCER_HIT_X = 1.65, SAUCER_HIT_Y = 0.60, SAUCER_HIT_Z = 1.75;
+  var FINAL_SHOT_POOL = 28;          // enough bolts in the air for the late volleys
+  var FINAL_MINIONS_MAX = 26;        // cap on diving crabs, keeps the frame rate sane
+
+  /* Where a bolt meets the disc: the rim curves back with |x|, so sparks land on
+     the hull instead of floating in front of it. */
+  function saucerImpactPoint(bx, by, bz, fp) {
+    var dx = bx - fp.x;
+    var rimZ = Math.sqrt(Math.max(0.16, 1.55 * 1.55 - dx * dx));
+    return { x: bx, y: by, z: Math.min(bz, fp.z + rimZ) };
+  }
+
+  function livingFinalMinions() {
+    var n = 0;
+    for (var i = 0; i < game.crabs.length; i++) {
+      if (game.crabs[i].alive && game.crabs[i].final) n++;
+    }
+    return n;
+  }
+  var finalShots = [];
+
+  function finalBossPhase() {
+    var r = FINAL_BOSS.maxHp ? FINAL_BOSS.hp / FINAL_BOSS.maxHp : 0;
+    if (r > 0.70) return 1;
+    if (r > 0.40) return 2;
+    if (r > 0.12) return 3;
+    return 4;
+  }
+
+  function setBarName(name) {
+    var el = bossBar.querySelector('.boss-name');
+    if (el && el.textContent !== name) el.textContent = name;
+  }
+
+  function ensureFinalBossMesh() {
+    if (FINAL_BOSS.group) return;
+    var u = {};
+    var g = new THREE.Group();
+
+    // disc body — brushed metal
+    var disc = new THREE.Mesh(
+      new THREE.CylinderGeometry(1.55, 1.05, 0.34, 26),
+      new THREE.MeshStandardMaterial({ color: 0x7a7f9e, metalness: 0.88, roughness: 0.26 })
+    );
+    g.add(disc);
+    u.disc = disc;
+
+    // glowing teal rim band
+    var rim = new THREE.Mesh(
+      new THREE.TorusGeometry(1.42, 0.10, 10, 30),
+      new THREE.MeshStandardMaterial({ color: 0x2ce0d6, emissive: 0x2ce0d6, emissiveIntensity: 1.0, metalness: 0.4, roughness: 0.35 })
+    );
+    rim.rotation.x = Math.PI / 2;
+    rim.position.y = 0.14;
+    g.add(rim);
+    u.rim = rim;
+
+    // rim lights — colored bulbs around the rim
+    u.rimLights = [];
+    for (var i = 0; i < 10; i++) {
+      var a = (i / 10) * Math.PI * 2;
+      var bulb = new THREE.Mesh(new THREE.SphereGeometry(0.11, 8, 6), new THREE.MeshBasicMaterial({ color: 0xffe14f }));
+      bulb.position.set(Math.cos(a) * 1.34, 0.22, Math.sin(a) * 1.34);
+      g.add(bulb);
+      u.rimLights.push(bulb);
+    }
+
+    // glass dome
+    var dome = new THREE.Mesh(
+      new THREE.SphereGeometry(0.82, 24, 16, 0, Math.PI * 2, 0, Math.PI / 2),
+      new THREE.MeshStandardMaterial({
+        color: 0x35e0d0, transparent: true, opacity: 0.30, roughness: 0.12,
+        metalness: 0.25, emissive: 0x18a89c, emissiveIntensity: 0.60, side: THREE.DoubleSide
+      })
+    );
+    dome.position.y = 0.20;
+    g.add(dome);
+    u.dome = dome;
+
+    // the mid-sized crab inside the dome
+    var crab = buildCrab(0);
+    crab.scale.setScalar(0.66);
+    crab.position.set(0, 0.36, 0);
+    g.add(crab);
+    u.crab = crab;
+
+    // underside glow disc
+    var glow = new THREE.Mesh(
+      new THREE.CircleGeometry(1.20, 26),
+      new THREE.MeshBasicMaterial({ color: 0x2ce0d6, transparent: true, opacity: 0.30, side: THREE.DoubleSide })
+    );
+    glow.rotation.x = Math.PI / 2;
+    glow.position.y = -0.22;
+    g.add(glow);
+    u.glow = glow;
+
+    // antenna + beacon
+    var antenna = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.55, 6), new THREE.MeshStandardMaterial({ color: 0x9aa0bd }));
+    antenna.position.set(0.55, 0.96, 0);
+    antenna.rotation.z = -0.35;
+    g.add(antenna);
+    var beacon = new THREE.Mesh(new THREE.SphereGeometry(0.10, 8, 6), new THREE.MeshBasicMaterial({ color: 0xff4d6d }));
+    beacon.position.set(0.72, 1.26, 0);
+    g.add(beacon);
+    u.beacon = beacon;
+
+    g.visible = false;
+    scene.add(g);
+    FINAL_BOSS.group = g;
+    FINAL_BOSS.group.userData.rimLights = u.rimLights;
+    FINAL_BOSS.group.userData.crab = u.crab;
+    FINAL_BOSS.group.userData.beacon = u.beacon;
+    FINAL_BOSS.group.userData.glow = u.glow;
+    FINAL_BOSS.group.userData.rim = u.rim;
+    FINAL_BOSS.group.userData.dome = u.dome;
+    FINAL_BOSS.group.userData.kick = 0;
+  }
+
+  function ensureFinalShots() {
+    if (finalShots.length) return;
+    for (var i = 0; i < FINAL_SHOT_POOL; i++) {
+      var grp = new THREE.Group();
+      var core = new THREE.Mesh(new THREE.SphereGeometry(0.20, 10, 8), new THREE.MeshBasicMaterial({ color: 0xff4dff }));
+      var halo = new THREE.Mesh(new THREE.SphereGeometry(0.36, 10, 8), new THREE.MeshBasicMaterial({ color: 0xff4dff, transparent: true, opacity: 0.25 }));
+      grp.add(core); grp.add(halo);
+      grp.visible = false;
+      scene.add(grp);
+      finalShots.push({ group: grp, active: false, vx: 0, vy: 0, vz: 0, grav: 6.0 });
+    }
+  }
+
+  function clearFinalShots() {
+    for (var i = 0; i < finalShots.length; i++) {
+      finalShots[i].active = false;
+      finalShots[i].group.visible = false;
+    }
+  }
+
+  function getFinalShot() {
+    for (var i = 0; i < finalShots.length; i++) {
+      if (!finalShots[i].active) { finalShots[i].active = true; return finalShots[i]; }
+    }
+    return null;
+  }
+
+  /* One bolt per call. `offsetX` spreads a volley around the plane, `flight`
+     shortens as the fight heats up (faster bolt, less time to dodge). */
+  function throwFinalShot(offsetX, flight) {
+    var b = FINAL_BOSS;
+    var cfg = FINAL_BOSS_TUNING[b.phase] || FINAL_BOSS_TUNING[1];
+    var bolt = getFinalShot();
+    if (!bolt) return;
+    flight = flight || cfg.flight;
+    offsetX = offsetX || 0;
+    var startX = b.x + (Math.random() - 0.5) * 1.2;
+    var startY = b.y - 0.55, startZ = b.z + 2.0;
+    var targetX = clamp(game.playerX + offsetX + (Math.random() - 0.5) * cfg.jitter, -9.6, 9.6);
+    bolt.group.position.set(startX, startY, startZ);
+    bolt.group.visible = true;
+    bolt.group.rotation.set(0, 0, 0);
+    bolt.vx = (targetX - startX) / flight;
+    bolt.vz = (7.6 - startZ) / flight;
+    bolt.vy = (1.30 - startY + 0.5 * 6.0 * flight * flight) / flight;
+    bolt.grav = 6.0;
+    burst(startX, startY, startZ, 0xff4dff, 4, 2.6, 0.30);
+  }
+
+  function updateFinalShots(dt) {
+    for (var i = 0; i < finalShots.length; i++) {
+      var s = finalShots[i];
+      if (!s.active) continue;
+      var p = s.group.position;
+      p.x += s.vx * dt; p.y += s.vy * dt; p.z += s.vz * dt;
+      s.vy -= s.grav * dt;
+      if (p.z > 12.5 || p.y < -3.5) { s.active = false; s.group.visible = false; continue; }
+      if (Math.random() < 0.55) {
+        spawnParticle(p.x, p.y, p.z, 0xff4dff, 0.22, 0.32, 0.12, 0, 0, 0);
+      }
+      if (game.invuln <= 0 && Math.abs(p.z - 7.5) < 1.25 &&
+          Math.abs(p.x - game.playerX) < 1.25 && p.y > -0.6 && p.y < 3.0) {
+        s.active = false; s.group.visible = false;
+        loseLife();
+        return;
+      }
+    }
+  }
+
+  /* `slot` / `slots` fan a volley out from under the saucer instead of stacking
+     every minion on the same spot. */
+  function spawnFinalCrab(slot, slots) {
+    if (!FINAL_BOSS.alive) return;
+    slot = slot || 0;
+    slots = slots || 1;
+    var cfg = FINAL_BOSS_TUNING[FINAL_BOSS.phase];
+    var group = buildCrab(0);
+    var sc = 0.95 + Math.random() * 0.30;   // mid-sized minions
+    group.scale.setScalar(CRAB_TIERS[0].scale * sc);
+    var u = group.userData;
+    u.shellHue = 0.80 + (Math.random() - 0.5) * 0.10;   // violet Crabtnik shell
+    u.shellSat = 0.92;
+    u.shellLight = 0.60;
+    var fan = slots > 1 ? (slot - (slots - 1) / 2) * 1.35 : 0;
+    var startX = FINAL_BOSS.x + fan + (Math.random() - 0.5) * 0.9;
+    startX = Math.max(-8.2, Math.min(8.2, startX));
+    var startZ = FINAL_BOSS.z + 2.3 - slot * 0.35;
+    group.position.set(startX, 2.35, startZ);
+    scene.add(group);
+    game.crabs.push({
+      group: group, row: 3, col: 0, colX: startX, rowZ: -18,
+      alive: true, phase: Math.random() * Math.PI * 2,
+      baseX: startX,
+      speed: cfg.crabSpeed * (0.9 + Math.random() * 0.2),
+      swayAmp: 0.45 + Math.random() * 0.70,
+      swayFreq: 1.7 + Math.random() * 0.9,
+      swayPhase: Math.random() * Math.PI * 2,
+      final: true
+    });
+    burst(startX, 2.35, startZ, 0xff4dff, 5, 3.0, 0.35);
+  }
+
+  function updateFinalBossCrabs(dt, t) {
+    for (var i = 0; i < game.crabs.length; i++) {
+      var c = game.crabs[i];
+      if (!c.alive) continue;
+      var p = c.group.position;
+      p.z += c.speed * dt;
+      p.x = c.baseX + Math.sin(t * c.swayFreq + c.swayPhase) * c.swayAmp;
+    }
+  }
+
+  function updateFinalBoss(dt, t) {
+    if (!FINAL_BOSS.alive || !FINAL_BOSS.group) return;
+    var phase = finalBossPhase();
+    if (phase !== FINAL_BOSS.phase) {
+      FINAL_BOSS.phase = phase;
+      game.shake = Math.max(game.shake, 0.5);
+      SFX.bossRoar();
+    }
+    var cfg = FINAL_BOSS_TUNING[FINAL_BOSS.phase];
+    var u = FINAL_BOSS.group.userData;
+    var g = FINAL_BOSS.group;
+    var p = g.position;
+
+    // ---- orbital sweep across the back row, banking into the move
+    FINAL_BOSS.sweep += dt * cfg.sweep;
+    FINAL_BOSS.x = Math.sin(FINAL_BOSS.sweep) * 6.4;
+    p.set(FINAL_BOSS.x, 3.0 + Math.sin(t * 1.55) * 0.24, -13.2 + Math.sin(t * 0.6) * 0.85);
+    FINAL_BOSS.y = p.y;
+    FINAL_BOSS.z = p.z;                  // bolts leave the hull, not a stale point
+    g.rotation.z = Math.cos(FINAL_BOSS.sweep) * -0.30;
+    g.rotation.y = Math.sin(t * 0.5) * 0.22;
+    g.rotation.x = Math.sin(t * 0.8) * 0.09;
+
+    // ---- cosmetic pulse: rim lights, beacon, glow disc
+    var pulse = (Math.sin(t * 6) + 1) * 0.5;
+    if (u.rimLights) for (var r = 0; r < u.rimLights.length; r++) {
+      u.rimLights[r].material.color.setHSL(0.52 + (r / u.rimLights.length) * 0.10, 1.0, 0.55 + pulse * 0.28);
+    }
+    if (u.beacon) u.beacon.material.color.setHSL(0.98, 1.0, 0.45 + (Math.sin(t * 9) * 0.5 + 0.5) * 0.40);
+    if (u.glow) u.glow.material.opacity = 0.22 + (Math.sin(t * 5.5) * 0.5 + 0.5) * 0.16;
+
+    // ---- kick decay for cosmetic foot-scuff
+    var kick = (u.kick || 0);
+    u.kick = Math.max(0, kick - dt * 2.2);
+
+    // ---- mid-sized crab inside the dome
+    var crab = u.crab;
+    if (crab) {
+      var cot = crab.userData;
+      crab.position.y = 0.36 + Math.sin(t * 3.2) * 0.06;
+      crab.rotation.z = Math.sin(t * 2.4) * 0.12;
+      var march = Math.sin(t * 8.5);
+      for (var l = 0; l < cot.legs.length; l++) {
+        var leg = cot.legs[l];
+        leg.rotation.z = leg.userData.baseRotZ + march * 0.30 * (l % 2 === 0 ? 1 : -1);
+      }
+      var open = 0.36 + Math.sin(t * 6) * 0.28 + kick * 0.55;
+      for (var ci = 0; ci < cot.claws.length; ci++) {
+        var palm = cot.claws[ci];
+        palm.userData.wUp.rotation.y = -open;
+        palm.userData.wLo.rotation.y = open;
+      }
+      if (cot.shellMat) cot.shellMat.emissive.setHSL(0.86, 0.75, 0.30 + FINAL_BOSS.hitT * 1.2);
+      if (cot.aura) cot.aura.material.opacity = 0.22 + FINAL_BOSS.hitT * 1.5;
+    }
+    FINAL_BOSS.hitT = Math.max(0, FINAL_BOSS.hitT - dt);
+    FINAL_BOSS.flashT = Math.max(0, FINAL_BOSS.flashT - dt);
+
+    // ---- impact flash on the hull the bolt just struck
+    var flash = FINAL_BOSS.flashT > 0 ? FINAL_BOSS.flashT / 0.20 : 0;
+    if (u.disc) {
+      u.disc.material.emissive.setHex(0xffffff);
+      u.disc.material.emissiveIntensity = flash * 1.6;
+    }
+    if (u.rim) {
+      u.rim.material.emissiveIntensity = 1.0 + flash * 4.0;
+      u.rim.scale.setScalar(1 + flash * 0.10);
+    }
+    if (u.dome) u.dome.material.emissiveIntensity = 0.60 + flash * 2.2;
+
+    // ---- bolts at the plane: one volley per fuse, fanned out over the ship
+    FINAL_BOSS.shotT -= dt;
+    if (FINAL_BOSS.shotT <= 0) {
+      FINAL_BOSS.shotT = cfg.shot * (0.85 + Math.random() * 0.30);
+      var n = cfg.volley;
+      for (var v = 0; v < n; v++) {
+        var off = n > 1 ? (v - (n - 1) / 2) * cfg.spread : 0;
+        throwFinalShot(off, cfg.flight * (1 + v * 0.07));
+      }
+      u.kick = 1.0;
+      SFX.bossLob();
+      game.shake = Math.max(game.shake, 0.12 + 0.05 * n);
+    }
+
+    // ---- volleys of minions
+    FINAL_BOSS.crabT -= dt;
+    if (FINAL_BOSS.crabT <= 0) {
+      FINAL_BOSS.crabT = cfg.crabEvery * (0.85 + Math.random() * 0.30);
+      var room = FINAL_MINIONS_MAX - livingFinalMinions();
+      var launch = Math.min(cfg.launch, Math.max(0, room));
+      for (var v2 = 0; v2 < launch; v2++) spawnFinalCrab(v2, launch);
+      u.kick = 1.0;
+      if (launch) SFX.bossSpawn();
+      game.shake = Math.max(game.shake, 0.20);
+    }
+
+    updateBossBar();
+  }
+
+  function hitFinalBoss(cp, ip) {
+    FINAL_BOSS.hp -= 1;
+    FINAL_BOSS.hitT = 0.22;
+    FINAL_BOSS.flashT = 0.20;
+    game.score += 20;
+    SFX.bossHit();
+    var hit = ip || { x: cp.x, y: cp.y, z: cp.z + 1.45 };
+    burst(hit.x, hit.y, hit.z, 0xff4dff, 6, 3.4, 0.30);
+    burst(hit.x, hit.y, hit.z, 0xffffff, 5, 4.6, 0.22);
+    updateHUD();
+    updateBossBar();
+    if (FINAL_BOSS.hp <= 0) finalBossDeath();
+  }
+
+  function finalBossDeath() {
+    var p = FINAL_BOSS.group.position;
+    FINAL_BOSS.alive = false;
+    FINAL_BOSS.defeated = true;
+    FINAL_BOSS.hp = 0;
+    FINAL_BOSS.group.visible = false;
+    game.score += 8000;
+    game.shake = 1.7;
+    SFX.bossDeath();
+    burst(p.x, p.y, p.z, 0xff4dff, 44, 13, 1.2);
+    burst(p.x, p.y, p.z, 0x7df9ff, 30, 9, 1.0);
+    burst(p.x, p.y, p.z, 0xffe14f, 22, 8, 0.9);
+    clearFinalShots();
+    // the minions crash alongside their master
+    for (var i = 0; i < game.crabs.length; i++) {
+      var c = game.crabs[i];
+      if (!c.alive) continue;
+      var cp = c.group.position;
+      burst(cp.x, cp.y, cp.z, 0xff4dff, 9, 5, 0.5);
+      game.score += ROW_POINTS[c.row];
+      removeCrabNow(c);
+    }
+    hideBossBar();
+    updateHUD();
+  }
+
+  function buildFinalBossArena() {
+    ensureFinalBossMesh();
+    ensureFinalShots();
+    clearFinalShots();
+    // a life lost in the frame the saucer died must not bring it back at full HP
+    if (FINAL_BOSS.defeated) { hideBossBar(); updateHUD(); return; }
+    if (!FINAL_BOSS.alive) {
+      FINAL_BOSS.hp = FINAL_BOSS.maxHp;
+      FINAL_BOSS.phase = 1;
+      FINAL_BOSS.sweep = 0;
+      FINAL_BOSS.x = 0;
+    }
+    FINAL_BOSS.alive = true;
+    FINAL_BOSS.hitT = 0;
+    FINAL_BOSS.flashT = 0;
+    FINAL_BOSS.shotT = 1.6;
+    FINAL_BOSS.crabT = 2.2;
+    FINAL_BOSS.group.visible = true;
+    FINAL_BOSS.group.position.set(FINAL_BOSS.x, 3.0, -13.2);
+    FINAL_BOSS.y = 3.0;
+    FINAL_BOSS.z = -13.2;
+    setBarName('PROF. CRABTNIK');
+    showBossBar();
+    updateBossBar();
+    updateHUD();
+  }
+
+  function resetFinalBoss() {
+    FINAL_BOSS.alive = false;
+    FINAL_BOSS.defeated = false;
+    FINAL_BOSS.hp = 0;
+    FINAL_BOSS.phase = 1;
+    FINAL_BOSS.sweep = 0;
+    FINAL_BOSS.x = 0;
+    FINAL_BOSS.y = 3.0;
+    FINAL_BOSS.z = -13.2;
+    FINAL_BOSS.hitT = 0;
+    FINAL_BOSS.flashT = 0;
+    FINAL_BOSS.shotT = 1.8;
+    FINAL_BOSS.crabT = 2.2;
+    if (FINAL_BOSS.group) FINAL_BOSS.group.visible = false;
+    clearFinalShots();
+    hideBossBar();
+  }
+
+  /* ============================================================
      10. CAMERA / ENVIRONMENT ANIMATION
      ============================================================ */
   var camX = 0, playerLookX = 0;
@@ -2399,6 +3032,20 @@
     if (document.hidden && game.state === 'playing') togglePause();
   });
 
+  /* ---------- mobile: no text selection, no press callout, no OS menus ----------
+     A held or double-tapped FIRE button selected the word and opened the iOS
+     "Copy / Translate" bubble and the Android selection menu on top of the play
+     area. The CSS above removes the selection itself; these listeners remove
+     the menus the browsers still offer on a long press inside the page. */
+  function blockBrowserGesture(e) {
+    var t = e.target;
+    if (t && t.closest && t.closest('input, textarea')) return;   // never trap real fields
+    e.preventDefault();
+  }
+  document.addEventListener('contextmenu', blockBrowserGesture);
+  document.addEventListener('selectstart', blockBrowserGesture);
+  document.addEventListener('dragstart', blockBrowserGesture);
+
   function setTouchTarget(clientX) {
     touchTargetX = clamp(((clientX / window.innerWidth) - 0.5) * 2 * 10.7, -9.3, 9.3);
   }
@@ -2459,6 +3106,12 @@
   fireBtn.addEventListener('pointercancel', function () { touchFiring = false; });
   fireBtn.addEventListener('pointerleave', function () { touchFiring = false; });
   fireBtn.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+  /* iOS only drops the press loupe / callout when the touch itself is consumed.
+     touchend + touchcancel release the trigger even if the pointer stream is
+     interrupted by the system (incoming call, notification shade...). */
+  fireBtn.addEventListener('touchstart', function (e) { e.preventDefault(); }, { passive: false });
+  fireBtn.addEventListener('touchend', function () { touchFiring = false; }, { passive: true });
+  fireBtn.addEventListener('touchcancel', function () { touchFiring = false; }, { passive: true });
 
   /* ============================================================
      12. HELPERS + MAIN LOOP
