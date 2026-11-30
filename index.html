@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  Fight Invaders 3D v1.1.1 — vintage neon arcade in a single HTML file
+  Fight Invaders 3D v1.2.0 — vintage neon arcade in a single HTML file
   Copyright (C) 2026 GitKernelDesign
 
   This program is free software: you can redistribute it and/or modify it under
@@ -12,7 +12,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
-<meta name="version" content="1.1.1" />
+<meta name="version" content="1.2.0" />
 <meta name="description" content="Fight Invaders 3D — a vintage retro arcade game in a single HTML file. Procedural 3D, synthwave aesthetics, synthesized chiptune music and SFX." />
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImxpbmVhci1ncmFkaWVudC0xIiB4MT0iMTIuODYzIiB5MT0iOC4yNzEiIHgyPSIxMi44NjMiIHkyPSIxNy4xMDEiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjYjFhMDc0Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzdkNDM1ZSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHRpdGxlPmZpZ2h0SW52YWRlcnMzRC5zdmc8L3RpdGxlPgogIDxnIGlkPSJMYXllcl8xIiBkYXRhLW5hbWU9IkxheWVyIDEiPgogICAgPHBhdGggZD0iTTUgMCBMMTkgMCBDMjEuNzYxIDAgMjQgMi4yMzkgMjQgNSBMMjQgMTkgQzI0IDIxLjc2MSAyMS43NjEgMjQgMTkgMjQgTDUgMjQgQzIuMjM5IDI0IDAgMjEuNzYxIDAgMTkgTDAgNSBDMCAyLjIzOSAyLjIzOSAwIDUgMCBaIiBmaWxsPSIjMGQwZTIyIi8+CiAgICA8cGF0aCBkPSJNMy40OTcgMTMuNDY1IEMyLjUxMSA4LjMzOSA2LjIxNiAzLjIyIDEyIDMuMjIgQzE3Ljc4NCAzLjIyIDIxLjQ4OSA4LjMzOSAyMC41MDMgMTMuNDY1IFogTTMuODI0IDE0LjY4NCBDMy43MjMgMTQuMzkzIDMuNjM2IDE0LjA5NCAzLjU2NCAxMy43ODUgTDIwLjQzNiAxMy43ODUgQzIwLjM2NCAxNC4wOTQgMjAuMjc3IDE0LjM5MyAyMC4xNzYgMTQuNjg0IFogTTQuNjc5IDE2LjQ1IEM0LjQ3IDE2LjEyMSA0LjI4MSAxNS43NzQgNC4xMTYgMTUuNDEgTDE5Ljg4NCAxNS40MSBDMTkuNzE5IDE1Ljc3NCAxOS41MyAxNi4xMjEgMTkuMzIxIDE2LjQ1IFogTTYuMDk4IDE4LjE1MyBDNS43OTggMTcuODc0IDUuNTE1IDE3LjU3MyA1LjI1NCAxNy4yNSBMMTguNzQ2IDE3LjI1IEMxOC40ODUgMTcuNTczIDE4LjIwMiAxNy44NzQgMTcuOTAyIDE4LjE1MyBaIE04LjYzMyAxOS43ODkgQzguMDYxIDE5LjU0OCA3LjUxNiAxOS4yNDUgNy4wMDkgMTguODg5IEwxNi45OTEgMTguODg5IEMxNi40ODQgMTkuMjQ1IDE1LjkzOSAxOS41NDggMTUuMzY3IDE5Ljc4OSBaIiBmaWxsPSJ1cmwoI2xpbmVhci1ncmFkaWVudC0xKSIvPgogICAgPGc+CiAgICAgIDxwYXRoIGQ9Ik05Ljc0IDEwLjgwOSBMMTQuMjYgMTAuODA5IEMxNC4zOCAxMC44MDkgMTQuNDc4IDEwLjkwNyAxNC40NzggMTEuMDI3IEwxNC40NzggMTIuNzcyIEMxNC40NzggMTIuODkyIDE0LjM4IDEyLjk5IDE0LjI2IDEyLjk5IEw5Ljc0IDEyLjk5IEM5LjYyIDEyLjk5IDkuNTIyIDEyLjg5MiA5LjUyMiAxMi43NzIgTDkuNTIyIDExLjAyNyBDOS41MjIgMTAuOTA3IDkuNjIgMTAuODA5IDkuNzQgMTAuODA5IFoiIGZpbGw9IiMwZDBlMjIiLz4KICAgICAgPHBhdGggZD0iTTExLjc4MSA3LjMyIEwxMi4yMTkgNy4zMiBDMTIuMjY2IDcuMzIgMTIuMzA0IDcuMzU4IDEyLjMwNCA3LjQwNSBMMTIuMzA0IDExLjMyIEMxMi4zMDQgMTEuMzY3IDEyLjI2NiAxMS40MDUgMTIuMjE5IDExLjQwNSBMMTEuNzgxIDExLjQwNSBDMTEuNzM0IDExLjQwNSAxMS42OTYgMTEuMzY3IDExLjY5NiAxMS4zMiBMMTEuNjk2IDcuNDA1IEMxMS42OTYgNy4zNTggMTEuNzM0IDcuMzIgMTEuNzgxIDcuMzIgWiIgZmlsbD0iIzBkMGUyMiIvPgogICAgICA8cGF0aCBkPSJNMTAuOTAyIDkuMzYzIEwxMy4wOTggOS4zNjMgQzEzLjE5NiA5LjM2MyAxMy4yNzUgOS40NDIgMTMuMjc1IDkuNTM5IEwxMy4yNzUgMTEuNzIzIEMxMy4yNzUgMTEuODIgMTMuMTk2IDExLjkgMTMuMDk4IDExLjkgTDEwLjkwMiAxMS45IEMxMC44MDQgMTEuOSAxMC43MjUgMTEuODIgMTAuNzI1IDExLjcyMyBMMTAuNzI1IDkuNTM5IEMxMC43MjUgOS40NDIgMTAuODA0IDkuMzYzIDEwLjkwMiA5LjM2MyBaIiBmaWxsPSIjMGQwZTIyIi8+CiAgICAgIDxwYXRoIGQ9Ik00LjQ2MSAxMiBMMTkuNTM5IDEyIEMxOS41ODMgMTIgMTkuNjE4IDEyLjAzNiAxOS42MTggMTIuMDc5IEwxOS42MTggMTIuNTA4IEMxOS42MTggMTIuNTUxIDE5LjU4MyAxMi41ODcgMTkuNTM5IDEyLjU4NyBMNC40NjEgMTIuNTg3IEM0LjQxNyAxMi41ODcgNC4zODIgMTIuNTUxIDQuMzgyIDEyLjUwOCBMNC4zODIgMTIuMDc5IEM0LjM4MiAxMi4wMzYgNC40MTcgMTIgNC40NjEgMTIgWiIgZmlsbD0iIzBkMGUyMiIvPgogICAgICA8cGF0aCBkPSJNNy45NDggMTEuMTY3IEwxNi4wNTIgMTEuMTY3IEMxNi4wNzYgMTEuMTY3IDE2LjA5NCAxMS4xODYgMTYuMDk0IDExLjIwOSBMMTYuMDk0IDExLjQ0IEMxNi4wOTQgMTEuNDYzIDE2LjA3NiAxMS40ODIgMTYuMDUyIDExLjQ4MiBMNy45NDggMTEuNDgyIEM3LjkyNCAxMS40ODIgNy45MDYgMTEuNDYzIDcuOTA2IDExLjQ0IEw3LjkwNiAxMS4yMDkgQzcuOTA2IDExLjE4NiA3LjkyNCAxMS4xNjcgNy45NDggMTEuMTY3IFoiIGZpbGw9IiMwZDBlMjIiLz4KICAgIDwvZz4KICA8L2c+Cjwvc3ZnPgo=" />
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'" />
@@ -280,7 +280,7 @@
       <!-- hidden cheat: type "taito" on the title screen to pick a starting level -->
       <div id="levelPick" class="hidden"></div>
       <p id="ovHint" class="ov-hint"><span class="keys">← → / A·D</span> MOVE &nbsp;·&nbsp; <span class="keys">SPACE</span> FIRE &nbsp;·&nbsp; <span class="keys">P</span> PAUSE &nbsp;·&nbsp; <span class="keys">M</span> SOUND</p>
-      <p id="ovVersion" class="ov-version">v1.1.1</p>
+      <p id="ovVersion" class="ov-version">v1.2.0</p>
     </div>
   </div>
 
@@ -342,30 +342,85 @@
 
   window._camBase = { x: 0, y: 9.5, z: 26 };
   var camBase = window._camBase;
+  var camLook = { y: 1.7, z: -3 };    // aim point of the framing (x follows the ship)
 
   var fogDz = 13;                     // camera distance used to size the fog
+  var fogScale = 1;                   // orientation factor: wide windows see further into the fog
 
   // the boss arena is deeper than the classic waves: widen the fog so the boss is not a silhouette
   function applyFog() {
     // `game` is still undefined when frameCamera() first runs, hence the guard
     var boost = (game && (game.level === BOSS_LEVEL || game.level === FINAL_BOSS_LEVEL)) ? 1.5 : 1;
-    scene.fog.near = fogDz * 0.85 * boost;
-    scene.fog.far = fogDz * 2.7 * boost;
+    scene.fog.near = fogDz * 0.85 * boost * fogScale;
+    scene.fog.far = fogDz * 2.7 * boost * fogScale;
   }
+
+  /* ---------- framing ----------
+     The playfield is ~21 world units wide, so a phone in portrait cannot show it
+     from as close as a desktop window: the camera has to pull back, and letting
+     it do that alone turns the game into a distant top-down view — tiny ship,
+     huge empty foreground, flat perspective. The rules below keep the mobile
+     picture on the desktop model instead:
+       - the field width still fits, nothing is cropped;
+       - the lens opens up on tall screens, which brings the camera back in
+         (25% closer on a phone: a portrait window keeps a ~40° horizontal
+         field of view instead of the ~26° a fixed 55° vertical FOV leaves);
+       - the camera looks down on the playfield from the same angle as on the
+         desktop (VIEW_ANGLE), so near objects keep their scale against far ones;
+       - on tall screens it sits lower — VIEW_ANGLE_TALL — while keeping the
+         camera-to-playfield distance dz untouched, so the picture only gets a
+         lower eye line (more sky, a flatter grid) and never scales;
+       - the aim puts the ship on the same screen line as on the desktop
+         (SHIP_LINE = 79% down the screen), the fleet right above it, the sky
+         above that — the desktop's composition rather than a centred ship;
+       - the fog keeps following the camera distance, so the far rows fade alike.
+     At 16:9 every rule collapses to the values the desktop always had. */
+
+  var SHIP_Z = 7.5;                        // the ship's plane — the depth the width is fitted on
+  var SHIP_Y = 0.95;                       // the ship's rest height
+  var NEED_X = 10.9;                       // half-width of the playfield that must stay visible
+  var VIEW_ANGLE = THREE.MathUtils.degToRad(36);       // look-down angle the desktop camera has
+  var VIEW_ANGLE_TALL = THREE.MathUtils.degToRad(30);  // same distance, lower eye line on tall screens
+  var SHIP_LINE = 0.576;                   // ship's line below the centre, in half-screens (79% down)
+  var camFeel = 1;                         // keeps drift/shake the size it has on the desktop
 
   function frameCamera() {
     var w = window.innerWidth, h = window.innerHeight;
     var aspect = w / h;
-    camera.aspect = aspect; camera.fov = 55; camera.updateProjectionMatrix();
-    var vfov = THREE.MathUtils.degToRad(55);
-    var hfov = 2 * Math.atan(Math.tan(vfov / 2) * aspect);
-    var halfTan = Math.tan(hfov / 2);
-    var needX = 10.9;                                  // half-width of the playfield to fit
-    var dz = Math.max(10, Math.min(42, needX / halfTan));
-    camBase.z = 7.5 + dz;
-    camBase.y = 9.5 + Math.max(0, dz - 13) * 0.42;
+
+    // 0 on a desktop window (>= 1.45:1), 1 on a phone in portrait (<= 0.45:1)
+    var tall = clamp((1.45 - aspect) / 1.0, 0, 1.25);
+    var vfov = 55 + 15 * tall;
+    camera.aspect = aspect;
+    camera.fov = vfov;
+    camera.updateProjectionMatrix();
+
+    var halfV = Math.tan(THREE.MathUtils.degToRad(vfov) / 2);
+    var halfTan = halfV * aspect;                       // horizontal half-angle of the lens
+    var dz = clamp(NEED_X / halfTan, 10, 60);            // camera -> ship plane, set by the field width
+    var lookDown = VIEW_ANGLE + (VIEW_ANGLE_TALL - VIEW_ANGLE) * Math.min(tall, 1);
+    var pitch = lookDown - Math.atan(SHIP_LINE * halfV);  // puts the ship on SHIP_LINE
+
+    camBase.z = SHIP_Z + dz;                             // éloignement, unchanged by the eye line
+    camBase.y = SHIP_Y + Math.tan(lookDown) * dz;        // lowered on tall screens
+    camLook.z = -3;
+    camLook.y = camBase.y - Math.tan(pitch) * (camBase.z - camLook.z);
+
+    /* Fitting the same field width on a narrower screen pushes everything away:
+       a world-unit camera move then covers fewer pixels than on a 16:9 window.
+       Scaling it back by 16/9 ÷ aspect keeps the idle drift and the hit shake
+       the size they have on the desktop. */
+    camFeel = clamp((16 / 9) / aspect, 1, 5);
+
     camera.position.set(0, camBase.y, camBase.z);
-    camera.lookAt(0, 1.6, -3);
+    camera.lookAt(0, camLook.y, camLook.z);
+
+    /* The fog depth follows the same scale as the picture: on a wide window the
+       far rows can sit further back before they fade (+20%), on a tall one they
+       are already small, so the fog comes in to keep them readable (-15%). */
+    var wide = clamp((aspect - 0.9) / 0.2, 0, 1);   // 1 desktop/landscape, 0 portrait/tablet
+    fogScale = 0.85 + 0.35 * wide;
+
     fogDz = dz;
     applyFog();
     renderer.setSize(w, h);
@@ -420,6 +475,43 @@
     return t;
   }
 
+  /* cold night twin of the sun: same pale disc, a few craters instead of the
+     colour bands, and the very same retro slicing on the lower half — the moon
+     dissolves into horizontal bands under the haze just like the sunset does. */
+  function makeMoonTexture() {
+    var c = document.createElement('canvas'); c.width = c.height = 256;
+    var g = c.getContext('2d');
+    var grad = g.createRadialGradient(98, 92, 8, 128, 128, 116);
+    grad.addColorStop(0.0, '#ffffff');
+    grad.addColorStop(0.45, '#e6ecfb');
+    grad.addColorStop(0.85, '#bcc8e6');
+    grad.addColorStop(1.0, '#93a1c8');
+    g.fillStyle = grad;
+    g.beginPath(); g.arc(128, 128, 112, 0, Math.PI * 2); g.fill();
+    // craters, clipped to the disc so the rim stays clean
+    g.globalCompositeOperation = 'source-atop';
+    var craters = [
+      [98, 92, 19, 0.26], [156, 82, 11, 0.22], [168, 152, 22, 0.24],
+      [96, 162, 14, 0.20], [128, 126, 9, 0.16], [74, 128, 8, 0.14],
+      [122, 176, 26, 0.12]
+    ];
+    for (var i = 0; i < craters.length; i++) {
+      var cr = craters[i];
+      g.fillStyle = 'rgba(104,120,162,' + cr[3] + ')';
+      g.beginPath(); g.arc(cr[0], cr[1], cr[2], 0, Math.PI * 2); g.fill();
+    }
+    // the same hint of retro slicing as the sun, but only a hint: the bands stay
+    // thin and stop above the disc's bottom edge, so the moon keeps its round
+    // cap and is merely grazed by the haze instead of being sawn in half
+    g.globalCompositeOperation = 'destination-out';
+    g.fillStyle = '#000';                 // opaque fill: the bands must cut through
+    var y = 165, h = 6;
+    while (y < 240) { g.fillRect(0, y, 256, h); y += h + 14; h += 6; }
+    g.globalCompositeOperation = 'source-over';
+    var t = new THREE.CanvasTexture(c);
+    return t;
+  }
+
   /* ============================================================
      3. ENVIRONMENT — starfield, sun, grid floor, nebulae
      ============================================================ */
@@ -452,6 +544,74 @@
     scene.add(sun);
   })();
 
+  /* the moon stands in for the sun from the rush waves on: strictly the same
+     anchor (0, 15, -108) and the same 58-unit disc, so the sky line-up does not
+     move between day and night — the lower half still slips behind the grid
+     floor and reads as a reflection, exactly like the sun. Only the palette and
+     the texture change. */
+  var moon, moonHalo;
+  (function buildMoon() {
+    moonHalo = new THREE.Sprite(new THREE.SpriteMaterial({
+      map: glowTex, color: 0x9dc4ff, transparent: true, opacity: 0.26,
+      depthWrite: false, blending: THREE.AdditiveBlending, fog: false
+    }));
+    moonHalo.position.set(0, 15, -110);
+    moonHalo.scale.set(96, 96, 1);
+    moonHalo.visible = false;
+    scene.add(moonHalo);
+
+    moon = new THREE.Sprite(new THREE.SpriteMaterial({
+      map: makeMoonTexture(), transparent: true, depthWrite: false, fog: false, opacity: 0.95
+    }));
+    moon.position.set(0, 15, -108);
+    moon.scale.set(58, 58, 1);
+    moon.visible = false;
+    scene.add(moon);
+  })();
+
+  /* ---------- clouds ----------
+     Simple rectangular bars, stacked a few per cloud and kept half transparent.
+     They sit far past the fog, so their material ignores it (fog:false) and they
+     are drawn with depthWrite off — the transparency sorting then handles the
+     overlaps, including the ones crossing the sun or the moon. */
+  var clouds = [], cloudBars = [];
+  (function buildClouds() {
+    var defs = [
+      { x: -44, y: 22.5, z: -102, w: 42, h: 3.6, speed:  0.55 },
+      { x:  30, y: 19.5, z:  -99, w: 30, h: 3.0, speed:  0.40 },
+      { x:   4, y: 26.0, z: -106, w: 48, h: 4.0, speed:  0.30 },
+      { x: -16, y: 37.0, z: -104, w: 34, h: 3.2, speed: -0.35 },
+      { x:  26, y: 45.0, z: -100, w: 26, h: 2.6, speed: -0.45 }
+    ];
+    defs.forEach(function (d, i) {
+      var g = new THREE.Group();
+      // three bars: main body, a shorter top and a small base, like blocky puffs
+      var bars = [
+        { dy: 0,            dw: 1.00, dh: 1.00, o: 0.22 },
+        { dy: d.h * 1.25,   dw: 0.58, dh: 0.72, o: 0.16 },
+        { dy: -d.h * 1.20,  dw: 0.74, dh: 0.66, o: 0.13 }
+      ];
+      bars.forEach(function (b) {
+        var mat = new THREE.MeshBasicMaterial({
+          color: 0xa79ad8, transparent: true, opacity: b.o,
+          depthWrite: false, fog: false
+        });
+        var mesh = new THREE.Mesh(new THREE.PlaneGeometry(d.w * b.dw, d.h * b.dh), mat);
+        mesh.position.set(0, b.dy, 0);
+        mesh.userData.baseOpacity = b.o;
+        g.add(mesh);
+        cloudBars.push(mesh);
+      });
+      g.position.set(d.x, d.y, d.z);
+      g.userData.x = d.x;
+      g.userData.speed = d.speed;
+      g.userData.phase = i * 1.7;
+      g.visible = false;                  // sky belongs to the night waves only — syncSky decides
+      scene.add(g);
+      clouds.push(g);
+    });
+  })();
+
   var gridTex = makeGridTexture();
   var gridMat = new THREE.MeshBasicMaterial({
     map: gridTex, transparent: true, opacity: 0.72, depthWrite: false, fog: true
@@ -481,10 +641,44 @@
   })();
 
   var tmpColor = new THREE.Color();
+
+  /* ---------- sky mood ----------
+     Levels 1-6 keep the synthwave sunset. From the first rush wave to the final
+     boss (7-12) the moon takes the sun's place and the whole sky cools down:
+     darker background, dimmer lights and grid. Called on every level start, so
+     it also covers the title screen and a retry. */
+  var nightMode = false;
+  function syncSky() {
+    var lvl = game ? game.level : 1;
+    nightMode = !!(game && (isRushLevel(lvl) || lvl === FINAL_BOSS_LEVEL));
+
+    var bg = nightMode ? 0x02040c : 0x05010f;
+    scene.background.setHex(bg);
+    scene.fog.color.setHex(bg);
+    renderer.setClearColor(bg, 1);
+
+    sun.visible = !nightMode;
+    moon.visible = nightMode;
+    moonHalo.visible = nightMode;
+
+    hemi.intensity = nightMode ? 0.40 : 0.65;
+    ambient.intensity = nightMode ? 0.70 : 0.90;
+    key.intensity = nightMode ? 0.72 : 1.05;
+    key.color.setHex(nightMode ? 0xb9c8ff : 0xfff1d6);   // cold moonlight instead of a warm sun
+    rim.intensity = nightMode ? 0.38 : 0.50;
+
+    /* the clouds are part of the night sky: no cloud on the classic waves (1-6),
+       they only drift in from the rush waves on (7-12). */
+    var cloudColor = nightMode ? 0x4a5a86 : 0xa79ad8;
+    for (var i = 0; i < cloudBars.length; i++) cloudBars[i].material.color.setHex(cloudColor);
+    for (var ci = 0; ci < clouds.length; ci++) clouds[ci].visible = nightMode;
+  }
+
   function setEmissivePulse(t) {
     var hue = (t * 0.018) % 1;
     tmpColor.setHSL(hue, 0.95, 0.55);
     gridMat.color.copy(tmpColor);
+    if (nightMode) gridMat.color.multiplyScalar(0.68);
     starMat.color.setHSL(0.55 + Math.sin(t * 0.09) * 0.05, 0.28, 0.78);
   }
 
@@ -1460,6 +1654,7 @@
     game.crabs.forEach(function (c) { scene.remove(c.group); });
     game.crabs = [];
     applyFog();
+    syncSky();
     var f = game.formation;
     f.fx = 0; f.fz = 0; f.tick = 0;
     if (game.level === BOSS_LEVEL) { game.rush = null; buildBossArena(); return; }
@@ -2959,32 +3154,51 @@
   function updateCamera(dt, t) {
     camX = lerp(camX, game.playerX * 0.30, 1 - Math.exp(-dt * 4));
     playerLookX = lerp(playerLookX, game.playerX * 0.45, 1 - Math.exp(-dt * 4));
-    var sh = game.shake > 0 ? game.shake : 0;
+    var sh = (game.shake > 0 ? game.shake : 0) * camFeel;
     camera.position.x = camX + (sh > 0 ? (Math.random() - 0.5) * sh * 1.1 : 0);
-    camera.position.y = camBase.y + Math.sin(t * 0.55) * 0.3 + (sh > 0 ? (Math.random() - 0.5) * sh * 0.7 : 0);
+    camera.position.y = camBase.y + Math.sin(t * 0.55) * 0.3 * camFeel + (sh > 0 ? (Math.random() - 0.5) * sh * 0.7 : 0);
     camera.position.z = camBase.z;
-    camera.lookAt(playerLookX, 1.7, -3);
-    if (sh > 0) game.shake = Math.max(0, game.shake - dt * 2.0);
+    camera.lookAt(playerLookX, camLook.y, camLook.z);
+    if (game.shake > 0) game.shake = Math.max(0, game.shake - dt * 2.0);
   }
 
   function updateEnvironment(dt, t) {
     // starfield sway
     stars.rotation.y = t * 0.004;
-    starMat.opacity = 0.72 + Math.sin(t * 2.3) * 0.2;
+    starMat.opacity = (nightMode ? 0.62 : 0.72) + Math.sin(t * 2.3) * 0.2;
 
     // scrolling retro grid + hue cycle
     gridTex.offset.y = (t * 0.42) % 1;
-    gridMat.opacity = 0.62 + Math.sin(t * 1.4) * 0.12;
+    gridMat.opacity = (nightMode ? 0.44 : 0.62) + Math.sin(t * 1.4) * 0.12;
 
-    // sun pulse
+    // sun pulse by day, moon glow by night
     var sunPulse = 1 + Math.sin(t * 0.8) * 0.035;
     sun.scale.set(58 * sunPulse, 58 * sunPulse, 1);
     sun.material.opacity = 0.85 + Math.sin(t * 1.1) * 0.1;
+    moon.material.opacity = 0.88 + Math.sin(t * 0.55) * 0.08;
+    moonHalo.material.opacity = 0.20 + (Math.sin(t * 0.7) + 1) * 0.05;
+
+    // clouds (night levels only): slow drift across the sky, wrapping around,
+    // and a soft breathing on each bar
+    if (nightMode) {
+      for (var ci = 0; ci < clouds.length; ci++) {
+        var cl = clouds[ci];
+        cl.userData.x += cl.userData.speed * dt;
+        if (cl.userData.x > 88) cl.userData.x -= 176;
+        else if (cl.userData.x < -88) cl.userData.x += 176;
+        cl.position.x = cl.userData.x;
+        var breathe = 0.82 + Math.sin(t * 0.42 + cl.userData.phase) * 0.18;
+        for (var bi = 0; bi < cl.children.length; bi++) {
+          var bar = cl.children[bi];
+          bar.material.opacity = bar.userData.baseOpacity * breathe;
+        }
+      }
+    }
 
     // nebulae drift
     for (var i = 0; i < nebulae.length; i++) {
       var n = nebulae[i];
-      n.material.opacity = 0.10 + (Math.sin(t * 0.7 + i * 2.1) + 1) * 0.065;
+      n.material.opacity = (0.10 + (Math.sin(t * 0.7 + i * 2.1) + 1) * 0.065) * (nightMode ? 0.45 : 1);
       n.position.x += Math.sin(t * 0.11 + i * 1.7) * dt * 0.35;
     }
 
