@@ -6,11 +6,21 @@ Fight Invaders 3D revisite le classique *Space Invaders* avec une esthétique sy
 rendu 3D procédural, musique chiptune et effets sonores synthétisés à la volée — sans aucune
 requête réseau, sans serveur, sans compte.
 
+**Jouer en ligne** — [kerneldesign.net/ressources/fightInvaders3D](https://kerneldesign.net/ressources/fightInvaders3D/)
+
+La même page, hébergée sur le web : rien à installer, la partie se lance dans l'onglet et le jeu
+n'émet aucune requête une fois chargé.
+
 ![Fight Invaders 3D — le niveau 6 et son boss crab](screenshots/gameplay.png)
 
 *Le niveau 6 et son boss, dans l'application Electron.*
 
 ## Télécharger
+
+**En ligne (toutes plateformes)** — [kerneldesign.net/ressources/fightInvaders3D](https://kerneldesign.net/ressources/fightInvaders3D/)
+
+Aucun fichier à télécharger : le jeu tourne directement dans le navigateur, sur ordinateur comme
+sur téléphone.
 
 **Application de bureau (Linux x86_64)** — [dernière release](https://github.com/GitKernelDesign/FightInvaders3D/releases/latest)
 
@@ -27,8 +37,8 @@ Sur une distribution sans `libfuse2` (Ubuntu 22.04 et suivants) :
 APPIMAGE_EXTRACT_AND_RUN=1 ./FightInvaders3D-1.2.0-x86_64.AppImage
 ```
 
-**Dans le navigateur** — rien à télécharger : ouvrir `index.html` dans un navigateur moderne
-(Chrome, Firefox, Edge, Safari), en double-cliquant le fichier ou via `file://`.
+**Dans le navigateur, sans réseau** — ouvrir le fichier `index.html` dans un navigateur moderne
+(Chrome, Firefox, Edge, Safari), en double-cliquant dessus ou via `file://`.
 
 ## Fonctionnalités
 
