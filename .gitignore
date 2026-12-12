@@ -2,3 +2,20 @@
 Thumbs.db
 *.swp
 *~
+
+# Electron toolchain
+node_modules/
+dist/
+build/icon.png
+
+# Build artifacts (published as GitHub release assets, never committed)
+*.AppImage
+*.exe
+*.blockmap
+*.snap
+*.deb
+*.rpm
+*.dmg
+
+# Loose captures kept on the author's machine
+Capture d’écran*

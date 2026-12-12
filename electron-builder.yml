@@ -1,0 +1,61 @@
+appId: net.kerneldesign.fightinvaders3d
+productName: Fight Invaders 3D
+copyright: Copyright © 2026 GitKernelDesign
+
+directories:
+  output: dist
+  buildResources: build
+
+# The game is one HTML file; the shell is one script. Nothing else is packed.
+files:
+  - index.html
+  - electron/main.js
+  - package.json
+  - build/icon.png
+
+asar: true
+
+linux:
+  executableName: fightinvaders3d
+  category: Game
+  synopsis: Vintage neon arcade shooter in procedural 3D
+  icon: icon.png
+  target:
+    - target: AppImage
+      arch:
+        - x64
+  artifactName: FightInvaders3D-${version}-x86_64.${ext}
+  # the window is associated with the .desktop entry, so launchers show the game
+  syncDesktopName: true
+  desktop:
+    entry:
+      Name: Fight Invaders 3D
+      GenericName: Arcade Game
+      Comment: Vintage neon arcade shooter in procedural 3D
+      Keywords: arcade;invaders;shooter;retro;neon;3d;
+      Categories: Game;ArcadeGame;
+
+win:
+  icon: icon.png
+  legalTrademarks: Fight Invaders 3D
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+
+nsis:
+  artifactName: FightInvaders3D-${version}-Setup.${ext}
+  oneClick: false
+  perMachine: false
+  allowElevation: true
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: always
+  createStartMenuShortcut: true
+  shortcutName: Fight Invaders 3D
+  runAfterFinish: true
+
+portable:
+  artifactName: FightInvaders3D-${version}-Portable.${ext}

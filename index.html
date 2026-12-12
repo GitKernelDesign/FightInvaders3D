@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  Fight Invaders 3D v1.2.0 — vintage neon arcade in a single HTML file
+  Fight Invaders 3D v1.3.0 — vintage neon arcade in a single HTML file
   Copyright (C) 2026 GitKernelDesign
 
   This program is free software: you can redistribute it and/or modify it under
@@ -11,8 +11,12 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
-<meta name="version" content="1.2.0" />
+<!-- interactive-widget: a phone keyboard shrinks the page instead of covering it,
+     so the SECRET CODE panel stays whole while the code is typed. Browsers that
+     do not know the key ignore it; those are covered by the visual-viewport
+     measurement in syncCodeKeyboard(). -->
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content" />
+<meta name="version" content="1.3.0" />
 <meta name="description" content="Fight Invaders 3D — a vintage retro arcade game in a single HTML file. Procedural 3D, synthwave aesthetics, synthesized chiptune music and SFX." />
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImxpbmVhci1ncmFkaWVudC0xIiB4MT0iMTIuODYzIiB5MT0iOC4yNzEiIHgyPSIxMi44NjMiIHkyPSIxNy4xMDEiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjYjFhMDc0Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzdkNDM1ZSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHRpdGxlPmZpZ2h0SW52YWRlcnMzRC5zdmc8L3RpdGxlPgogIDxnIGlkPSJMYXllcl8xIiBkYXRhLW5hbWU9IkxheWVyIDEiPgogICAgPHBhdGggZD0iTTUgMCBMMTkgMCBDMjEuNzYxIDAgMjQgMi4yMzkgMjQgNSBMMjQgMTkgQzI0IDIxLjc2MSAyMS43NjEgMjQgMTkgMjQgTDUgMjQgQzIuMjM5IDI0IDAgMjEuNzYxIDAgMTkgTDAgNSBDMCAyLjIzOSAyLjIzOSAwIDUgMCBaIiBmaWxsPSIjMGQwZTIyIi8+CiAgICA8cGF0aCBkPSJNMy40OTcgMTMuNDY1IEMyLjUxMSA4LjMzOSA2LjIxNiAzLjIyIDEyIDMuMjIgQzE3Ljc4NCAzLjIyIDIxLjQ4OSA4LjMzOSAyMC41MDMgMTMuNDY1IFogTTMuODI0IDE0LjY4NCBDMy43MjMgMTQuMzkzIDMuNjM2IDE0LjA5NCAzLjU2NCAxMy43ODUgTDIwLjQzNiAxMy43ODUgQzIwLjM2NCAxNC4wOTQgMjAuMjc3IDE0LjM5MyAyMC4xNzYgMTQuNjg0IFogTTQuNjc5IDE2LjQ1IEM0LjQ3IDE2LjEyMSA0LjI4MSAxNS43NzQgNC4xMTYgMTUuNDEgTDE5Ljg4NCAxNS40MSBDMTkuNzE5IDE1Ljc3NCAxOS41MyAxNi4xMjEgMTkuMzIxIDE2LjQ1IFogTTYuMDk4IDE4LjE1MyBDNS43OTggMTcuODc0IDUuNTE1IDE3LjU3MyA1LjI1NCAxNy4yNSBMMTguNzQ2IDE3LjI1IEMxOC40ODUgMTcuNTczIDE4LjIwMiAxNy44NzQgMTcuOTAyIDE4LjE1MyBaIE04LjYzMyAxOS43ODkgQzguMDYxIDE5LjU0OCA3LjUxNiAxOS4yNDUgNy4wMDkgMTguODg5IEwxNi45OTEgMTguODg5IEMxNi40ODQgMTkuMjQ1IDE1LjkzOSAxOS41NDggMTUuMzY3IDE5Ljc4OSBaIiBmaWxsPSJ1cmwoI2xpbmVhci1ncmFkaWVudC0xKSIvPgogICAgPGc+CiAgICAgIDxwYXRoIGQ9Ik05Ljc0IDEwLjgwOSBMMTQuMjYgMTAuODA5IEMxNC4zOCAxMC44MDkgMTQuNDc4IDEwLjkwNyAxNC40NzggMTEuMDI3IEwxNC40NzggMTIuNzcyIEMxNC40NzggMTIuODkyIDE0LjM4IDEyLjk5IDE0LjI2IDEyLjk5IEw5Ljc0IDEyLjk5IEM5LjYyIDEyLjk5IDkuNTIyIDEyLjg5MiA5LjUyMiAxMi43NzIgTDkuNTIyIDExLjAyNyBDOS41MjIgMTAuOTA3IDkuNjIgMTAuODA5IDkuNzQgMTAuODA5IFoiIGZpbGw9IiMwZDBlMjIiLz4KICAgICAgPHBhdGggZD0iTTExLjc4MSA3LjMyIEwxMi4yMTkgNy4zMiBDMTIuMjY2IDcuMzIgMTIuMzA0IDcuMzU4IDEyLjMwNCA3LjQwNSBMMTIuMzA0IDExLjMyIEMxMi4zMDQgMTEuMzY3IDEyLjI2NiAxMS40MDUgMTIuMjE5IDExLjQwNSBMMTEuNzgxIDExLjQwNSBDMTEuNzM0IDExLjQwNSAxMS42OTYgMTEuMzY3IDExLjY5NiAxMS4zMiBMMTEuNjk2IDcuNDA1IEMxMS42OTYgNy4zNTggMTEuNzM0IDcuMzIgMTEuNzgxIDcuMzIgWiIgZmlsbD0iIzBkMGUyMiIvPgogICAgICA8cGF0aCBkPSJNMTAuOTAyIDkuMzYzIEwxMy4wOTggOS4zNjMgQzEzLjE5NiA5LjM2MyAxMy4yNzUgOS40NDIgMTMuMjc1IDkuNTM5IEwxMy4yNzUgMTEuNzIzIEMxMy4yNzUgMTEuODIgMTMuMTk2IDExLjkgMTMuMDk4IDExLjkgTDEwLjkwMiAxMS45IEMxMC44MDQgMTEuOSAxMC43MjUgMTEuODIgMTAuNzI1IDExLjcyMyBMMTAuNzI1IDkuNTM5IEMxMC43MjUgOS40NDIgMTAuODA0IDkuMzYzIDEwLjkwMiA5LjM2MyBaIiBmaWxsPSIjMGQwZTIyIi8+CiAgICAgIDxwYXRoIGQ9Ik00LjQ2MSAxMiBMMTkuNTM5IDEyIEMxOS41ODMgMTIgMTkuNjE4IDEyLjAzNiAxOS42MTggMTIuMDc5IEwxOS42MTggMTIuNTA4IEMxOS42MTggMTIuNTUxIDE5LjU4MyAxMi41ODcgMTkuNTM5IDEyLjU4NyBMNC40NjEgMTIuNTg3IEM0LjQxNyAxMi41ODcgNC4zODIgMTIuNTUxIDQuMzgyIDEyLjUwOCBMNC4zODIgMTIuMDc5IEM0LjM4MiAxMi4wMzYgNC40MTcgMTIgNC40NjEgMTIgWiIgZmlsbD0iIzBkMGUyMiIvPgogICAgICA8cGF0aCBkPSJNNy45NDggMTEuMTY3IEwxNi4wNTIgMTEuMTY3IEMxNi4wNzYgMTEuMTY3IDE2LjA5NCAxMS4xODYgMTYuMDk0IDExLjIwOSBMMTYuMDk0IDExLjQ0IEMxNi4wOTQgMTEuNDYzIDE2LjA3NiAxMS40ODIgMTYuMDUyIDExLjQ4MiBMNy45NDggMTEuNDgyIEM3LjkyNCAxMS40ODIgNy45MDYgMTEuNDYzIDcuOTA2IDExLjQ0IEw3LjkwNiAxMS4yMDkgQzcuOTA2IDExLjE4NiA3LjkyNCAxMS4xNjcgNy45NDggMTEuMTY3IFoiIGZpbGw9IiMwZDBlMjIiLz4KICAgIDwvZz4KICA8L2c+Cjwvc3ZnPgo=" />
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'" />
@@ -123,11 +127,19 @@
     transition:opacity .25s ease; cursor:pointer;
   }
   .overlay.hidden { opacity:0; pointer-events:none; }
+  /* the victory beat: the panel dissolves so the fireworks own the sky */
+  .overlay.celebrate { background:radial-gradient(ellipse at center, rgba(4,2,16,0) 28%, rgba(3,1,12,.62) 100%); }
+  .overlay.celebrate .overlay-panel { background:transparent; border-color:transparent; box-shadow:none; }
   .overlay-panel {
     padding:clamp(20px,4vw,34px) clamp(22px,5vw,44px); max-width:min(92vw,620px);
     max-height:94vh; overflow-y:auto;
     border:2px solid rgba(255,47,214,.7); border-radius:16px; background:rgba(7,3,24,.82);
     box-shadow:0 0 28px rgba(255,47,214,.38), inset 0 0 22px rgba(125,249,255,.14);
+    /* deliberately no transition on the transform: syncCodeKeyboard() zeroes the
+       lift, measures the panel, then applies it again, and a transition would
+       hand it the rects of the slide it is in the middle of. The phone's own
+       keyboard animation already sends one resize per frame, which is what
+       makes the panel ride along smoothly. */
   }
   .ov-icon { display:block; width:clamp(56px,13vw,88px); height:auto; margin:0 auto 12px;
     filter:drop-shadow(0 0 10px rgba(255,47,214,.85)) drop-shadow(0 0 26px rgba(125,249,255,.45)); }
@@ -151,6 +163,93 @@
   .ov-hint .keys { color:var(--cyan); }
   .ov-version { margin:14px 0 0; font-size:clamp(6px,1.2vw,8px); color:#6f7fa6; letter-spacing:.24em; }
   @keyframes blink { 50% { opacity:0; } }
+
+  /* ---------- the poop, the cheat code's door on the title screen ----------
+     It sits in the panel's own flow rather than pinned to a corner: the panel
+     is a scroll container on short screens, and a corner pin would ride up
+     over the scoreboard. Dimmed to a suggestion until it is pointed at, so the
+     title screen still reads as a title screen.
+
+     The sprite is centred by the flex box, not by a text baseline: an emoji
+     glyph hangs under its baseline and never sat square in the ring, while an
+     SVG fills exactly the box it is given. */
+  .ov-cheat-btn { display:none; margin:14px auto 2px; padding:0;
+    width:clamp(34px,5.6vw,46px); height:clamp(34px,5.6vw,46px); box-sizing:border-box;
+    align-items:center; justify-content:center;
+    background:radial-gradient(circle at 50% 115%, rgba(255,225,79,.16), rgba(9,4,28,.94) 70%);
+    border:2px solid rgba(255,225,79,.45); border-radius:50%;
+    cursor:pointer; opacity:.55; -webkit-tap-highlight-color:transparent;
+    transition:opacity .2s ease, transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+  .ov-cheat-btn.show { display:flex; }
+  /* 12 art pixels across, so the sprite is drawn at 24 or 36 CSS px: whole
+     pixels per art pixel, which is what keeps the art from turning to mush */
+  .ov-cheat-sprite { display:block; flex:none; width:24px; height:24px; shape-rendering:crispEdges; }
+  /* the badge only has room for the 36px sprite once its content box is that
+     wide: clamp(34px,5.6vw,46px) reaches 40px at 714px of viewport */
+  @media (min-width:720px) { .ov-cheat-sprite { width:36px; height:36px; } }
+  /* the coarse-pointer badge is 46px, so the sprite grows with it */
+  @media (pointer:coarse) { .ov-cheat-sprite { width:36px; height:36px; } }
+  /* once a finished run has handed the code over, the door stops being a secret
+     (declared before the hover rules so pointing at it still wins) */
+  .ov-cheat-btn.lit { opacity:.85; border-color:rgba(255,225,79,.75);
+    box-shadow:0 0 14px rgba(255,225,79,.4); }
+  .ov-cheat-btn:hover, .ov-cheat-btn:focus-visible {
+    opacity:1; transform:scale(1.1);
+    border-color:rgba(255,225,79,.9); box-shadow:0 0 16px rgba(255,225,79,.55); outline:none; }
+  .ov-cheat-btn:active { transform:scale(.94); }
+  /* a thumb needs more than the 34px a mouse can aim at */
+  @media (pointer:coarse) { .ov-cheat-btn { width:46px; height:46px; } }
+
+  /* ---------- the code screen: the door asks for the word ----------
+     Five sockets that fill as the word is typed, the next one blinking like an
+     arcade password prompt. A wrong word shakes them red and empties them.
+
+     The <input> laid over them is invisible on purpose: a phone only raises its
+     keyboard for a real, laid-out field that is focused during the tap that
+     asked for it, and a field is also what a screen reader can type into. */
+  /* the sockets are the phone's typing surface: the invisible field lies over
+     them, so a tap anywhere on this box focuses it — and focusing it by hand is
+     what raises the keyboard again after the system has put it away */
+  .code-entry { position:relative; display:flex; justify-content:center; margin:0 0 16px; cursor:text; }
+  .code-entry.hidden { display:none; }
+  /* a thumb needs a taller target than five small boxes give it */
+  @media (pointer:coarse) { .code-entry { padding:8px 0; } }
+  .code-slots { display:flex; gap:clamp(5px,1.1vw,9px); justify-content:center; }
+  .code-slot { display:flex; align-items:center; justify-content:center;
+    width:clamp(18px,3.4vw,26px); height:clamp(24px,4.2vw,34px); box-sizing:border-box;
+    border:2px solid rgba(125,249,255,.32); border-radius:3px; background:rgba(9,4,28,.9);
+    font-family:inherit; font-size:clamp(10px,2.1vw,15px); letter-spacing:.08em;
+    color:var(--yellow); text-shadow:0 0 10px rgba(255,225,79,.75); }
+  .code-slot.on { border-color:rgba(255,225,79,.6); }
+  .code-slot.next { border-color:rgba(255,225,79,.85); animation:codeCaret 1s steps(2) infinite; }
+  @keyframes codeCaret { 50% { background:rgba(255,225,79,.22); } }
+  .code-input { position:absolute; inset:0; width:100%; height:100%; margin:0; padding:0;
+    border:0; background:transparent; cursor:text;
+    color:transparent; caret-color:transparent; outline:none;
+    /* The text is invisible, the field is not. `opacity:0` and `user-select:none`
+       are both known to keep a phone from raising — or from typing into — a
+       field, and the page-wide `*` rule sets the second one on every element, so
+       the field buys its selection rights back here. The caret and the selection
+       are erased instead of the element, which looks the same and behaves less
+       like something the system may skip. */
+    -webkit-user-select:text; -moz-user-select:text; user-select:text;
+    -webkit-touch-callout:default;
+    font-family:inherit; font-size:16px; /* 16px keeps iOS from zooming on focus */
+    -webkit-appearance:none; appearance:none; }
+  .code-input::selection { background:transparent; }
+  /* A phone keyboard does not resize the layout viewport, it covers the bottom
+     of it: the centred panel keeps its place and the sockets end up behind the
+     keys. syncCodeKeyboard() measures the hidden band and writes the lift into
+     --kb-shift; the class only carries it while there is something to lift. */
+  .overlay.kb-up .overlay-panel { transform:translateY(var(--kb-shift, 0px)); }
+  /* while the field holds the focus, the sockets say so (no caret to see) —
+     the blinking next socket keeps its brighter ring */
+  .code-entry:focus-within .code-slot:not(.next) { border-color:rgba(255,225,79,.55);
+    box-shadow:0 0 6px rgba(255,225,79,.18); }
+  .code-entry.wrong .code-slot { border-color:#ff4d6d; color:#ff4d6d;
+    box-shadow:0 0 10px rgba(255,77,109,.5); animation:none; }
+  .code-entry.wrong { animation:codeShake .3s steps(2) 1; }
+  @keyframes codeShake { 25% { transform:translateX(-5px); } 75% { transform:translateX(5px); } }
   .ov-btn {
     font-family:inherit; font-size:clamp(10px,2vw,14px); letter-spacing:.14em; color:#0b0418;
     background:var(--yellow); border:none; border-radius:8px; padding:14px 28px; cursor:pointer;
@@ -182,6 +281,18 @@
   .score-board tr.sb-new td { color:#ffe14f; background:rgba(255,225,79,.14); }
   .score-board tr:last-child td { border-bottom:none; }
   .score-board td.sb-empty { color:#7f92b8; padding:12px 6px; border-bottom:none; text-align:center; }
+
+  /* ---------- the cheat code, handed out at the end of the run ----------
+     A dashed ticket rather than a line of text: it has to read as a reward
+     handed over, and it needs its own space between the score and the board. */
+  .ov-cheat { display:inline-block; margin:14px 0 16px; padding:9px 16px;
+    border:1px dashed rgba(255,225,79,.55); border-radius:10px;
+    background:rgba(255,190,60,.08); line-height:1.7;
+    font-size:clamp(8px,1.7vw,11px); letter-spacing:.16em;
+    color:var(--yellow); text-shadow:0 0 12px rgba(255,190,80,.85); }
+  .ov-cheat.hidden { display:none; }
+  .ov-cheat b { color:#fff; letter-spacing:.26em; animation:cheatBlink 1.5s ease-in-out infinite; }
+  @keyframes cheatBlink { 0%,100% { opacity:1; text-shadow:0 0 14px #fff; } 50% { opacity:.45; text-shadow:none; } }
 
   /* ---------- hidden cheat level select ---------- */
   #levelPick { display:flex; flex-wrap:wrap; gap:clamp(8px,1.6vw,14px); justify-content:center; margin:18px 0 0; }
@@ -265,6 +376,15 @@
       <h1 id="ovTitle" class="ov-title">FIGHT INVADERS 3D</h1>
       <p id="ovSub" class="ov-sub">VINTAGE NEON EDITION</p>
       <p id="ovScore" class="ov-score"></p>
+      <div id="codeEntry" class="code-entry hidden">
+        <div id="codeSlots" class="code-slots" role="status" aria-live="polite"></div>
+        <!-- the field is invisible but laid out: focusing it (on arrival, on a
+             tap, or from the KEYBOARD button) is what raises a phone keyboard -->
+        <input id="codeInput" class="code-input" type="text" maxlength="5"
+          inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="off"
+          spellcheck="false" enterkeyhint="done" aria-label="Cheat code, 5 letters" />
+      </div>
+      <p id="ovCheat" class="ov-cheat hidden"></p>
       <table id="scoreBoard" class="score-board hidden" aria-label="Local top scores">
         <caption>TOP 5 — LOCAL RECORDS</caption>
         <thead>
@@ -277,10 +397,16 @@
         <button id="ovBtn" class="ov-btn">START</button>
         <button id="ovBtn2" class="ov-btn ov-btn-alt hidden" style="display:none">MAIN MENU</button>
       </div>
-      <!-- hidden cheat: type "taito" on the title screen to pick a starting level -->
+      <!-- hidden cheat: a word typed (or entered on the title screen) opens the level select -->
       <div id="levelPick" class="hidden"></div>
       <p id="ovHint" class="ov-hint"><span class="keys">← → / A·D</span> MOVE &nbsp;·&nbsp; <span class="keys">SPACE</span> FIRE &nbsp;·&nbsp; <span class="keys">P</span> PAUSE &nbsp;·&nbsp; <span class="keys">M</span> SOUND</p>
-      <p id="ovVersion" class="ov-version">v1.2.0</p>
+      <p id="ovVersion" class="ov-version">v1.3.0</p>
+      <!-- hidden cheat: the poop on the title screen asks for the code -->
+      <button id="ovCheatBtn" class="ov-cheat-btn" type="button"
+        title="Cheat code" aria-label="Cheat code — enter the code">
+        <svg id="ovCheatSprite" class="ov-cheat-sprite" viewBox="0 0 12 12"
+          shape-rendering="crispEdges" aria-hidden="true" focusable="false"></svg>
+      </button>
     </div>
   </div>
 
@@ -348,9 +474,10 @@
   var fogScale = 1;                   // orientation factor: wide windows see further into the fog
 
   // the boss arena is deeper than the classic waves: widen the fog so the boss is not a silhouette
+  // (the breakout arena reaches as far back — its back crab sits behind the wall)
   function applyFog() {
     // `game` is still undefined when frameCamera() first runs, hence the guard
-    var boost = (game && (game.level === BOSS_LEVEL || game.level === FINAL_BOSS_LEVEL)) ? 1.5 : 1;
+    var boost = (game && (game.level === BOSS_LEVEL || game.level === FINAL_BOSS_LEVEL || isBreakoutLevel())) ? 1.5 : 1;
     scene.fog.near = fogDz * 0.85 * boost * fogScale;
     scene.fog.far = fogDz * 2.7 * boost * fogScale;
   }
@@ -459,6 +586,26 @@
     return t;
   }
 
+  /* The sunset's retro dissolve, measured in the sun's own 256-pixel disc:
+     horizontal bands that thicken as they descend, the last one running past the
+     bottom rim so the disc is sawn off clean instead of ending on a curve. It
+     lives in one place because the Earth of the breakout waves (13-18) is cut by
+     the very same blade — see EARTH_BAND_GLSL below. */
+  var SUN_C = 128, SUN_R = 112;
+  var SUN_BANDS = (function () {
+    var spans = [], y = 142, h = 4;
+    while (y < 246) { spans.push([y, h]); y += h + 11; h += 4; }
+    return spans;
+  })();
+
+  /* One disc for the whole sky. The sun and the moon are 58-unit sprites whose
+     textures draw their disc at SUN_R of their 256-pixel quad, which is a 25.375
+     world-unit radius; the Earth is a sphere, so its geometry takes that radius
+     straight — the three bodies then read as one and the same globe, and the
+     blade below cuts all of them on the same circle. */
+  var SKY_QUAD = 58;                       // the sprite side that frames the disc
+  var SKY_R = SKY_QUAD * SUN_R / 256;      // the disc itself: 25.375 world units
+
   function makeSunTexture() {
     var c = document.createElement('canvas'); c.width = c.height = 256;
     var g = c.getContext('2d');
@@ -467,17 +614,17 @@
     grad.addColorStop(0.45, '#ff9a3d');
     grad.addColorStop(1.0, '#ff2d78');
     g.fillStyle = grad;
-    g.beginPath(); g.arc(128, 128, 112, 0, Math.PI * 2); g.fill();
+    g.beginPath(); g.arc(SUN_C, SUN_C, SUN_R, 0, Math.PI * 2); g.fill();
     g.globalCompositeOperation = 'destination-out';
-    var y = 142, h = 4;
-    while (y < 246) { g.fillRect(0, y, 256, h); y += h + 11; h += 4; }
+    for (var b = 0; b < SUN_BANDS.length; b++) g.fillRect(0, SUN_BANDS[b][0], 256, SUN_BANDS[b][1]);
     var t = new THREE.CanvasTexture(c);
     return t;
   }
 
-  /* cold night twin of the sun: same pale disc, a few craters instead of the
-     colour bands, and the very same retro slicing on the lower half — the moon
-     dissolves into horizontal bands under the haze just like the sunset does. */
+  /* The night twin of the sun: the same pale disc and the same blade — the moon
+     is sawn by the sun's own spans on the sun's own disc, instead of being merely
+     grazed — with its craters, its soft seas and the darkening of its limb. Painted
+     in layers, the blade last, so everything the moon carries goes through it. */
   function makeMoonTexture() {
     var c = document.createElement('canvas'); c.width = c.height = 256;
     var g = c.getContext('2d');
@@ -487,30 +634,299 @@
     grad.addColorStop(0.85, '#bcc8e6');
     grad.addColorStop(1.0, '#93a1c8');
     g.fillStyle = grad;
-    g.beginPath(); g.arc(128, 128, 112, 0, Math.PI * 2); g.fill();
-    // craters, clipped to the disc so the rim stays clean
+    /* the sun's disc, to the pixel: same centre, same radius, same blade below */
+    g.beginPath(); g.arc(SUN_C, SUN_C, SUN_R, 0, Math.PI * 2); g.fill();
+
+    /* craters and seas, clipped to the disc so the rim stays clean */
     g.globalCompositeOperation = 'source-atop';
+    var seas = [[102, 108, 42, 0.11], [154, 132, 32, 0.09], [116, 166, 38, 0.075]];
+    for (var s = 0; s < seas.length; s++) {
+      var mg = g.createRadialGradient(seas[s][0], seas[s][1], 2, seas[s][0], seas[s][1], seas[s][2]);
+      mg.addColorStop(0, 'rgba(92,110,152,' + seas[s][3] + ')');
+      mg.addColorStop(1, 'rgba(92,110,152,0)');
+      g.fillStyle = mg;
+      g.beginPath(); g.arc(seas[s][0], seas[s][1], seas[s][2], 0, Math.PI * 2); g.fill();
+    }
+    /* each crater gets a floor plus its wall: a bright lip on the lit side (the
+       light comes from the upper left), a shadowed one on the other, which is
+       what turns a flat grey dot into a hollow */
     var craters = [
       [98, 92, 19, 0.26], [156, 82, 11, 0.22], [168, 152, 22, 0.24],
       [96, 162, 14, 0.20], [128, 126, 9, 0.16], [74, 128, 8, 0.14],
-      [122, 176, 26, 0.12]
+      [122, 176, 26, 0.12], [150, 108, 6, 0.18], [108, 68, 7, 0.16]
     ];
     for (var i = 0; i < craters.length; i++) {
-      var cr = craters[i];
-      g.fillStyle = 'rgba(104,120,162,' + cr[3] + ')';
-      g.beginPath(); g.arc(cr[0], cr[1], cr[2], 0, Math.PI * 2); g.fill();
+      var cr = craters[i], cxp = cr[0], cyp = cr[1], crr = cr[2], ca = cr[3];
+      g.fillStyle = 'rgba(104,120,162,' + ca + ')';
+      g.beginPath(); g.arc(cxp, cyp, crr, 0, Math.PI * 2); g.fill();
+      g.lineWidth = 1.4;
+      g.strokeStyle = 'rgba(255,255,255,' + (ca * 0.6).toFixed(3) + ')';
+      g.beginPath(); g.arc(cxp, cyp, crr - 0.7, Math.PI * 0.88, Math.PI * 1.62); g.stroke();
+      g.strokeStyle = 'rgba(88,104,144,' + (ca * 0.55).toFixed(3) + ')';
+      g.beginPath(); g.arc(cxp, cyp, crr - 0.7, Math.PI * 0.02, Math.PI * 0.62); g.stroke();
     }
-    // the same hint of retro slicing as the sun, but only a hint: the bands stay
-    // thin and stop above the disc's bottom edge, so the moon keeps its round
-    // cap and is merely grazed by the haze instead of being sawn in half
+    /* the limb: a sphere, not a disc — the rim darkens as it turns away */
+    var limb = g.createRadialGradient(SUN_C, SUN_C, SUN_R * 0.52, SUN_C, SUN_C, SUN_R);
+    limb.addColorStop(0, 'rgba(74,92,136,0)');
+    limb.addColorStop(0.82, 'rgba(74,92,136,.14)');
+    limb.addColorStop(1, 'rgba(62,78,120,.46)');
+    g.fillStyle = limb;
+    g.beginPath(); g.arc(SUN_C, SUN_C, SUN_R, 0, Math.PI * 2); g.fill();
+
+    /* the sun's blade, on the sun's disc: identical spans, identical cut */
     g.globalCompositeOperation = 'destination-out';
     g.fillStyle = '#000';                 // opaque fill: the bands must cut through
-    var y = 165, h = 6;
-    while (y < 240) { g.fillRect(0, y, 256, h); y += h + 14; h += 6; }
+    for (var b = 0; b < SUN_BANDS.length; b++) g.fillRect(0, SUN_BANDS[b][0], 256, SUN_BANDS[b][1]);
     g.globalCompositeOperation = 'source-over';
+
     var t = new THREE.CanvasTexture(c);
     return t;
   }
+
+  /* A painted Earth, generated on a canvas: no network, no image file. Coasts
+     are rounded with one Chaikin pass, the seas get depth, the deserts are
+     clipped to the land, and every soft edge is duplicated across the seam so
+     the wrap around the sphere stays invisible. */
+  function makeEarthTexture() {
+    var W = 512, H = 256;
+    var c = document.createElement('canvas'); c.width = W; c.height = H;
+    var g = c.getContext('2d');
+
+    function px(lon) { return (lon + 180) / 360 * W; }
+    function py(lat) { return (90 - lat) / 180 * H; }
+    function pt(lon, lat) { return [px(lon), py(lat)]; }
+
+    /* --- ocean: deep blue, lighter around the equator -------------------- */
+    var sea = g.createLinearGradient(0, 0, 0, H);
+    sea.addColorStop(0.00, '#0a2350');
+    sea.addColorStop(0.16, '#0d3a72');
+    sea.addColorStop(0.44, '#1367b6');
+    sea.addColorStop(0.56, '#1367b6');
+    sea.addColorStop(0.82, '#0d3a72');
+    sea.addColorStop(1.00, '#081b3d');
+    g.fillStyle = sea; g.fillRect(0, 0, W, H);
+
+    function blob(x, y, rx, ry, fill) {
+      g.fillStyle = fill;
+      for (var k = -1; k <= 1; k++) {
+        g.beginPath();
+        g.ellipse(x + k * W, y, rx, ry, 0, 0, Math.PI * 2);
+        g.fill();
+      }
+    }
+    for (var b = 0; b < 30; b++) {
+      blob(Math.random() * W, 18 + Math.random() * (H - 36),
+           26 + Math.random() * 90, 3 + Math.random() * 9,
+           'rgba(3,14,38,' + (0.05 + Math.random() * 0.08).toFixed(3) + ')');
+    }
+    for (var b2 = 0; b2 < 12; b2++) {
+      blob(Math.random() * W, 40 + Math.random() * (H - 90),
+           30 + Math.random() * 66, 4 + Math.random() * 10,
+           'rgba(80,195,255,' + (0.03 + Math.random() * 0.05).toFixed(3) + ')');
+    }
+
+    /* --- coasts ---------------------------------------------------------
+       One Chaikin pass turns a coarse ring of (lon, lat) into a coastline
+       that keeps its silhouette instead of rounding into a blob. */
+    function chaikin(P) {
+      var out = [], n = P.length;
+      for (var i = 0; i < n; i++) {
+        var a = P[i], b = P[(i + 1) % n];
+        out.push([a[0] * 0.75 + b[0] * 0.25, a[1] * 0.75 + b[1] * 0.25]);
+        out.push([a[0] * 0.25 + b[0] * 0.75, a[1] * 0.25 + b[1] * 0.75]);
+      }
+      return out;
+    }
+    function outline(lons) {
+      var P = [], i;
+      for (i = 0; i < lons.length; i++) P.push(pt(lons[i][0], lons[i][1]));
+      P = chaikin(P); P = chaikin(P);
+      return P;
+    }
+    /* adds one closed ring to the path in progress: the clip needs several
+       land masses in a single path, so beginPath is not part of this */
+    function pathOf(P) {
+      for (var i = 0; i < P.length; i++) {
+        if (i === 0) g.moveTo(P[i][0], P[i][1]); else g.lineTo(P[i][0], P[i][1]);
+      }
+      g.closePath();
+    }
+    function ring(lons) { g.beginPath(); pathOf(outline(lons)); }
+
+    var IBERIA_EURASIA = [[-9,38],[-2,44],[6,44],[13,46],[24,40],[32,31],[36,30],[42,18],
+      [49,13],[57,22],[62,25],[68,23],[72,20],[77,8],[81,10],[89,22],[97,27],[104,33],
+      [110,40],[119,39],[122,31],[128,34],[135,35],[140,45],[146,50],[151,60],[166,60],
+      [178,63],[178,71],[150,75],[130,76],[100,78],[70,72],[50,70],[35,62],[28,58],
+      [24,54],[12,54],[4,53],[-3,49],[-7,44]];
+    var AFRICA = [[-16,21],[-12,29],[-6,36],[0,34],[9,34],[20,33],[29,31],[34,28],[37,22],
+      [43,12],[51,12],[48,3],[41,-3],[40,-11],[35,-20],[32,-26],[26,-33],[19,-34],[17,-29],
+      [13,-21],[12,-15],[8,-1],[9,4],[3,6],[-4,5],[-8,4],[-12,7],[-16,13]];
+    var NORTH_AMERICA = [[-167,64],[-158,70],[-140,70],[-124,71],[-110,73],[-95,74],[-80,71],
+      [-65,59],[-56,47],[-66,45],[-72,41],[-76,36],[-81,31],[-81,25],[-90,29],[-97,26],
+      [-104,20],[-110,23],[-117,30],[-124,40],[-131,52],[-146,60],[-159,58]];
+    var SOUTH_AMERICA = [[-79,9],[-70,11],[-60,10],[-52,5],[-44,-2],[-35,-6],[-38,-13],
+      [-41,-22],[-48,-25],[-55,-34],[-62,-40],[-68,-48],[-72,-54],[-75,-50],[-72,-40],
+      [-70,-30],[-76,-20],[-80,-10],[-81,-2]];
+    var AUSTRALIA = [[114,-22],[122,-18],[130,-12],[136,-12],[143,-11],[147,-18],[152,-24],
+      [150,-37],[144,-38],[137,-35],[128,-32],[116,-34],[113,-26]];
+    var GREENLAND = [[-46,60],[-30,66],[-22,70],[-26,78],[-41,82],[-56,80],[-58,70],[-52,63]];
+    var ANTARCTICA = (function () {
+      var out = [];
+      for (var lon = -180; lon <= 180; lon += 20) {
+        out.push([lon, -73 - Math.sin(lon * 0.055) * 3.2 - Math.cos(lon * 0.13) * 2.0]);
+      }
+      out.push([180, -90]); out.push([-180, -90]);
+      return out;
+    })();
+
+    /* a pale shelf of shallow water hugs every coast */
+    g.lineJoin = 'round';
+    var SHELVED = [IBERIA_EURASIA, AFRICA, NORTH_AMERICA, SOUTH_AMERICA, AUSTRALIA,
+                   GREENLAND, ANTARCTICA];
+    for (var s0 = 0; s0 < SHELVED.length; s0++) {
+      ring(SHELVED[s0]);
+      g.strokeStyle = 'rgba(120,205,255,.30)'; g.lineWidth = 9; g.stroke();
+      g.strokeStyle = 'rgba(160,230,255,.20)'; g.lineWidth = 4; g.stroke();
+    }
+
+    function land(lons, fill, edge) {
+      ring(lons);
+      g.fillStyle = fill; g.fill();
+      g.strokeStyle = edge || 'rgba(10,34,22,.5)'; g.lineWidth = 1; g.stroke();
+    }
+    land(NORTH_AMERICA, '#4c8043');
+    land(SOUTH_AMERICA, '#3f7a3a');
+    land(AFRICA, '#57813d');
+    land(IBERIA_EURASIA, '#4a7a3e');
+    land(AUSTRALIA, '#6d8543');
+    land(GREENLAND, '#dfeaf3', 'rgba(150,190,220,.6)');
+    land(ANTARCTICA, '#eef6ff', 'rgba(180,210,235,.5)');
+
+    var ISLANDS = [[45,-19,3,7,-0.2],[139,37,2.4,5.4,0.5],[-3,54,2.2,3.2,0],[-20,65,2.6,1.5,0],
+      [172,-41,1.9,3.2,0.4],[100,-1,7,2.4,0.2],[112,-4,8,2.6,0.1],[122,-5,6,2.2,-0.1],
+      [131,-4,7,2.6,-0.2],[137,-4,6,2.2,-0.1],[-78,20,2.4,1.6,0.2],[-61,16,1.4,1.4,0],
+      [58,-8,1.2,1.2,0],[-150,61,2,1.4,0.3],[166,-16,1,1.6,0.2]];
+    for (var isl = 0; isl < ISLANDS.length; isl++) {
+      var I = ISLANDS[isl], pI = pt(I[0], I[1]);
+      g.fillStyle = '#4a7f42';
+      for (var kk = -1; kk <= 1; kk++) {
+        g.beginPath();
+        g.ellipse(pI[0] + kk * W, pI[1], I[2], I[3], I[4], 0, Math.PI * 2);
+        g.fill();
+      }
+    }
+
+    /* --- inland colour, clipped to the land ------------------------------ */
+    g.save();
+    g.beginPath();
+    pathOf(outline(NORTH_AMERICA)); pathOf(outline(SOUTH_AMERICA));
+    pathOf(outline(AFRICA)); pathOf(outline(IBERIA_EURASIA));
+    pathOf(outline(AUSTRALIA)); pathOf(outline(GREENLAND));
+    pathOf(outline(ANTARCTICA));
+    g.clip();
+    function stain(lon, lat, rx, ry, fill) {
+      var p = pt(lon, lat);
+      for (var k = -1; k <= 1; k++) {
+        var grad = g.createRadialGradient(p[0] + k * W, p[1], 0, p[0] + k * W, p[1], rx);
+        grad.addColorStop(0, fill);
+        grad.addColorStop(0.42, fill);        // a solid core, a soft edge
+        grad.addColorStop(1, 'rgba(0,0,0,0)');
+        g.fillStyle = grad;
+        g.beginPath();
+        g.ellipse(p[0] + k * W, p[1], rx, ry, 0, 0, Math.PI * 2);
+        g.fill();
+      }
+    }
+    stain(15, 20, 35, 10, 'rgba(212,182,120,.70)');    // Sahara
+    stain(45, 22, 18, 9, 'rgba(212,182,120,.66)');     // Arabia
+    stain(100, 41, 27, 9, 'rgba(202,176,120,.55)');   // Gobi
+    stain(22, -24, 18, 7, 'rgba(212,182,120,.58)');    // Kalahari
+    stain(133, -25, 21, 8, 'rgba(208,174,104,.66)');    // the outback
+    stain(-62, -10, 26, 11, 'rgba(18,74,30,.68)');     // the Amazon
+    stain(20, 2, 23, 9, 'rgba(18,74,30,.62)');         // the Congo
+    stain(100, 60, 46, 15, 'rgba(48,90,46,.60)');      // Siberia
+    stain(-95, 52, 34, 12, 'rgba(48,90,46,.55)');      // Canada
+    stain(-40, 74, 22, 7, 'rgba(235,245,255,.75)');    // the ice sheet of Greenland
+    g.restore();
+
+    /* --- ice ------------------------------------------------------------- */
+    var north = g.createLinearGradient(0, 0, 0, 22);
+    north.addColorStop(0, 'rgba(248,252,255,.92)');
+    north.addColorStop(0.55, 'rgba(235,246,255,.42)');
+    north.addColorStop(1, 'rgba(235,246,255,0)');
+    g.fillStyle = north; g.fillRect(0, 0, W, 22);
+    var southHaze = g.createLinearGradient(0, H, 0, H - 18);
+    southHaze.addColorStop(0, 'rgba(240,250,255,.42)');
+    southHaze.addColorStop(1, 'rgba(240,250,255,0)');
+    g.fillStyle = southHaze; g.fillRect(0, H - 18, W, 18);
+
+    /* --- weather --------------------------------------------------------- */
+    function cloud(x, y, rx, ry, a, rot) {
+      for (var k = -1; k <= 1; k++) {
+        if (k !== 0 && x > 80 && x < W - 80) continue;
+        var cx = x + k * W;
+        var grad = g.createRadialGradient(cx, y, 0, cx, y, rx);
+        grad.addColorStop(0, 'rgba(255,255,255,' + a + ')');
+        grad.addColorStop(0.55, 'rgba(255,255,255,' + (a * 0.72).toFixed(3) + ')');
+        grad.addColorStop(1, 'rgba(255,255,255,0)');
+        g.fillStyle = grad;
+        g.beginPath();
+        g.ellipse(cx, y, rx, ry, rot, 0, Math.PI * 2);
+        g.fill();
+      }
+    }
+    for (var i = 0; i < 62; i++) {
+      var cy = 18 + Math.random() * (H - 40);
+      var band = Math.abs(Math.sin((cy / H) * Math.PI * 2.4));   // the cloudy belts
+      if (Math.random() > 0.26 + band * 0.88) continue;
+      cloud(Math.random() * W, cy, 8 + Math.random() * 30, 2 + Math.random() * 6,
+            0.08 + Math.random() * 0.13, (Math.random() - 0.5) * 0.6);
+    }
+    /* two storms, so the surface has a face of its own */
+    function storm(lon, lat, size) {
+      var p = pt(lon, lat);
+      for (var k = -1; k <= 1; k++) {
+        for (var r = 0; r < 7; r++) {
+          g.strokeStyle = 'rgba(255,255,255,' + (0.24 - r * 0.028).toFixed(3) + ')';
+          g.lineWidth = 2.6 - r * 0.28;
+          g.beginPath();
+          g.arc(p[0] + k * W, p[1], size * (0.35 + r * 0.16), r * 0.9, r * 0.9 + 3.6);
+          g.stroke();
+        }
+      }
+    }
+    storm(-58, 24, 13);
+    storm(140, -18, 11);
+
+    var t = new THREE.CanvasTexture(c);
+    t.wrapS = THREE.RepeatWrapping;
+    t.wrapT = THREE.ClampToEdgeWrapping;
+    t.anisotropy = 4;
+    return t;
+  }
+
+  /* ---------- the Earth's banded dissolve (levels 13-18) ----------
+     The sun is a sprite, so slicing its texture with horizontal bands already is
+     a screen-space cut. The Earth is a sphere that turns on its own axis: those
+     same bands painted into its texture would follow the parallels, arc over the
+     limb and slope with the 12° tilt — a striped ball, not a sunset. So the
+     painted Earth is left untouched and the blade works in the fragment shader,
+     row by row in the framebuffer, with the sun's own spans laid on the Earth's
+     own disc: the south thins into slats, the last band takes the bottom rim
+     away, and what the sky loses to the bands is exactly what the sun loses.
+     `updateEarthBands` feeds the disc's centre row and radius every frame. */
+  var earthBandUniforms = {
+    uBandCenterY: { value: 0 },     // the disc's centre, in pixels counted from the bottom of the framebuffer
+    uBandRadius: { value: 1 }       // the disc's radius, in pixels
+  };
+  var EARTH_BAND_GLSL = (function () {
+    var src = '  float bandY = ' + SUN_C + '.0 - (gl_FragCoord.y - uBandCenterY) / uBandRadius * ' + SUN_R + '.0;\n';
+    for (var i = 0; i < SUN_BANDS.length; i++) {
+      src += '  if (bandY >= ' + SUN_BANDS[i][0] + '.0 && bandY < ' +
+             (SUN_BANDS[i][0] + SUN_BANDS[i][1]) + '.0) discard;\n';
+    }
+    return src;
+  })();
 
   /* ============================================================
      3. ENVIRONMENT — starfield, sun, grid floor, nebulae
@@ -540,12 +956,13 @@
       map: makeSunTexture(), transparent: true, depthWrite: false, fog: false, opacity: 0.95
     }));
     sun.position.set(0, 15, -108);
-    sun.scale.set(58, 58, 1);
+    sun.scale.set(SKY_QUAD, SKY_QUAD, 1);
     scene.add(sun);
   })();
 
   /* the moon stands in for the sun from the rush waves on: strictly the same
-     anchor (0, 15, -108) and the same 58-unit disc, so the sky line-up does not
+     anchor (0, 15, -108) and the same SKY_QUAD sprite — hence the same disc — so
+     the sky line-up does not
      move between day and night — the lower half still slips behind the grid
      floor and reads as a reflection, exactly like the sun. Only the palette and
      the texture change. */
@@ -564,9 +981,42 @@
       map: makeMoonTexture(), transparent: true, depthWrite: false, fog: false, opacity: 0.95
     }));
     moon.position.set(0, 15, -108);
-    moon.scale.set(58, 58, 1);
+    moon.scale.set(SKY_QUAD, SKY_QUAD, 1);
     moon.visible = false;
     scene.add(moon);
+  })();
+
+  var earth, earthHalo;
+  (function buildEarth() {
+    earthHalo = new THREE.Sprite(new THREE.SpriteMaterial({
+      map: glowTex, color: 0x74a8ff, transparent: true, opacity: 0.22,
+      depthWrite: false, blending: THREE.AdditiveBlending, fog: false
+    }));
+    earthHalo.position.set(0, 15, -110);
+    earthHalo.scale.set(78, 78, 1);
+    earthHalo.visible = false;
+    scene.add(earthHalo);
+
+    var map = makeEarthTexture();
+    /* Unlit on purpose, like the sun and the moon it replaces: a lit sphere
+       would take the arena's three lights and wash its own colours out. */
+    var earthMat = new THREE.MeshBasicMaterial({ map: map, fog: false });
+    /* the sunset's bands, cut row by row in the framebuffer (EARTH_BAND_GLSL).
+       The cache key keeps three from serving this draw the plain MeshBasicMaterial
+       program that another mesh has already compiled. */
+    earthMat.customProgramCacheKey = function () { return 'earth-bands'; };
+    earthMat.onBeforeCompile = function (shader) {
+      shader.uniforms.uBandCenterY = earthBandUniforms.uBandCenterY;
+      shader.uniforms.uBandRadius = earthBandUniforms.uBandRadius;
+      shader.fragmentShader =
+        'uniform float uBandCenterY;\nuniform float uBandRadius;\n' +
+        shader.fragmentShader.replace('void main() {', 'void main() {\n' + EARTH_BAND_GLSL);
+    };
+    earth = new THREE.Mesh(new THREE.SphereGeometry(SKY_R, 48, 32), earthMat);
+    earth.position.set(0, 15, -108);
+    earth.rotation.z = THREE.MathUtils.degToRad(12);
+    earth.visible = false;
+    scene.add(earth);
   })();
 
   /* ---------- clouds ----------
@@ -643,23 +1093,30 @@
   var tmpColor = new THREE.Color();
 
   /* ---------- sky mood ----------
-     Levels 1-6 keep the synthwave sunset. From the first rush wave to the final
-     boss (7-12) the moon takes the sun's place and the whole sky cools down:
-     darker background, dimmer lights and grid. Called on every level start, so
-     it also covers the title screen and a retry. */
+     Levels 1-6 keep the synthwave sunset. The rush waves (7-11) and the two
+     boss arenas (6, 12) are fought at night: the moon takes the sun's place and
+     the whole sky cools down. The breakout waves (13-17) go back to daylight —
+     the wall of blocks and the energy side walls read far better in the warm
+     sky, and they close the run on the picture the game opened with. Called on
+     every level start, so it also covers the title screen and a retry. */
   var nightMode = false;
   function syncSky() {
     var lvl = game ? game.level : 1;
-    nightMode = !!(game && (isRushLevel(lvl) || lvl === FINAL_BOSS_LEVEL));
+    nightMode = !!game && lvl >= 7 && lvl <= FINAL_BOSS_LEVEL;   // rush waves + the two bosses
 
     var bg = nightMode ? 0x02040c : 0x05010f;
     scene.background.setHex(bg);
     scene.fog.color.setHex(bg);
     renderer.setClearColor(bg, 1);
 
-    sun.visible = !nightMode;
+    /* the day breakout waves swap the sun for the Earth: same anchor, same disc
+       (the globe's radius is SKY_R, the very disc the sprites draw) */
+    var dayEarth = !!game && !nightMode && isBreakoutLevel();
+    sun.visible = !nightMode && !dayEarth;
     moon.visible = nightMode;
     moonHalo.visible = nightMode;
+    earth.visible = dayEarth;
+    earthHalo.visible = dayEarth;
 
     hemi.intensity = nightMode ? 0.40 : 0.65;
     ambient.intensity = nightMode ? 0.70 : 0.90;
@@ -683,13 +1140,25 @@
   }
 
   /* ============================================================
-     4. PLAYER SHIP — procedural fighter jet (simple angular shapes, solid body)
-     ============================================================ */
+     4. PLAYER SHIP — two bodies sharing the same rig
+     ============================================================
+     `planeGroup` is the fighter of the shooting waves. `droneGroup` is the
+     paddle of the breakout waves (13-17): the same craft seen as a boarding
+     drone — much wider than deep, a flat deck the ball can land on, a glowing
+     leading lip on the ball's line and two thrusters at the back. Both hang
+     under `shipTilt`, so the banking, the bob and the blinking of the ship are
+     shared; only one of them is visible at a time (syncShipModel). */
   var shipRoot = new THREE.Group();   // position/rotation in world
   var shipTilt = new THREE.Group();   // banking/tilt
   shipRoot.add(shipTilt);
   shipRoot.position.set(0, 0.95, 7.5);
   scene.add(shipRoot);
+
+  var planeGroup = new THREE.Group();   // fighter — waves 1-12
+  var droneGroup = new THREE.Group();   // breakout paddle — waves 13-17
+  shipTilt.add(planeGroup);
+  shipTilt.add(droneGroup);
+  droneGroup.visible = false;
 
   var beaconMat, signalLMat, signalRMat, flameMat;
   var flameMeshes = [];
@@ -707,6 +1176,41 @@
     if (axis === 'x') geo.translate(-c, 0, 0);
     else if (axis === 'y') geo.translate(0, -c, 0);
     else geo.translate(0, 0, -c);
+  }
+
+  /* ---------- shared airframe shapes ----------
+     The fighter's swept wing and its canopy bubble are the two shapes the
+     breakout drone is made of: it wears the very same wing (stretched to the
+     paddle's span) and the very same canopy (shrunk to a cabin), so the two
+     craft read as one family. Extracted here so both builders use one source. */
+  function shipWingGeometry() {
+    var s = new THREE.Shape();
+    s.moveTo(0.06, 0.62);        // root leading edge — inside the hull
+    s.lineTo(2.65, -0.92);       // tip leading edge
+    s.lineTo(2.65, -1.72);       // tip trailing edge
+    s.lineTo(0.06, -1.18);       // root trailing edge — inside the hull
+    s.closePath();
+    var g = new THREE.ExtrudeGeometry(s, {
+      depth: 0.10, bevelEnabled: true, bevelThickness: 0.04, bevelSize: 0.04, bevelSegments: 1
+    });
+    g.rotateX(-Math.PI / 2);     // shape y -> -z (swept back); thickness -> y
+    centerAxis(g, 'y');
+    return g;
+  }
+
+  function shipCanopyGeometry() {
+    var cs = new THREE.Shape();
+    cs.moveTo(-2.00, 0.28);
+    cs.lineTo(-1.30, 0.62);
+    cs.lineTo(-0.30, 0.70);
+    cs.lineTo(0.52, 0.28);
+    cs.closePath();
+    var g = new THREE.ExtrudeGeometry(cs, {
+      depth: 0.46, bevelEnabled: true, bevelThickness: 0.05, bevelSize: 0.05, bevelSegments: 1
+    });
+    g.rotateY(-Math.PI / 2);
+    centerAxis(g, 'x');
+    return g;
   }
 
   (function buildShip() {
@@ -747,58 +1251,33 @@
     });
     fusGeo.rotateY(-Math.PI / 2);   // shape x -> world z (nose toward -z); extrude depth -> world x
     centerAxis(fusGeo, 'x');
-    shipTilt.add(new THREE.Mesh(fusGeo, body));
+    planeGroup.add(new THREE.Mesh(fusGeo, body));
 
     // --- NOSE TIP: 4-sided pyramid, angular ---
     var noseGeo = new THREE.CylinderGeometry(0.0, 0.17, 0.45, 4);
     noseGeo.rotateX(-Math.PI / 2);   // apex -> -z (nose)
     var nose = new THREE.Mesh(noseGeo, body);
     nose.position.set(0, 0.04, -2.70);
-    shipTilt.add(nose);
+    planeGroup.add(nose);
 
-    // --- CANOPY: angular wedge bubble, clearly above the hull ---
-    var cs = new THREE.Shape();
-    cs.moveTo(-2.00, 0.28);
-    cs.lineTo(-1.30, 0.62);
-    cs.lineTo(-0.30, 0.70);
-    cs.lineTo(0.52, 0.28);
-    cs.closePath();
-    var canopyGeo = new THREE.ExtrudeGeometry(cs, {
-      depth: 0.46, bevelEnabled: true, bevelThickness: 0.05, bevelSize: 0.05, bevelSegments: 1
-    });
-    canopyGeo.rotateY(-Math.PI / 2);
-    centerAxis(canopyGeo, 'x');
-    shipTilt.add(new THREE.Mesh(canopyGeo, canopyMat));
+    // --- CANOPY: angular wedge bubble, clearly above the hull (shared shape) ---
+    planeGroup.add(new THREE.Mesh(shipCanopyGeometry(), canopyMat));
 
     // canopy sill — thin dark frame under the base (embedded, no gap)
     var canopySill = new THREE.Mesh(new THREE.BoxGeometry(0.58, 0.10, 2.45), dark);
     canopySill.position.set(0, 0.30, -0.74);
-    shipTilt.add(canopySill);
+    planeGroup.add(canopySill);
 
     // --- WINGS: swept, squared tips, straight-edged extrusion ---
     // The inboard section (shape x 0.06 .. 0.50) is buried inside the hull, whose
     // half-width is 0.50: the wing therefore only shows a clean joint on the flank
     // instead of a floating root end-cap.
-    function wingGeo() {
-      var s = new THREE.Shape();
-      s.moveTo(0.06, 0.62);        // root leading edge — inside the hull
-      s.lineTo(2.65, -0.92);       // tip leading edge
-      s.lineTo(2.65, -1.72);       // tip trailing edge
-      s.lineTo(0.06, -1.18);       // root trailing edge — inside the hull
-      s.closePath();
-      var g = new THREE.ExtrudeGeometry(s, {
-        depth: 0.10, bevelEnabled: true, bevelThickness: 0.04, bevelSize: 0.04, bevelSegments: 1
-      });
-      g.rotateX(-Math.PI / 2);   // shape y -> -z (swept back); thickness -> y
-      centerAxis(g, 'y');
-      return g;
-    }
-    var wingR = new THREE.Mesh(wingGeo(), wingMat);
+    var wingR = new THREE.Mesh(shipWingGeometry(), wingMat);
     wingR.position.set(0.22, -0.06, -0.15);
-    var wingL = new THREE.Mesh(wingGeo(), wingMat);
+    var wingL = new THREE.Mesh(shipWingGeometry(), wingMat);
     wingL.scale.x = -1;                    // mirror the right wing — must ALSO flip the x offset
     wingL.position.set(-0.22, -0.06, -0.15);
-    shipTilt.add(wingR); shipTilt.add(wingL);
+    planeGroup.add(wingR); planeGroup.add(wingL);
 
     // --- VERTICAL TAIL FIN: swept, angular ---
     var finS = new THREE.Shape();
@@ -814,7 +1293,7 @@
     centerAxis(finGeo, 'x');
     var fin = new THREE.Mesh(finGeo, wingMat);
     fin.position.set(0, 0.30, 0.18);
-    shipTilt.add(fin);
+    planeGroup.add(fin);
 
     // --- STABILIZERS: small swept wings aft, mirrored L/R ---
     // y is set so the plate sinks into the wing's top skin instead of hovering
@@ -838,7 +1317,7 @@
     var stabL = new THREE.Mesh(stabGeo(), wingMat);
     stabL.scale.x = -1;
     stabL.position.set(0, 0.055, 0.85);
-    shipTilt.add(stabR); shipTilt.add(stabL);
+    planeGroup.add(stabR); planeGroup.add(stabL);
 
     // --- ENGINE NACELLES: chunky cylindrical pods — flared intake ring, dark
     //     mouth, tapered nozzle and a round flame cone. Every junction shares a
@@ -896,8 +1375,8 @@
       var flame = new THREE.Mesh(flameGeo(), flameMat);
       flame.position.set(x, y, NOZ_Z1 - 0.02); // base just inside the exit, never gaps
       flameMeshes.push(flame);
-      shipTilt.add(pod); shipTilt.add(intake); shipTilt.add(mouth);
-      shipTilt.add(noz); shipTilt.add(flame);
+      planeGroup.add(pod); planeGroup.add(intake); planeGroup.add(mouth);
+      planeGroup.add(noz); planeGroup.add(flame);
     }
     nacelle(0.40);
     nacelle(-0.40);
@@ -910,26 +1389,134 @@
     signalL.position.set(-2.90, -0.06, 1.44);
     var signalR = new THREE.Mesh(signalGeo, signalRMat);
     signalR.position.set(2.90, -0.06, 1.44);
-    shipTilt.add(signalL); shipTilt.add(signalR);
+    planeGroup.add(signalL); planeGroup.add(signalR);
 
     // --- BEACON: blinking angular pyramid on the tail fin ---
     var beaconGeo = new THREE.CylinderGeometry(0.0, 0.10, 0.22, 4);
     var beacon = new THREE.Mesh(beaconGeo, beaconMat);
     beacon.position.set(0, 1.10, 0.80);
-    shipTilt.add(beacon);
+    planeGroup.add(beacon);
 
     // --- SIDE RAILS: thin dark fairings on both flanks (panel detail) ---
     var sideStripeL = panelStrip(0.035, 0.05, 1.05, 0x232b45);
     sideStripeL.position.set(0.505, -0.02, -0.05);
     var sideStripeR = panelStrip(0.035, 0.05, 1.05, 0x232b45);
     sideStripeR.position.set(-0.505, -0.02, -0.05);
-    shipTilt.add(sideStripeL); shipTilt.add(sideStripeR);
+    planeGroup.add(sideStripeL); planeGroup.add(sideStripeR);
 
     // --- SPINE RIDGE: crisp angular strip along the tail section ---
     var spine = panelStrip(0.30, 0.07, 0.95, 0x232b45);
     spine.position.set(0, 0.42, 1.00);
-    shipTilt.add(spine);
+    planeGroup.add(spine);
   })();
+
+  /* ---------- the breakout drone ----------
+     Not a new aircraft: the fighter, rebuilt as a flying wing. It wears the
+     very same swept wing as the jet (shipWingGeometry), mirrored about the
+     centreline and stretched to the paddle's span, and the very same canopy
+     (shipCanopyGeometry), shrunk to a cabin. Nothing is left of the old grey
+     deck: the wing itself is the deck, the ball rests on it, and the glowing
+     chevron lies along the leading edge on the bounce line.
+     Nothing here is animated on its own: shipTilt banks it, flameMeshes
+     flickers it, syncShipModel shows it only on the breakout waves. */
+
+  var DRONE_SCALE = 1.10;             // jet wing stretched to a ±2.90 span
+  var DRONE_Z = -1.430;               // puts the root leading edge at local z -2.11,
+                                     // just ahead of the ball's resting line
+  var DRONE_TOP = 0.119;              // top skin of the wing, local y
+
+  (function buildDrone() {
+    var darkMat = new THREE.MeshStandardMaterial({
+      color: 0x1b2237, metalness: 0.55, roughness: 0.45, flatShading: true
+    });
+    var wingMat = new THREE.MeshStandardMaterial({
+      color: 0xbec7d8, metalness: 0.42, roughness: 0.45,
+      emissive: 0x1d2440, emissiveIntensity: 0.22, flatShading: true, side: THREE.DoubleSide
+    });
+    var canopyMat = new THREE.MeshStandardMaterial({
+      color: 0x15315c, metalness: 0.9, roughness: 0.12,
+      emissive: 0x1f8ecb, emissiveIntensity: 0.62, flatShading: true
+    });
+    var glowMat = new THREE.MeshBasicMaterial({ color: 0xa9fbff });
+    var lipMat = new THREE.MeshBasicMaterial({
+      color: 0x7df9ff, transparent: true, opacity: 0.95,
+      blending: THREE.AdditiveBlending, depthWrite: false
+    });
+
+    /* --- BODY: two copies of the jet's wing, roots meeting on the axis --- */
+    var body = new THREE.Group();
+    body.name = 'droneBody';
+    droneGroup.add(body);
+
+    var wingGeo = shipWingGeometry();
+    wingGeo.translate(-0.06, 0, 0);          // root edge brought onto x = 0
+    var wingR = new THREE.Mesh(wingGeo, wingMat);
+    wingR.scale.setScalar(DRONE_SCALE);
+    wingR.position.set(0, 0.02, DRONE_Z);
+    body.add(wingR);
+    var wingL = new THREE.Mesh(wingGeo, wingMat);
+    wingL.scale.set(-DRONE_SCALE, DRONE_SCALE, DRONE_SCALE);   // mirror about the axis
+    wingL.position.set(0, 0.02, DRONE_Z);
+    body.add(wingL);
+
+    /* --- CANOPY: the jet's bubble, shrunk to a cabin on the centreline --- */
+    var canopy = new THREE.Mesh(shipCanopyGeometry(), canopyMat);
+    canopy.name = 'droneCanopy';
+    canopy.scale.set(0.95, 0.85, 0.42);
+    canopy.position.set(0, DRONE_TOP - 0.28 * 0.85, -0.71);
+    body.add(canopy);
+    var sill = new THREE.Mesh(new THREE.BoxGeometry(0.50, 0.05, 1.06), darkMat);
+    sill.position.set(0, DRONE_TOP - 0.02, -1.02);
+    body.add(sill);
+
+    /* --- LIP: the glowing chevron on the leading edge, on the ball's line.
+           Two bars, angled exactly like the wing sweep (30°). --- */
+    var LIP_ANG = Math.atan2(0.523, 0.90);
+    for (var side = -1; side <= 1; side += 2) {
+      var lip = new THREE.Mesh(new THREE.BoxGeometry(1.04, 0.05, 0.10), lipMat);
+      lip.position.set(side * 0.505, DRONE_TOP + 0.015, -1.72);
+      lip.rotation.y = -side * LIP_ANG;
+      droneGroup.add(lip);
+    }
+
+    /* --- THRUSTERS: two pods riding the trailing edge, plumes behind --- */
+    for (var t = -1; t <= 1; t += 2) {
+      var pod = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.20, 0.46, 12), darkMat);
+      pod.rotation.x = Math.PI / 2;
+      pod.position.set(t * 1.30, DRONE_TOP + 0.04, 0.34);
+      droneGroup.add(pod);
+      var ring = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.07, 12), glowMat);
+      ring.rotation.x = Math.PI / 2;
+      ring.position.set(t * 1.30, DRONE_TOP + 0.04, 0.58);
+      droneGroup.add(ring);
+      var plume = new THREE.Mesh(flameGeoDrone(), flameMat);
+      plume.position.set(t * 1.30, DRONE_TOP + 0.04, 0.61);
+      flameMeshes.push(plume);
+      droneGroup.add(plume);
+    }
+
+    /* --- BLINKERS: the fighter's red tip pair, on the wing tips --- */
+    var sigGeo = new THREE.BoxGeometry(0.14, 0.09, 0.18);
+    var sigL = new THREE.Mesh(sigGeo, signalLMat);
+    sigL.position.set(-2.84, DRONE_TOP + 0.02, 0.22);
+    var sigR = new THREE.Mesh(sigGeo, signalRMat);
+    sigR.position.set(2.84, DRONE_TOP + 0.02, 0.22);
+    droneGroup.add(sigL); droneGroup.add(sigR);
+
+    // plume anchored on its base, like the jet's (grows backwards when flickering)
+    function flameGeoDrone() {
+      var g = new THREE.CylinderGeometry(0.020, 0.11, 0.80, 12);
+      g.rotateX(Math.PI / 2);
+      g.translate(0, 0, 0.40);
+      return g;
+    }
+  })();
+
+  function syncShipModel() {
+    var droneOn = isBreakoutLevel();
+    droneGroup.visible = droneOn;
+    planeGroup.visible = !droneOn;
+  }
 
   /* ============================================================
      5. CRAB INVADERS — procedural, two visual tiers
@@ -964,6 +1551,7 @@
     });
 
     var shell = new THREE.Mesh(new THREE.SphereGeometry(0.85, 12, 9), shellMat);
+    shell.name = 'crabShell';        // the fortress boss aims its hit box at it
     shell.scale.set(1.0, 0.58, 0.85);
     shell.position.y = 0.18;
     g.add(shell);
@@ -1113,6 +1701,195 @@
         Math.cos(a) * speed, up * speed * 0.45, (Math.random() - 0.5) * speed * 0.6
       );
     }
+  }
+
+  /* ============================================================
+     6b. FIREWORKS — the victory show
+     ============================================================
+     Rockets climb from behind the arena trailing sparks, pop into a ball of
+     colour, and the sparks fall back through the fog. It runs while the last
+     banner is up, and it is the moment the game hands over its cheat code. */
+  var fwSparks = [], fwRockets = [];
+  var FW_COLORS = [0xffd36b, 0xff6bc1, 0x6be0ff, 0x9dff6b, 0xffffff, 0xff9a3c];
+  var fwShow = 0, fwTimer = 0;
+
+  (function initFireworks() {
+    for (var i = 0; i < 220; i++) {
+      var sp = new THREE.Sprite(new THREE.SpriteMaterial({
+        map: glowTex, color: 0xffffff, transparent: true, opacity: 0,
+        depthWrite: false, blending: THREE.AdditiveBlending, fog: false
+      }));
+      sp.visible = false;
+      scene.add(sp);
+      fwSparks.push({ s: sp, life: 0, maxLife: 1, vx: 0, vy: 0, vz: 0, size: 1, endSize: 1 });
+    }
+    for (var r = 0; r < 6; r++) {
+      var rp = new THREE.Sprite(new THREE.SpriteMaterial({
+        map: glowTex, color: 0xfff0c8, transparent: true, opacity: 0.95,
+        depthWrite: false, blending: THREE.AdditiveBlending, fog: false
+      }));
+      rp.visible = false;
+      scene.add(rp);
+      fwRockets.push({ s: rp, active: false, x: 0, y: 0, z: 0, vy: 0, fuse: 0, trailT: 0, color: 0xffffff });
+    }
+  })();
+
+  function fwSpark(x, y, z, color, life, size, vx, vy, vz) {
+    for (var i = 0; i < fwSparks.length; i++) {
+      var p = fwSparks[i];
+      if (p.s.visible) continue;
+      p.s.visible = true;
+      p.s.material.color.setHex(color);
+      p.s.material.opacity = 1;
+      p.s.position.set(x, y, z);
+      p.s.scale.set(size, size, 1);
+      p.life = 0; p.maxLife = life;
+      p.size = size; p.endSize = size * 0.30;
+      p.vx = vx; p.vy = vy; p.vz = vz;
+      return;
+    }
+  }
+
+  function launchFirework() {
+    var r = null;
+    for (var i = 0; i < fwRockets.length; i++) if (!fwRockets[i].active) { r = fwRockets[i]; break; }
+    if (!r) return;
+    r.active = true;
+    r.x = (Math.random() - 0.5) * 30;
+    r.y = 1.0;
+    r.z = -8 - Math.random() * 16;
+    r.vy = 21 + Math.random() * 6;
+    r.fuse = 0.72 + Math.random() * 0.38;
+    r.trailT = 0;
+    r.color = FW_COLORS[Math.floor(Math.random() * FW_COLORS.length)];
+    r.s.visible = true;
+    r.s.material.color.setHex(0xfff0c8);
+    r.s.position.set(r.x, r.y, r.z);
+    r.s.scale.set(2.4, 2.4, 1);
+    if (SFX.fireworkLaunch) SFX.fireworkLaunch();
+  }
+
+  function burstFirework(x, y, z, color) {
+    var n = 24 + Math.floor(Math.random() * 10);
+    for (var i = 0; i < n; i++) {
+      var a = Math.random() * Math.PI * 2;
+      var b = Math.acos(2 * Math.random() - 1);
+      var sp = 5.5 + Math.random() * 5.0;
+      fwSpark(x, y, z, (i % 6 === 0) ? 0xffffff : color,
+              1.05 + Math.random() * 0.85, 1.6 + Math.random() * 1.3,
+              Math.sin(b) * Math.cos(a) * sp,
+              Math.cos(b) * sp * 0.9 + 1.2,
+              Math.sin(b) * Math.sin(a) * sp);
+    }
+    if (SFX.firework) SFX.firework();
+  }
+
+  function startFireworks() {
+    clearFireworks();
+    fwShow = 4.2;              // seconds of launches
+    fwTimer = 0.12;
+  }
+
+  function clearFireworks() {
+    fwShow = 0; fwTimer = 0;
+    for (var i = 0; i < fwSparks.length; i++) {
+      fwSparks[i].s.visible = false;
+      fwSparks[i].s.material.opacity = 0;
+    }
+    for (var r = 0; r < fwRockets.length; r++) {
+      fwRockets[r].active = false;
+      fwRockets[r].s.visible = false;
+    }
+  }
+
+  function updateFireworks(dt) {
+    if (fwShow > 0) {
+      fwShow -= dt;
+      fwTimer -= dt;
+      if (fwTimer <= 0) {
+        launchFirework();
+        if (Math.random() < 0.4) launchFirework();
+        fwTimer = 0.26 + Math.random() * 0.32;
+      }
+    }
+    for (var i = 0; i < fwRockets.length; i++) {
+      var r = fwRockets[i];
+      if (!r.active) continue;
+      r.fuse -= dt;
+      r.y += r.vy * dt;
+      r.vy -= 9.0 * dt;
+      r.s.position.set(r.x, r.y, r.z);
+      r.trailT += dt;
+      if (r.trailT > 0.022) {
+        r.trailT = 0;
+        fwSpark(r.x + (Math.random() - 0.5) * 0.35, r.y, r.z, 0xffc46b, 0.42, 1.2,
+                (Math.random() - 0.5) * 1.4, -1.6 - Math.random() * 1.2, 0);
+      }
+      if (r.fuse <= 0 || r.vy < 2) {
+        r.active = false;
+        r.s.visible = false;
+        burstFirework(r.x, r.y, r.z, r.color);
+      }
+    }
+    for (var j = 0; j < fwSparks.length; j++) {
+      var p = fwSparks[j];
+      if (!p.s.visible) continue;
+      p.life += dt;
+      var t = p.life / p.maxLife;
+      if (t >= 1) { p.s.visible = false; p.s.material.opacity = 0; continue; }
+      p.vx *= (1 - 0.9 * dt);
+      p.vz *= (1 - 0.9 * dt);
+      p.vy -= 7.5 * dt;
+      p.s.position.x += p.vx * dt;
+      p.s.position.y += p.vy * dt;
+      p.s.position.z += p.vz * dt;
+      var sc = p.size + (p.endSize - p.size) * t;
+      p.s.scale.set(sc, sc, 1);
+      p.s.material.opacity = (1 - t) * (1 - t);
+    }
+  }
+
+  /* ---------- the end of the run ----------
+     The boss of level 18 is the last thing between the player and the victory
+     panel, so from the moment its body goes down the run counts as won: nothing
+     below may turn it back into a game over, restart it, or leave the panel
+     hanging because the frames stopped coming. */
+  function finalBossDown() {
+    return isFortressLevel() && !fortress.alive;
+  }
+
+  /* the run is won but its victory panel is not up yet: from the moment the
+     level-18 boss goes down until that panel is on screen */
+  function victoryPending() {
+    if (game.state === 'win') return !game.winShown;
+    return finalBossDown();
+  }
+
+  /* Shows the victory panel once: the loop, the wall clock or a tab coming back
+     into view can all ask for it, and only the first ask counts. */
+  function endRunPanel() {
+    if (game.state !== 'win' || game.winShown) return;
+    game.winShown = true;
+    game.winDelay = 0;
+    showOverlay('win', { rank: game.winRank });
+  }
+
+  /* The show is timed in game seconds, which a background tab stops counting.
+     This is the safety net: past the wall-clock deadline the panel is due now. */
+  function catchUpEndShow() {
+    if (game.state === 'win' && !game.winShown && game.winUntil && Date.now() >= game.winUntil) {
+      endRunPanel();
+    }
+  }
+
+  /* The end-of-run beat: the rockets own the screen for `winDelay` seconds,
+     then the score and the code arrive. Driven from the main loop. */
+  function updateEndShow(dt) {
+    updateFireworks(dt);
+    if (game.state !== 'win' || game.winShown) return;
+    if (game.winDelay > 0) game.winDelay -= dt;
+    if (game.winDelay <= 0) endRunPanel();
+    else catchUpEndShow();
   }
 
   /* ============================================================
@@ -1297,6 +2074,1238 @@
   }
 
   /* ============================================================
+     7b. BREAKOUT WAVES — levels 13-18: the ship becomes the paddle
+     ============================================================
+     Same camera, same sky, same ship: only the play changes. The fleet is
+     replaced by a wall of blocks floating on its plane, the cannon is
+     replaced by one small energy ball, and the ship's line at the bottom is
+     the paddle. The ball bounces off the side walls, the back wall, the ship
+     and the blocks; a block that takes its last hit disappears, and the wave
+     is over when the wall is empty. Miss the ball and a life goes.
+
+     The wall is set inside the field the classic waves already use: columns
+     on BRICK_SPAN_X, rows starting at BRICK_ROWS_Z0 and marching back toward
+     the camera, which is also the order the ball reaches them. The back wall
+     sits a hair behind the far row so the ball can never slip behind it. */
+
+  var BRICK_SPAN_X = 18.10;        // width the columns are spread over
+  var BRICK_EDGE_X = 9.55;         // side walls
+  var BRICK_ROWS_Z0 = -8.30;       // centre of the far row
+  var BRICK_CELL_Z = 1.18;         // row pitch
+  var BRICK_WALL_TOP = -8.90;      // back wall, just behind the far row
+  var BRICK_H = 0.80;              // block height (centre at BRICK_Y)
+  var BRICK_Y = 1.95;
+  var BALL_R = 0.30;
+  /* The fortress wave needs room behind the wall of blocks for its boss, so its
+     lane runs deeper and the ball bounces off a sheet placed behind the crab. */
+  var FORTRESS_Z = -10.40;         // where the boss hovers
+  var FORTRESS_BACK_Z = -13.20;    // the back sheet, well behind the crab
+  var FORTRESS_HALF = 2.05;        // fallback half-span, measured at build time
+  var FORTRESS_BOUNCE_MAX = THREE.MathUtils.degToRad(44);   // widest chest return
+  var FORTRESS_HP = 4;             // hits it takes once the shell is off
+  function arenaBackZ() { return isFortressLevel() ? FORTRESS_BACK_Z : BRICK_WALL_TOP; }
+  var PADDLE_Z = 6.00;             // the ship's line, seen from above
+  /* Half the hull the ball can land on. The model spans ±2.98 (box3 of the
+     ship at rest), so the paddle covers the whole wingspan: a ball that
+     visibly touches a wing tip is caught instead of falling through it.
+     The +BALL_R*0.55 in the catch test brings the reach to ±3.01. */
+  var PADDLE_HALF = 2.85;
+  var PADDLE_HIT_Z = PADDLE_Z - BALL_R;
+  var BALL_Y_FAR = BRICK_Y, BALL_Y_NEAR = 1.28;   // rides just above the hull
+  var BREAK_BOUNCE_MAX = THREE.MathUtils.degToRad(62);   // widest paddle return
+
+  var bricks = [];
+  var brickGeos = {};
+
+  var ball = {
+    grp: null, core: null, shell: null, glow: null,
+    stuck: true, x: 0, z: PADDLE_HIT_Z,
+    vx: 0, vz: 0, speed: 12, base: 12, trailT: 0
+  };
+
+  /* one glowing sphere, built once and moved around */
+  (function initBall() {
+    var grp = new THREE.Group();
+    ball.core = new THREE.Mesh(new THREE.SphereGeometry(BALL_R, 14, 10),
+      new THREE.MeshBasicMaterial({ color: 0xf4feff }));
+    ball.shell = new THREE.Mesh(new THREE.SphereGeometry(BALL_R * 1.75, 14, 10),
+      new THREE.MeshBasicMaterial({
+        color: 0x7df9ff, transparent: true, opacity: 0.30,
+        depthWrite: false, blending: THREE.AdditiveBlending
+      }));
+    ball.glow = new THREE.Sprite(new THREE.SpriteMaterial({
+      map: glowTex, color: 0x9df6ff, transparent: true, opacity: 0.85,
+      depthWrite: false, blending: THREE.AdditiveBlending, fog: false
+    }));
+    ball.glow.scale.set(2.2, 2.2, 1);
+    grp.add(ball.core); grp.add(ball.shell); grp.add(ball.glow);
+    grp.visible = false;
+    scene.add(grp);
+    ball.grp = grp;
+  })();
+
+  /* the ball climbs slightly as it leaves the ship, so it meets the far rows
+     at their own height instead of skimming under them */
+  function ballYFor(z) {
+    var k = clamp((z - BRICK_ROWS_Z0) / (PADDLE_Z - BRICK_ROWS_Z0), 0, 1);
+    return lerp(BALL_Y_FAR, BALL_Y_NEAR, k);
+  }
+
+  function placeBall() {
+    ball.grp.position.set(ball.x, ballYFor(ball.z), ball.z);
+  }
+
+  function bricksLeft() {
+    var n = 0;
+    for (var i = 0; i < bricks.length; i++) if (bricks[i].alive) n++;
+    return n;
+  }
+
+  function clearBreakout() {
+    for (var i = 0; i < bricks.length; i++) {
+      var b = bricks[i];
+      if (b.mesh) scene.remove(b.mesh);
+      if (b.mat) b.mat.dispose();
+    }
+    bricks.length = 0;
+    clearEnergyWalls();
+    clearBackCrab();
+    fortress.alive = false;
+    fortress.hp = 0;
+    fortress.flash = 0;
+    fortress.exposed = false;
+    fortress.shellMax = 0;
+    fortress.windup = 0;
+    fortress.ammo = null;
+    fortress.punch = 0;
+    fortress.iframe = 0;
+    clearArmourShots();
+    clearFallingShell();
+    if (fortress.core) fortress.core.visible = false;
+    if (fortress.glow) fortress.glow.visible = false;
+    hideBossBar();
+    if (ball.grp) ball.grp.visible = false;
+    ball.stuck = true;
+    ball.vx = 0; ball.vz = 0;
+  }
+
+  function brickGeometry(w, d) {
+    var k = w.toFixed(2) + 'x' + d.toFixed(2);
+    if (!brickGeos[k]) brickGeos[k] = new THREE.BoxGeometry(w, BRICK_H, d);
+    return brickGeos[k];
+  }
+
+  /* Classic breakout rows: the wave keeps its own colour family, each row
+     walks that family one step further so the wall reads as rows even where
+     they overlap, and a block with hits left glows hotter — the colour
+     itself tells how many hits are left. */
+  function brickColor(cfg, hp, row, rows) {
+    var span = (rows > 1) ? (row / (rows - 1)) - 0.5 : 0;   // -0.5 far row … +0.5 near row
+    var hue = ((cfg ? cfg.hue : 0.55) + span * 0.19 + (hp - 1) * 0.05) % 1;
+    if (hue < 0) hue += 1;
+    return new THREE.Color().setHSL(hue, 0.88, 0.29 + hp * 0.09 + (span + 0.5) * 0.055);
+  }
+
+  function brickCell(pattern, r, c, rows, cols) {
+    if (pattern === 'checker') return ((r + c) % 2) === 0;
+    if (pattern === 'pyramid') {
+      var half = (cols - 1) / 2;
+      return Math.abs(c - half) <= half - Math.abs(r - (rows - 1) / 2);
+    }
+    return true;
+  }
+
+  /* One wall of blocks, torn down and rebuilt whenever the fortress needs a new
+     coat of armour: the same lattice for every breakout wave. */
+  function buildBrickWall(cfg) {
+    for (var i = 0; i < bricks.length; i++) {
+      var old = bricks[i];
+      if (old.mesh) scene.remove(old.mesh);
+      if (old.mat) old.mat.dispose();
+    }
+    bricks.length = 0;
+
+    var cellW = BRICK_SPAN_X / cfg.cols;
+    var bw = cellW - 0.26, bd = BRICK_CELL_Z - 0.26;
+    var geo = brickGeometry(bw, bd);
+    var x0 = (cfg.cols - 1) / 2;
+
+    for (var r = 0; r < cfg.rows; r++) {
+      var hpRow = Math.max(1, cfg.rowHp[r] || 1);
+      for (var c = 0; c < cfg.cols; c++) {
+        if (!brickCell(cfg.pattern, r, c, cfg.rows, cfg.cols)) continue;
+        var col = brickColor(cfg, hpRow, r, cfg.rows);
+        var mat = new THREE.MeshStandardMaterial({
+          color: col, emissive: col.clone(), emissiveIntensity: 0.55,
+          roughness: 0.34, metalness: 0.38, flatShading: true
+        });
+        var mesh = new THREE.Mesh(geo, mat);
+        var bx = (c - x0) * cellW;
+        var bz = BRICK_ROWS_Z0 + r * BRICK_CELL_Z;
+        mesh.position.set(bx, BRICK_Y, bz);
+        scene.add(mesh);
+        bricks.push({
+          mesh: mesh, mat: mat, x: bx, z: bz, hw: bw / 2, hd: bd / 2,
+          hp: hpRow, hpMax: hpRow, row: r, rows: cfg.rows, col: c, alive: true, flash: 0
+        });
+      }
+    }
+  }
+
+  function buildBreakoutArena() {
+    clearBreakout();
+    var cfg = breakoutCfg();
+    if (!cfg) return;
+
+    buildBrickWall(cfg);
+
+    ball.base = cfg.speed;
+    ball.speed = cfg.speed;
+    ball.grp.visible = true;
+    game.breakoutBoom = 0;
+    buildEnergyWalls(cfg);
+    buildBackCrab();
+    if (isFortressLevel()) initFortress();
+    stickBall();
+    updateHUD();
+  }
+
+  /* ball parked on the ship, waiting for a launch */
+  function stickBall() {
+    ball.stuck = true;
+    ball.vx = 0; ball.vz = 0;
+    ball.speed = ball.base || 12;
+    ball.z = PADDLE_HIT_Z;
+    ball.x = clamp(game.playerX, -BRICK_EDGE_X + 1.2, BRICK_EDGE_X - 1.2);
+    if (ball.grp) { ball.grp.visible = true; placeBall(); }
+  }
+
+  function launchBall() {
+    if (!ball.stuck) return;
+    ball.stuck = false;
+    // leans with the ship and always leaves on a readable angle
+    var lane = clamp(game.playerVX / 16, -0.55, 0.55) + (Math.random() < 0.5 ? -0.32 : 0.32);
+    var a = clamp(lane, -0.85, 0.85) * BREAK_BOUNCE_MAX;
+    ball.vx = Math.sin(a) * ball.speed;
+    ball.vz = -Math.cos(a) * ball.speed;
+    game.fireCooldown = 0.30;
+    flameBoost = 1.0;
+    burst(ball.x, ballYFor(ball.z), ball.z, 0x7df9ff, 7, 3.0, 0.32);
+    SFX.ballLaunch();
+  }
+
+  function updateBreakout(dt, t) {
+    if (!ball.grp) return;
+
+    var pulse = 1 + Math.sin(t * 11) * 0.10;
+    ball.glow.scale.set(2.2 * pulse, 2.2 * pulse, 1);
+    ball.shell.scale.setScalar(0.94 + Math.sin(t * 8.5) * 0.10);
+
+    // hit flash on the blocks cools down
+    for (var i = 0; i < bricks.length; i++) {
+      var b = bricks[i];
+      if (b.flash > 0) {
+        b.flash = Math.max(0, b.flash - dt * 2.6);
+        b.mat.emissiveIntensity = 0.55 + b.flash * 1.5;
+      }
+    }
+
+    // the arena itself lives: the side walls flow, the crab behind hops and lobs
+    updateEnergyWalls(dt, t);
+    updateBackCrab(dt, t);
+    updateFortress(dt, t);
+    if (game.state !== 'playing') return;   // a bolt took the last heart
+
+    if (ball.stuck) {
+      ball.x = clamp(game.playerX, -BRICK_EDGE_X + BALL_R, BRICK_EDGE_X - BALL_R);
+      ball.z = PADDLE_HIT_Z;
+      placeBall();
+      return;
+    }
+
+    /* Substeps: at 15 u/s a 50 ms frame would move the ball 0.75 units — far
+       enough to skip through a 0.92-deep block. Capping each step at 0.08
+       keeps every crossing a real one, however slow the device gets. */
+    var steps = Math.max(1, Math.min(24, Math.ceil(ball.speed * dt / 0.08)));
+    var h = dt / steps;
+    for (var s = 0; s < steps; s++) {
+      stepBall(h);
+      if (ball.stuck) return;
+    }
+    placeBall();
+
+    ball.trailT += dt;
+    if (ball.trailT > 0.035) {
+      ball.trailT = 0;
+      spawnParticle(ball.x, ballYFor(ball.z), ball.z, 0x7df9ff, 0.30, 0.40, 0.10, 0, 0, 0);
+    }
+  }
+
+  function stepBall(h) {
+    ball.x += ball.vx * h;
+    ball.z += ball.vz * h;
+
+    var sideLimit = BRICK_EDGE_X - BALL_R;
+    if (ball.x < -sideLimit) {
+      ball.x = -sideLimit; ball.vx = Math.abs(ball.vx);
+      flashEnergyWall('left');
+      SFX.bounce();
+    } else if (ball.x > sideLimit) {
+      ball.x = sideLimit; ball.vx = -Math.abs(ball.vx);
+      flashEnergyWall('right');
+      SFX.bounce();
+    }
+
+    var topLimit = arenaBackZ() + BALL_R;
+    if (ball.z < topLimit) {
+      ball.z = topLimit; ball.vz = Math.abs(ball.vz);
+      /* behind the boss the lane is long: the sheet gives the ball a nudge so
+         the trip back is not dead time on an empty field */
+      if (isFortressLevel()) {
+        var backSp = Math.hypot(ball.vx, ball.vz);
+        if (backSp > 0.01 && backSp < 15.5) {
+          var kick = Math.min(15.5, backSp * 1.06) / backSp;
+          ball.vx *= kick; ball.vz *= kick;
+          ball.speed = Math.hypot(ball.vx, ball.vz);
+        }
+      }
+      flashEnergyWall('back');
+      SFX.bounce();
+    }
+
+    if (collideBrick()) return;
+
+    /* The fortress boss is a body, not a plane: once its armour is gone the
+       ball can come at it from the front, from a flank or from behind. The
+       segment the ball travels this substep is tested against the crab's own
+       box, so nothing tunnels through, and the face it enters reflects it the
+       way it came. */
+    if (isFortressLevel() && fortress.alive && backCrab.grp) {
+      var cHit = crabBodyHit(ball.x - ball.vx * h, ball.z - ball.vz * h, ball.x, ball.z);
+      if (cHit) {
+        var spC = Math.max(ball.speed, Math.hypot(ball.vx, ball.vz));
+        var dot = ball.vx * cHit.nx + ball.vz * cHit.nz;
+        if (dot < 0) {                          // still coming in: bounce off the face
+          ball.vx -= 2 * dot * cHit.nx;
+          ball.vz -= 2 * dot * cHit.nz;
+        }
+        /* a hit on the chest still takes the angle of the impact, so a return
+           can be aimed; the flanks and the back simply send it away */
+        if (cHit.nz > 0) {
+          var offC = clamp((cHit.x - backCrab.grp.position.x) / Math.max(0.5, fortress.bodyX), -1, 1);
+          var angC = offC * FORTRESS_BOUNCE_MAX;
+          var magC = Math.hypot(ball.vx, ball.vz) || spC;
+          ball.vx = ball.vx * 0.25 + Math.sin(angC) * magC * 0.75;
+          ball.vz = ball.vz * 0.25 + Math.cos(angC) * magC * 0.75;
+        }
+        var norm = Math.hypot(ball.vx, ball.vz) || 1;
+        ball.vx = ball.vx / norm * spC;
+        ball.vz = ball.vz / norm * spC;
+        ball.x = cHit.x + cHit.nx * 0.02;
+        ball.z = cHit.z + cHit.nz * 0.02;
+        ball.speed = spC;
+        game.shake = Math.max(game.shake, 0.28);
+
+        if (fortress.iframe <= 0) {
+          fortress.iframe = 0.22;
+          if (fortress.exposed) hitFortress(cHit.x);
+          else startleCrab(cHit.x, cHit.z);
+        } else if (!fortress.exposed) {
+          SFX.bounce();
+        }
+        return;
+      }
+    }
+
+    // ---- the ship's line: bounce back up, or lose the ball
+    if (ball.vz > 0 && ball.z >= PADDLE_HIT_Z) {
+      var dx = ball.x - game.playerX;
+      if (Math.abs(dx) <= PADDLE_HALF + BALL_R * 0.55) bounceOffPaddle(dx);
+      else ballLost();
+    }
+  }
+
+  function bounceOffPaddle(dx) {
+    var cfg = breakoutCfg();
+    var offset = clamp(dx / PADDLE_HALF, -1, 1);
+    // the ship's own slide puts english on the ball
+    offset = clamp(offset + clamp(game.playerVX / 26, -0.35, 0.35), -1, 1);
+    if (Math.abs(offset) < 0.16) offset = offset < 0 ? -0.16 : 0.16;
+
+    var a = offset * BREAK_BOUNCE_MAX;
+    ball.speed = Math.min(ball.speed * 1.018, (cfg ? cfg.speed : ball.speed) * 1.35);
+    ball.vx = Math.sin(a) * ball.speed;
+    ball.vz = -Math.cos(a) * ball.speed;
+    ball.z = PADDLE_HIT_Z - 0.02;
+    ball.x = clamp(ball.x, -(BRICK_EDGE_X - BALL_R), BRICK_EDGE_X - BALL_R);
+
+    game.shake = Math.max(game.shake, 0.22);
+    burst(ball.x, ballYFor(ball.z), ball.z, 0x7df9ff, 5, 2.6, 0.26);
+    SFX.bounce();
+  }
+
+  /* The crab's body as the player sees it: its span in x, the depth of its
+     shell in z, and a ball radius of slack. It follows the crab's x and z (the
+     hop does not lift it, otherwise the boss could dodge by jumping). */
+  function crabBodyHit(x0, z0, x1, z1) {
+    var cx = backCrab.grp.position.x;
+    var cz = backCrab.grp.position.z;
+    var hx = fortress.bodyX + BALL_R, hz = fortress.bodyZ + BALL_R;
+    var minX = cx - hx, maxX = cx + hx, minZ = cz - hz, maxZ = cz + hz;
+    var dx = x1 - x0, dz = z1 - z0;
+    var tmin = 0, tmax = 1, nx = 0, nz = 0, t1, t2, sw;
+
+    if (Math.abs(dx) < 1e-9) {
+      if (x0 < minX || x0 > maxX) return null;
+    } else {
+      t1 = (minX - x0) / dx; t2 = (maxX - x0) / dx;
+      if (t1 > t2) { sw = t1; t1 = t2; t2 = sw; }
+      if (t1 > tmin) { tmin = t1; nx = dx > 0 ? -1 : 1; nz = 0; }
+      if (t2 < tmax) tmax = t2;
+      if (tmin > tmax) return null;
+    }
+    if (Math.abs(dz) < 1e-9) {
+      if (z0 < minZ || z0 > maxZ) return null;
+    } else {
+      t1 = (minZ - z0) / dz; t2 = (maxZ - z0) / dz;
+      if (t1 > t2) { sw = t1; t1 = t2; t2 = sw; }
+      if (t1 > tmin) { tmin = t1; nx = 0; nz = dz > 0 ? -1 : 1; }
+      if (t2 < tmax) tmax = t2;
+      if (tmin > tmax) return null;
+    }
+    if (tmin > 1 || tmax < 0) return null;
+
+    if (nx === 0 && nz === 0) {
+      // the ball was already inside (the crab moved onto it): push it out the
+      // nearest face and bounce on that one
+      var pXlo = x1 - minX, pXhi = maxX - x1, pZlo = z1 - minZ, pZhi = maxZ - z1;
+      var least = Math.min(pXlo, pXhi, pZlo, pZhi);
+      if (least === pXlo) nx = -1;
+      else if (least === pXhi) nx = 1;
+      else if (least === pZlo) nz = -1;
+      else nz = 1;
+      tmin = 1;
+    }
+    return { t: tmin, nx: nx, nz: nz, x: x0 + dx * tmin, z: z0 + dz * tmin };
+  }
+
+  /* A touch on the armour: nothing is taken, but the crab jumps, startled, and
+     snaps its claws at the ball. */
+  function startleCrab(x, z) {
+    if (!backCrab.grp) return;
+    burst(x, 2.5, z, 0xffb36b, 8, 3.8, 0.32);
+    burst(x, 2.5, z, 0xffffff, 4, 2.6, 0.22);
+    backCrab.startle = STAR_CLEAR;     // a small pop, on top of whatever it does
+    backCrab.kick = 1;
+    game.shake = Math.max(game.shake, 0.20);
+    SFX.bounce();
+  }
+
+  /* One block per step: the ball is pushed back out on the axis it entered
+     by, which is what makes a corner hit read like a real rebound. */
+  function collideBrick() {
+    for (var i = 0; i < bricks.length; i++) {
+      var b = bricks[i];
+      if (!b.alive) continue;
+      var dx = ball.x - b.x, dz = ball.z - b.z;
+      var ox = (b.hw + BALL_R) - Math.abs(dx);
+      if (ox <= 0) continue;
+      var oz = (b.hd + BALL_R) - Math.abs(dz);
+      if (oz <= 0) continue;
+
+      if (ox < oz) {
+        ball.x += dx >= 0 ? ox : -ox;
+        ball.vx = dx >= 0 ? Math.abs(ball.vx) : -Math.abs(ball.vx);
+      } else {
+        ball.z += dz >= 0 ? oz : -oz;
+        ball.vz = dz >= 0 ? Math.abs(ball.vz) : -Math.abs(ball.vz);
+      }
+      damageBrick(b);
+      return true;
+    }
+    return false;
+  }
+
+  function damageBrick(b) {
+    var glow = b.mat.emissive.getHex();
+    b.hp -= 1;
+    game.shake = Math.max(game.shake, 0.26);
+
+    if (b.hp > 0) {
+      var col = brickColor(breakoutCfg(), b.hp, b.row, b.rows);
+      b.mat.color.copy(col);
+      b.mat.emissive.copy(col);
+      b.mat.emissiveIntensity = 1.6;
+      b.flash = 0.9;
+      game.score += 25;
+      burst(b.x, BRICK_Y, b.z, glow, 5, 3.0, 0.28);
+      SFX.brickHit();
+    } else {
+      b.alive = false;
+      b.mesh.visible = false;
+      scene.remove(b.mesh);
+      b.mat.dispose();
+      game.score += 40 + 30 * (b.hpMax - 1);
+      burst(b.x, BRICK_Y, b.z, glow, 14, 5.5, 0.55);
+      burst(b.x, BRICK_Y, b.z, 0xffffff, 5, 3.5, 0.34);
+      SFX.brickBreak();
+      // the wall is gone: the crab that was shelling us goes with it — except
+      // in the fortress, where the shell only has to fall off the boss
+      if (isFortressLevel()) refreshFortressShell();
+      else if (bricksLeft() === 0) explodeBackCrab();
+    }
+    updateHUD();
+  }
+
+  function ballLost() {
+    ball.stuck = true;          // stops the substep loop right here
+    loseLife();                 // re-sticks the ball, or ends the run
+    if (game.state !== 'playing' && ball.grp) ball.grp.visible = false;
+  }
+
+  /* ============================================================
+     7c. BREAKOUT SIDE WALLS — two sheets of energy closing the lane
+     ============================================================
+     The lane is bounded by BRICK_EDGE_X on both sides; instead of an invisible
+     rule, each border carries a sheet of light from the back wall down to the
+     ship's line, with a bright rail along its top and a glowing base on the
+     grid. The sheet is one additive plane wearing a procedural "field" texture
+     (vertical filaments + a gradient that thickens toward the floor), scrolled
+     along the wall so the energy keeps flowing. A ball bouncing on a side
+     lights that side up. */
+  var energyTex = null;        // side sheets: dense at the floor
+  var energyBackTex = null;    // back sheet: flipped, dense at the top rail
+  var energyWalls = [];
+
+  function makeEnergyWallTexture() {
+    var c = document.createElement('canvas');
+    c.width = 64; c.height = 256;
+    var g = c.getContext('2d');
+    var grad = g.createLinearGradient(0, 0, 0, 256);
+    grad.addColorStop(0.00, 'rgba(255,255,255,0)');
+    grad.addColorStop(0.45, 'rgba(255,255,255,0.10)');
+    grad.addColorStop(0.82, 'rgba(255,255,255,0.34)');
+    grad.addColorStop(1.00, 'rgba(255,255,255,0.62)');
+    g.fillStyle = grad;
+    g.fillRect(0, 0, 64, 256);
+    // vertical filaments: the sheet reads as a field, not as a pane of glass
+    for (var i = 0; i < 6; i++) {
+      g.fillStyle = 'rgba(255,255,255,' + (0.06 + Math.random() * 0.15).toFixed(3) + ')';
+      g.fillRect(3 + i * 10, 30 + Math.random() * 40, 1.6, 256);
+    }
+    // a few brighter bands sliding up the field
+    for (var b = 0; b < 3; b++) {
+      g.fillStyle = 'rgba(255,255,255,0.12)';
+      g.fillRect(0, 118 + b * 44, 64, 2);
+    }
+    var t = new THREE.CanvasTexture(c);
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    return t;
+  }
+
+  /* Taller than the wall of blocks (bricks top out at 2.35): the sheets have to
+     show above the bricks, otherwise the back sheet would be hidden behind them
+     and the lane would not read as closed. */
+  var ENERGY_WALL_H = 2.75;
+  var ENERGY_BASE_Y = 0.05;
+  var ENERGY_BACK_W = (BRICK_EDGE_X + 0.05) * 2;         // spans the whole lane width
+
+  function buildEnergyWalls(cfg) {
+    clearEnergyWalls();
+    if (!energyTex) {
+      energyTex = makeEnergyWallTexture();
+      energyTex.repeat.set(6, 1);
+      /* the back sheet is mostly hidden behind the wall of blocks: only the band
+         above the bricks and the slits between two columns show. Its field is
+         therefore flipped, so the dense edge sits at the top rail instead of on
+         a floor nothing can see. */
+      energyBackTex = energyTex.clone();
+      energyBackTex.needsUpdate = true;
+      energyBackTex.repeat.set(6, -1);
+      energyBackTex.offset.set(0, 1);
+    }
+
+    var backZ = arenaBackZ();
+    var len = PADDLE_Z - backZ;                          // ship's line -> back wall
+    var midZ = (PADDLE_Z + backZ) / 2;
+    /* The sheets are electric yellow-orange, not wave-tinted: saturation pinned
+       at 1, a hue that walks from orange on wave 13 to lemon on wave 17, and it
+       keeps drifting around that base while the wave lasts (see
+       updateEnergyWalls) so the field never looks frozen. */
+    var hueBase = 0.062 + ((game.level || 13) - 13) * 0.020;   // 13: orange → 17: yellow
+    var tint = new THREE.Color().setHSL(hueBase, 1.0, 0.60);
+    var railCol = new THREE.Color().setHSL(Math.min(0.17, hueBase + 0.015), 0.92, 0.88);
+
+    function sheet(side, w, x, z, rotY) {
+      var mat = new THREE.MeshBasicMaterial({
+        map: (side === 'back') ? energyBackTex : energyTex,
+        color: tint, transparent: true, opacity: (side === 'back') ? 0.85 : 0.70,
+        blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide
+      });
+      var panel = new THREE.Mesh(new THREE.PlaneGeometry(w, ENERGY_WALL_H), mat);
+      panel.rotation.y = rotY;
+      panel.position.set(x, ENERGY_BASE_Y + ENERGY_WALL_H / 2, z);
+      scene.add(panel);
+
+      var railMat = new THREE.MeshBasicMaterial({
+        color: railCol, transparent: true, opacity: 0.90,
+        blending: THREE.AdditiveBlending, depthWrite: false
+      });
+      var across = (side === 'back');
+      var topRail = new THREE.Mesh(across ? new THREE.BoxGeometry(w, 0.11, 0.16)
+                                          : new THREE.BoxGeometry(0.16, 0.11, w), railMat);
+      topRail.position.set(x, ENERGY_BASE_Y + ENERGY_WALL_H, z);
+      scene.add(topRail);
+      var baseRail = new THREE.Mesh(across ? new THREE.BoxGeometry(w, 0.09, 0.30)
+                                           : new THREE.BoxGeometry(0.30, 0.09, w), railMat);
+      baseRail.position.set(x, ENERGY_BASE_Y, z);
+      scene.add(baseRail);
+
+      energyWalls.push({
+        side: side, x: x, z: z, panel: panel, mat: mat, railMat: railMat,
+        topRail: topRail, baseRail: baseRail, flash: 0,
+        hue: hueBase, phase: energyWalls.length * 1.3
+      });
+    }
+
+    sheet('left', len, -(BRICK_EDGE_X + 0.03), midZ, Math.PI / 2);
+    sheet('right', len, BRICK_EDGE_X + 0.03, midZ, Math.PI / 2);
+    // the back sheet closes the lane in front of the crab, which stays readable
+    // through the additive veil and still lobs its bolts over the top rail
+    sheet('back', ENERGY_BACK_W, 0, backZ - 0.05, 0);
+  }
+
+  function clearEnergyWalls() {
+    for (var i = 0; i < energyWalls.length; i++) {
+      var w = energyWalls[i];
+      scene.remove(w.panel);
+      scene.remove(w.topRail);
+      scene.remove(w.baseRail);
+      w.panel.geometry.dispose();
+      w.topRail.geometry.dispose();
+      w.baseRail.geometry.dispose();
+      w.mat.dispose();
+      w.railMat.dispose();
+    }
+    energyWalls.length = 0;
+  }
+
+  // a bounce lights the wall it hit
+  function flashEnergyWall(side) {
+    for (var i = 0; i < energyWalls.length; i++) {
+      if (energyWalls[i].side === side) energyWalls[i].flash = 1;
+    }
+  }
+
+  function updateEnergyWalls(dt, t) {
+    if (!energyWalls.length) return;
+    energyTex.offset.x = -t * 0.22;                       // the field slides along the wall
+    energyTex.offset.y = Math.sin(t * 0.9) * 0.05;
+    if (energyBackTex) energyBackTex.offset.x = energyTex.offset.x;
+    for (var i = 0; i < energyWalls.length; i++) {
+      var w = energyWalls[i];
+      if (w.flash > 0) w.flash = Math.max(0, w.flash - dt * 2.6);
+      /* the hue swings between orange and lemon, each sheet a little out of
+         step with its neighbour */
+      var hue = w.hue + Math.sin(t * 0.55 + w.phase) * 0.032;
+      if (hue < 0) hue += 1;
+      w.mat.color.setHSL(hue, 1.0, 0.58 + Math.sin(t * 1.7 + w.phase) * 0.055);
+      w.railMat.color.setHSL(hue + 0.012, 0.92, 0.90);
+      w.mat.opacity = 0.52 + Math.sin(t * 2.4 + i * 1.7) * 0.07 + w.flash * 0.42;
+      w.railMat.opacity = 0.80 + Math.sin(t * 3.1 + i) * 0.10 + w.flash * 0.20;
+    }
+  }
+
+  /* ============================================================
+     7d. THE CRAB BEHIND THE WALL — hops and lobs bolts over the bricks
+     ============================================================
+     It lives behind the back wall (z = -10.8), well out of the ball's reach,
+     and sways along the width of the lane. Every few seconds it jumps; at the
+     top of the jump it lobs one glowing bolt (two from wave 16) that arcs above
+     the wall of blocks and comes down on the ship's line. Catch it with the
+     drone or take a heart — the ball itself is untouched. */
+  var BACK_CRAB_Z = -10.80;
+  var backCrab = {
+    grp: null, x: 0, y: 2.55, z: BACK_CRAB_Z, hop: 0, hopDur: 0.80, hopT: 2.4,
+    fired: true, kick: 0, phase: 0, startle: 0, hopAmp: 1
+  };
+  var STAR_CLEAR = 0.55;             // how long the startled pop lasts
+  var backShots = [];
+
+  (function initBackShots() {
+    for (var i = 0; i < 10; i++) {
+      var grp = new THREE.Group();
+      var core = new THREE.Mesh(new THREE.SphereGeometry(0.16, 10, 8),
+        new THREE.MeshBasicMaterial({ color: 0xffe08a }));
+      var halo = new THREE.Sprite(new THREE.SpriteMaterial({
+        map: glowTex, color: 0xff8a2b, transparent: true, opacity: 0.95,
+        depthWrite: false, blending: THREE.AdditiveBlending, fog: false
+      }));
+      halo.scale.set(1.7, 1.7, 1);
+      grp.add(core); grp.add(halo);
+      grp.visible = false;
+      scene.add(grp);
+      backShots.push({ grp: grp, active: false, vx: 0, vy: 0, vz: 0, grav: 6.4, trailT: 0 });
+    }
+  })();
+
+  function clearBackShots() {
+    for (var i = 0; i < backShots.length; i++) {
+      backShots[i].active = false;
+      backShots[i].grp.visible = false;
+    }
+  }
+
+  function buildBackCrab() {
+    clearBackCrab();
+    var big = isFortressLevel();
+    var g = buildCrab(0);
+    g.scale.setScalar(big ? 2.05 : 1.35);   // on wave 18 it *is* the boss
+    backCrab.y = big ? 2.45 : 2.55;
+    backCrab.z = big ? FORTRESS_Z : BACK_CRAB_Z;
+    g.position.set(0, backCrab.y, backCrab.z);
+    scene.add(g);
+    backCrab.grp = g;
+    backCrab.phase = Math.random() * Math.PI * 2;
+    backCrab.x = 0;
+    backCrab.hopAmp = 1;
+    backCrab.startle = 0;
+    backCrab.hop = 0;
+    backCrab.hopT = 2.4;
+    backCrab.fired = true;
+    backCrab.kick = 0;
+    measureCrabBody();
+  }
+
+  /* The collision box is the crab's own: its span sets the width of the target
+     and the front of its shell sets the plane the ball stops on, so the hit
+     reads exactly where the model is — no guessed constants to drift apart. */
+  function measureCrabBody() {
+    if (!backCrab.grp) {
+      fortress.halfX = FORTRESS_HALF;
+      fortress.bodyX = FORTRESS_HALF;
+      return;
+    }
+    backCrab.grp.updateMatrixWorld(true);
+    /* its claws reach well past its body: the plane must sit on the shell's
+       front face, not on the pincer tips, or the ball would bounce on air */
+    var body = backCrab.grp.getObjectByName('crabShell') || backCrab.grp;
+    var shellBox = new THREE.Box3().setFromObject(body);
+    var fullBox = new THREE.Box3().setFromObject(backCrab.grp);
+    fortress.halfX = clamp((fullBox.max.x - fullBox.min.x) / 2, 1.10, 2.45);
+    /* the body the ball can strike: its span, and the depth of its shell. Once
+       the armour is gone the ball may come from the front, a flank or behind. */
+    fortress.bodyX = fortress.halfX;
+    fortress.bodyZ = Math.max(0.90, (shellBox.max.z - shellBox.min.z) / 2 + 0.10);
+  }
+
+  function clearBackCrab() {
+    if (backCrab.grp) {
+      scene.remove(backCrab.grp);
+      backCrab.grp = null;
+    }
+    clearBackShots();
+  }
+
+  function getBackShot() {
+    for (var i = 0; i < backShots.length; i++) if (!backShots[i].active) return backShots[i];
+    return null;
+  }
+
+  /* The bolt is aimed where the ship is at the moment it leaves the claw; the
+     arc is a plain ballistic curve, so a moving drone can step out of it. */
+  function fireBackCrabShot(spreadX) {
+    if (!backCrab.grp) return;
+    var s = getBackShot();
+    if (!s) return;
+    var p = backCrab.grp.position;
+    var T = 1.55 + Math.random() * 0.30;                     // flight time to the ship's line
+    var targetX = clamp(game.playerX + spreadX + (Math.random() - 0.5) * 1.8, -8.8, 8.8);
+    s.vx = (targetX - p.x) / T;
+    s.vz = (PADDLE_HIT_Z + 0.55 - p.z) / T;
+    s.vy = (1.10 - p.y + 0.5 * s.grav * T * T) / T;          // lands at deck height after T
+    s.grp.position.set(p.x, p.y, p.z + 0.8);
+    s.active = true;
+    s.grp.visible = true;
+    s.trailT = 0;
+    backCrab.kick = 1;
+    SFX.bossLob();
+  }
+
+  function updateBackShots(dt) {
+    for (var i = 0; i < backShots.length; i++) {
+      var s = backShots[i];
+      if (!s.active) continue;
+      var p = s.grp.position;
+      p.x += s.vx * dt;
+      p.y += s.vy * dt;
+      p.z += s.vz * dt;
+      s.vy -= s.grav * dt;
+      s.trailT += dt;
+      if (s.trailT > 0.05) {
+        s.trailT = 0;
+        spawnParticle(p.x, p.y, p.z, 0xff9a3c, 0.24, 0.34, 0.10, 0, 0, 0);
+      }
+      // over the deck: the drone catches it, or it lands behind the ship
+      if (p.z >= PADDLE_HIT_Z - 0.10) {
+        if (p.y < 1.75 && Math.abs(p.x - game.playerX) <= PADDLE_HALF + 0.15) {
+          s.active = false; s.grp.visible = false;
+          burst(p.x, p.y, p.z, 0xffb36b, 10, 4.2, 0.40);
+          if (game.invuln <= 0) loseLife(true);   // the heart goes, the ball stays in play
+          continue;
+        }
+        if (p.z > 9.6 || p.y < 0.30) {
+          s.active = false; s.grp.visible = false;
+        }
+      }
+    }
+  }
+
+  /* The last block of the wall takes the crab with it: a full burst on its
+     perch, its bolts quenched, and a beat of silence before the wave-up banner
+     so the player actually sees it blow (see breakoutBoom in updateGame). */
+  function explodeBackCrab(boomFor) {
+    var g = backCrab.grp;
+    if (!g) return;
+    var p = g.position;
+    burst(p.x, p.y, p.z, 0xffd36b, 34, 11, 1.05);
+    burst(p.x, p.y, p.z, 0xff4d6d, 26, 8.5, 0.90);
+    burst(p.x, p.y, p.z, 0xffffff, 14, 6.5, 0.55);
+    for (var i = 0; i < backShots.length; i++) {
+      if (!backShots[i].active) continue;
+      var sp = backShots[i].grp.position;
+      burst(sp.x, sp.y, sp.z, 0xffb36b, 5, 2.6, 0.30);
+      backShots[i].active = false;
+      backShots[i].grp.visible = false;
+    }
+    for (var j = 0; j < armourShots.length; j++) {
+      if (!armourShots[j].active) continue;
+      var ap = armourShots[j].mesh.position;
+      burst(ap.x, ap.y, ap.z, 0xff8a5c, 6, 3.2, 0.32);
+      armourShots[j].active = false;
+      armourShots[j].mesh.visible = false;
+    }
+    scene.remove(g);
+    backCrab.grp = null;
+    game.shake = Math.max(game.shake, 1.35);
+    /* the finale is a show, not a gauntlet: nothing can take a heart off the
+       player while the boss comes apart */
+    game.invuln = Math.max(game.invuln, boomFor || 1.05);
+    game.breakoutBoom = boomFor || 1.05;
+    SFX.bossDeath();
+  }
+
+  function updateBackCrab(dt, t) {
+    var g = backCrab.grp;
+    if (!g) return;
+
+    /* wider, slower sweep on the fortress wave; the boss swings a little faster
+       with every phase it loses */
+    var swingSpd = isFortressLevel() ? (fortress.exposed ? 0.44 : 0.32) : 0.42;
+    /* the sway is eased toward its target: the crab glides into its weave at
+       the start of the wave instead of popping to a random spot, and the
+       tempo change when the shell comes off does not snap it sideways */
+    /* bare, it stops hiding: it plants itself near the middle and duels, so
+       the ball can actually be lined up while it throws bolts back */
+    var swayAmp = isFortressLevel() ? (fortress.exposed ? 0.85 : 3.1) : 3.3;
+    var targetX = Math.sin(t * swingSpd + backCrab.phase) * swayAmp;
+    backCrab.x += (targetX - backCrab.x) * Math.min(1, dt * 6);
+
+    /* startled: a quick pop that rides on top of the normal motion, so a ball
+       bouncing off the shell never delays the crab's own throw rhythm */
+    var startleY = 0;
+    if (backCrab.startle > 0) {
+      backCrab.startle = Math.max(0, backCrab.startle - dt);
+      var sPhase = 1 - backCrab.startle / STAR_CLEAR;       // 0 → 1
+      startleY = Math.sin(Math.PI * sPhase) * 0.42;
+    }
+
+    var hopY = 0;
+    if (backCrab.hop > 0) {
+      backCrab.hop += dt / backCrab.hopDur;
+      if (backCrab.hop >= 1) {
+        backCrab.hop = 0;
+        /* holding its shell keeps the crab busy: it only gets a throw away
+           every five seconds or so, then it is all claws once the shell is off */
+        backCrab.hopT = isFortressLevel()
+          ? (fortress.exposed ? 2.40 : 4.60) + Math.random() * 1.0
+          : Math.max(2.4, 5.0 - (game.level - 13) * 0.42) + Math.random() * 1.2;
+      } else {
+        var h = backCrab.hop;
+        hopY = Math.sin(Math.PI * h) * 1.15 * (backCrab.hopAmp === undefined ? 1 : backCrab.hopAmp);
+        if (!backCrab.fired && h >= 0.42) {
+          backCrab.fired = true;
+          crabAttack();              // a brick out of its own shell, or a bolt
+                                     // once it has nothing left to throw
+        }
+      }
+    } else {
+      backCrab.hopT -= dt;
+      if (backCrab.hopT <= 0) {
+        backCrab.hop = 1e-4;              // starts the jump on the next frame
+        backCrab.hopDur = 0.80;
+        backCrab.hopAmp = 1;
+        backCrab.fired = false;
+      }
+    }
+
+    g.position.set(backCrab.x, backCrab.y + hopY + startleY + Math.sin(t * 1.7) * 0.05, backCrab.z);
+    g.rotation.z = Math.sin(t * 1.5) * 0.05;
+    g.rotation.y = Math.sin(t * 0.6) * 0.14;
+
+    // claws snap open when it throws, legs paddle
+    backCrab.kick = Math.max(0, backCrab.kick - dt * 3.2);
+    var u = g.userData;
+    if (u.claws) {
+      var open = 0.30 + Math.sin(t * 3 + backCrab.phase) * 0.16 + backCrab.kick * 1.10;
+      for (var c = 0; c < u.claws.length; c++) {
+        u.claws[c].userData.wUp.rotation.y = -open;
+        u.claws[c].userData.wLo.rotation.y = open;
+      }
+    }
+    if (u.legs) {
+      var march = Math.sin(t * 6 + backCrab.phase);
+      for (var l = 0; l < u.legs.length; l++) {
+        u.legs[l].rotation.z = u.legs[l].userData.baseRotZ + march * 0.20 * (l % 2 === 0 ? 1 : -1);
+      }
+    }
+
+    updateBackShots(dt);
+  }
+
+  /* ============================================================
+     7e. LA FORTERESSE CRABE — wave 18
+     ============================================================
+     The last wave of the run is the same breakout arena, with a boss inside it.
+     The wall of blocks is the crab's armour: the ball can only reach the boss
+     through a hole punched in it, and every time it loses a third of its hearts
+     the crab roars and a fresh coat of armour appears in front of it. Six
+     hearts, two per phase, three phases — then the whole thing goes up. */
+  var fortress = {
+    hp: 0, maxHp: FORTRESS_HP, alive: false, exposed: false,
+    shellMax: 0, flash: 0, core: null, glow: null,
+    halfX: FORTRESS_HALF, bodyX: FORTRESS_HALF, bodyZ: 1.45,
+    windup: 0, ammo: null, punch: 0, iframe: 0
+  };
+
+  (function initFortressCore() {
+    var core = new THREE.Mesh(
+      new THREE.SphereGeometry(0.34, 12, 10),
+      new THREE.MeshBasicMaterial({ color: 0xfff1a8 })
+    );
+    core.visible = false;
+    scene.add(core);
+    var glow = new THREE.Sprite(new THREE.SpriteMaterial({
+      map: glowTex, color: 0xffc23c, transparent: true, opacity: 0.8,
+      depthWrite: false, blending: THREE.AdditiveBlending, fog: false
+    }));
+    glow.scale.set(3.4, 3.4, 1);
+    glow.visible = false;
+    scene.add(glow);
+    fortress.core = core;
+    fortress.glow = glow;
+  })();
+
+  /* Shell blocks the crab rips out and hurls at the drone, and the blocks of
+     the upper course while they drop off it. */
+  var armourShots = [];
+  var fallingShell = [];
+
+  (function initArmourShots() {
+    var geo = new THREE.BoxGeometry(1.62, 0.62, 0.88);
+    for (var i = 0; i < 6; i++) {
+      var mat = new THREE.MeshStandardMaterial({
+        color: 0xff4d6d, emissive: 0xff2a4a, emissiveIntensity: 0.9,
+        roughness: 0.35, metalness: 0.40, flatShading: true, transparent: true
+      });
+      var mesh = new THREE.Mesh(geo, mat);
+      mesh.visible = false;
+      scene.add(mesh);
+      armourShots.push({
+        mesh: mesh, mat: mat, active: false,
+        vx: 0, vy: 0, vz: 0, grav: 2.8, spinX: 0, spinZ: 0, trailT: 0
+      });
+    }
+  })();
+
+  function clearArmourShots() {
+    for (var i = 0; i < armourShots.length; i++) {
+      armourShots[i].active = false;
+      armourShots[i].mesh.visible = false;
+    }
+  }
+
+  function getArmourShot() {
+    for (var i = 0; i < armourShots.length; i++) if (!armourShots[i].active) return armourShots[i];
+    return null;
+  }
+
+  /* the ball's line tells the story: the shell thins down, then it is hearts */
+  function updateFortressBar() {
+    var frac;
+    if (fortress.exposed) frac = Math.max(0, fortress.hp) / Math.max(1, fortress.maxHp);
+    else frac = fortress.shellMax ? bricksLeft() / fortress.shellMax : 0;
+    setBarName(fortress.exposed ? 'CRAB FORTRESS · CORE' : 'CRAB FORTRESS · SHELL');
+    bossFill.style.width = (Math.max(0, Math.min(1, frac)) * 100).toFixed(1) + '%';
+    bossBar.classList.toggle('rage', fortress.exposed);
+  }
+
+  function initFortress() {
+    fortress.hp = FORTRESS_HP;
+    fortress.maxHp = FORTRESS_HP;
+    fortress.alive = true;
+    fortress.exposed = false;
+    fortress.shellMax = bricks.length;
+    fortress.flash = 0;
+    if (fortress.core) fortress.core.visible = true;
+    if (fortress.glow) fortress.glow.visible = true;
+    showBossBar();
+    updateFortressBar();
+  }
+
+  /* the shell is off: the crab takes hits now, and answers with bolts */
+  function exposeFortress() {
+    if (!fortress.alive || fortress.exposed) return;
+    fortress.exposed = true;
+    fortress.hp = FORTRESS_HP;
+    fortress.maxHp = FORTRESS_HP;
+    fortress.flash = 0.9;
+    game.shake = Math.max(game.shake, 0.95);
+    burst(0, 2.35, FORTRESS_Z + 1.2, 0xffd36b, 24, 8.5, 0.85);
+    burst(0, 2.35, FORTRESS_Z + 1.2, 0xff4d6d, 16, 6.0, 0.70);
+    SFX.bossRoar();
+    updateFortressBar();
+  }
+
+  function startFallingBrick(b) {
+    if (!b.mesh) return;
+    b.mat.transparent = true;
+    fallingShell.push({
+      mesh: b.mesh, mat: b.mat, t: 0,
+      vy: 0.35 + Math.random() * 0.55,
+      spin: (Math.random() - 0.5) * 4.2,
+      tilt: (Math.random() - 0.5) * 2.2
+    });
+  }
+
+  function clearFallingShell() {
+    for (var i = 0; i < fallingShell.length; i++) {
+      scene.remove(fallingShell[i].mesh);
+      if (fallingShell[i].mat) fallingShell[i].mat.dispose();
+    }
+    fallingShell.length = 0;
+  }
+
+  function updateFallingShell(dt) {
+    for (var i = fallingShell.length - 1; i >= 0; i--) {
+      var f = fallingShell[i];
+      f.t += dt;
+      f.vy -= 9.0 * dt;
+      f.mesh.position.y += f.vy * dt;
+      f.mesh.rotation.z += f.spin * dt;
+      f.mesh.rotation.x += f.tilt * dt;
+      f.mat.opacity = Math.max(0, 1 - f.t / 0.85);
+      if (f.t >= 0.85 || f.mesh.position.y < -1.2) {
+        scene.remove(f.mesh);
+        f.mat.dispose();
+        fallingShell.splice(i, 1);
+      }
+    }
+  }
+
+  /* Every removal from the wall lands here: the low course carries the high
+     one, so once it is gone the coat above loses its footing and drops. With
+     the shell empty, the crab is bare and starts taking hits. */
+  function refreshFortressShell() {
+    if (!isFortressLevel() || !fortress.alive || fortress.exposed) return;
+    if (bricksLeft() === 0) { exposeFortress(); return; }
+
+    var cfg = breakoutCfg();
+    var base = cfg ? cfg.rows - 1 : 1;
+    var footing = false;
+    for (var i = 0; i < bricks.length; i++) {
+      if (bricks[i].alive && bricks[i].row === base) { footing = true; break; }
+    }
+    if (footing) { updateFortressBar(); return; }
+
+    for (var j = 0; j < bricks.length; j++) {
+      var b = bricks[j];
+      if (!b.alive || b.row === base) continue;
+      b.alive = false;
+      startFallingBrick(b);
+    }
+    game.shake = Math.max(game.shake, 0.5);
+    SFX.brickBreak();
+    updateFortressBar();
+    if (bricksLeft() === 0) exposeFortress();
+  }
+
+  /* The crab reaches for a brick that is actually in front of it: within its
+     claw span, and the course nearest its own claws first. If nothing is in
+     reach it just keeps swaying — it never plucks a block from the far end of
+     its own wall. It lights the brick up for a beat before throwing, so the
+     shot is telegraphed instead of appearing out of nowhere. */
+  function beginBrickThrow() {
+    if (!backCrab.grp) return false;
+    if (fortress.windup > 0) return true;           // already winding up
+    var cx = backCrab.grp.position.x;
+    var reach = fortress.halfX + 0.85;
+    var front = [], back = [];
+    for (var i = 0; i < bricks.length; i++) {
+      var b = bricks[i];
+      if (!b.alive || Math.abs(b.x - cx) > reach) continue;
+      if (b.row === 0) front.push(b); else back.push(b);
+    }
+    var pool = front.length ? front : back;
+    if (!pool.length) return false;
+    var pick = pool[Math.floor(Math.random() * pool.length)];
+    fortress.ammo = pick;
+    fortress.windup = 0.42;
+    pick.flash = Math.max(pick.flash || 0, 0.85);
+    backCrab.kick = 0.85;
+    SFX.brickHit();
+    return true;
+  }
+
+  function launchArmourBrick() {
+    var b = fortress.ammo;
+    fortress.ammo = null;
+    fortress.windup = 0;
+    if (!b || !b.alive || !backCrab.grp) return;
+
+    var col = b.mat.emissive.clone();
+    b.alive = false;
+    if (b.mesh) b.mesh.visible = false;
+    burst(b.x, BRICK_Y, b.z, col.getHex(), 10, 4.4, 0.45);
+
+    var s = getArmourShot();
+    if (s) {
+      var T = 1.05 + Math.random() * 0.30;
+      var tx = clamp(game.playerX + (Math.random() - 0.5) * 3.4, -8.6, 8.6);
+      s.grav = 2.8;
+      s.vx = (tx - b.x) / T;
+      s.vz = (PADDLE_HIT_Z - b.z) / T;
+      s.vy = (1.05 - BRICK_Y + 0.5 * s.grav * T * T) / T;
+      s.mesh.position.set(b.x, BRICK_Y, b.z);
+      s.mesh.rotation.set(0, 0, 0);
+      s.spinX = 2.4 + Math.random() * 2.6;
+      s.spinZ = 1.8 + Math.random() * 2.4;
+      s.mat.color.copy(col);
+      s.mat.emissive.copy(col);
+      s.mat.opacity = 1;
+      s.active = true;
+      s.mesh.visible = true;
+      s.trailT = 0;
+    }
+    backCrab.kick = 1;
+    SFX.bossLob();
+    refreshFortressShell();
+  }
+
+  /* shell stage: bricks. bare stage: bolts. */
+  function crabAttack() {
+    if (!isFortressLevel()) { fireBackCrabShot(0); return; }
+    if (fortress.exposed) fireBackCrabShot(0);
+    else beginBrickThrow();
+  }
+
+  function updateArmourShots(dt) {
+    for (var i = 0; i < armourShots.length; i++) {
+      var s = armourShots[i];
+      if (!s.active) continue;
+      var p = s.mesh.position;
+      p.x += s.vx * dt;
+      p.y += s.vy * dt;
+      p.z += s.vz * dt;
+      s.vy -= s.grav * dt;
+      s.mesh.rotation.x += s.spinX * dt;
+      s.mesh.rotation.z += s.spinZ * dt;
+      s.trailT += dt;
+      if (s.trailT > 0.06) {
+        s.trailT = 0;
+        spawnParticle(p.x, p.y, p.z, 0xff8a5c, 0.30, 0.36, 0.12, 0, 0, 0);
+      }
+      // over the deck: the drone takes it, or the brick flies past behind it
+      if (p.z >= PADDLE_HIT_Z - 0.15) {
+        if (p.y < 1.95 && Math.abs(p.x - game.playerX) <= PADDLE_HALF + 0.30) {
+          s.active = false; s.mesh.visible = false;
+          burst(p.x, p.y, p.z, 0xffb36b, 12, 4.8, 0.45);
+          if (game.invuln <= 0) loseLife(true);   // the heart goes, the ball stays
+          continue;
+        }
+        if (p.z > 9.6 || p.y < 0.30) { s.active = false; s.mesh.visible = false; }
+      }
+    }
+  }
+
+  function hitFortress(x) {
+    if (!fortress.alive || !fortress.exposed) return;
+    fortress.hp -= 1;
+    fortress.flash = 0.5;
+    fortress.punch = 1;
+    game.shake = Math.max(game.shake, 0.6);
+    game.score += 600;
+    burst(x, 2.7, FORTRESS_Z + 1.0, 0xffd36b, 16, 6.5, 0.6);
+    burst(x, 2.7, FORTRESS_Z + 1.0, 0xffffff, 8, 4.0, 0.35);
+    SFX.bossHit();
+    updateFortressBar();
+
+    if (fortress.hp <= 0) {
+      fortress.alive = false;
+      if (fortress.core) fortress.core.visible = false;
+      if (fortress.glow) fortress.glow.visible = false;
+      game.score += 12000;
+      hideBossBar();
+      explodeBackCrab(1.6);        // long beat: let the boss come apart
+    }
+  }
+
+  function updateFortress(dt, t) {
+    updateFallingShell(dt);
+    if (game.state === 'playing') updateArmourShots(dt);
+
+    /* the shell off its back, the crab steps out of it: it closes half the
+       distance to the drone, which shortens every round trip and puts the
+       fight in the player's face for the last five hits */
+    if (isFortressLevel() && backCrab.grp) {
+      var targetZ = fortress.exposed ? FORTRESS_Z + 1.25 : FORTRESS_Z;
+      backCrab.z += (targetZ - backCrab.z) * Math.min(1, dt * 2.1);
+    }
+
+    /* the telegraphed throw: the chosen block stays lit, then it goes */
+    if (fortress.windup > 0) {
+      fortress.windup -= dt;
+      if (fortress.ammo && fortress.ammo.alive) {
+        fortress.ammo.flash = Math.max(fortress.ammo.flash || 0, 0.70);
+      }
+      if (fortress.windup <= 0) launchArmourBrick();
+    }
+    if (fortress.punch > 0) fortress.punch = Math.max(0, fortress.punch - dt * 3.4);
+    if (fortress.iframe > 0) fortress.iframe = Math.max(0, fortress.iframe - dt);
+    if (isFortressLevel() && backCrab.grp) {
+      backCrab.grp.scale.setScalar(2.05 * (1 - fortress.punch * 0.45));
+    }
+
+    if (!fortress.core) return;
+    if (!fortress.alive) {
+      fortress.core.visible = false;
+      fortress.glow.visible = false;
+      return;
+    }
+    var cx = backCrab.grp ? backCrab.grp.position.x : 0;
+    var cy = backCrab.grp ? backCrab.grp.position.y : backCrab.y;
+    fortress.core.position.set(cx, cy + 0.10, FORTRESS_Z + 1.15);
+    fortress.glow.position.copy(fortress.core.position);
+    if (fortress.flash > 0) fortress.flash = Math.max(0, fortress.flash - dt * 2.2);
+    var pulse = (1 + Math.sin(t * 5.5) * 0.10 + fortress.flash * 0.8) * (fortress.exposed ? 1.22 : 0.94);
+    fortress.core.scale.setScalar(pulse);
+    fortress.glow.scale.set(3.4 * pulse, 3.4 * pulse, 1);
+    fortress.glow.material.opacity = (fortress.exposed ? 0.60 : 0.38)
+      + Math.sin(t * 4.2) * 0.15 + fortress.flash * 0.4;
+    fortress.core.material.color.setHex(fortress.flash > 0.2 ? 0xffffff : 0xfff1a8);
+  }
+
+  /* ============================================================
      8. AUDIO — Web Audio engine (music + SFX, all synthesized)
      ============================================================ */
   var AUDIO = {
@@ -1457,6 +3466,17 @@
         tone({ type: 'square', from: midiFreq(m), dur: 0.24, vol: 0.22, time: t + i * 0.21, bus: AUDIO.sfxBus });
       });
     },
+    fireworkLaunch: function () {
+      if (!AUDIO.ctx) return;
+      tone({ type: 'square', from: 760, to: 1650, dur: 0.26, vol: 0.05, time: AUDIO.ctx.currentTime, bus: AUDIO.sfxBus });
+    },
+    firework: function () {
+      if (!AUDIO.ctx) return;
+      var t = AUDIO.ctx.currentTime;
+      noiseBurst({ filter: 'lowpass', freq: 2600, sweepTo: 160, dur: 0.55, vol: 0.30, time: t, bus: AUDIO.sfxBus });
+      tone({ type: 'sine', from: 150, to: 40, dur: 0.45, vol: 0.22, time: t, bus: AUDIO.sfxBus });
+      noiseBurst({ filter: 'highpass', freq: 3600, dur: 0.26, vol: 0.08, time: t + 0.03, bus: AUDIO.sfxBus });
+    },
     victory: function () {
       if (!AUDIO.ctx) return;
       var t = AUDIO.ctx.currentTime;
@@ -1483,6 +3503,13 @@
         tone({ type: 'square', from: midiFreq(m), dur: 0.09, vol: 0.18, time: t + i * 0.07, bus: AUDIO.sfxBus });
       });
     },
+    /* five wrong letters at the door: two notes, down */
+    denied: function () {
+      if (!AUDIO.ctx) return;
+      var t = AUDIO.ctx.currentTime;
+      tone({ type: 'square', from: midiFreq(64), dur: 0.09, vol: 0.16, time: t, bus: AUDIO.sfxBus });
+      tone({ type: 'square', from: midiFreq(59), dur: 0.16, vol: 0.16, time: t + 0.1, bus: AUDIO.sfxBus });
+    },
     select: function () {
       if (!AUDIO.ctx) return;
       tone({ type: 'square', from: midiFreq(84), dur: 0.045, vol: 0.13, time: AUDIO.ctx.currentTime, bus: AUDIO.sfxBus });
@@ -1508,6 +3535,29 @@
       tone({ type: 'square', from: 700, to: 260, dur: 0.06, vol: 0.12, time: t, bus: AUDIO.sfxBus });
       noiseBurst({ filter: 'highpass', freq: 1800, dur: 0.05, vol: 0.08, time: t, bus: AUDIO.sfxBus });
     },
+    /* breakout waves 13-17 */
+    ballLaunch: function () {
+      if (!AUDIO.ctx) return;
+      var t = AUDIO.ctx.currentTime;
+      tone({ type: 'triangle', from: 250, to: 780, dur: 0.16, vol: 0.20, time: t, bus: AUDIO.sfxBus });
+      tone({ type: 'square', from: 520, to: 1040, dur: 0.10, vol: 0.10, time: t + 0.03, bus: AUDIO.sfxBus });
+    },
+    bounce: function () {
+      if (!AUDIO.ctx) return;
+      tone({ type: 'triangle', from: 720, to: 980, dur: 0.055, vol: 0.13, time: AUDIO.ctx.currentTime, bus: AUDIO.sfxBus });
+    },
+    brickHit: function () {
+      if (!AUDIO.ctx) return;
+      var t = AUDIO.ctx.currentTime;
+      tone({ type: 'square', from: 620, to: 360, dur: 0.07, vol: 0.13, time: t, bus: AUDIO.sfxBus });
+      noiseBurst({ filter: 'highpass', freq: 2400, dur: 0.05, vol: 0.07, time: t, bus: AUDIO.sfxBus });
+    },
+    brickBreak: function () {
+      if (!AUDIO.ctx) return;
+      var t = AUDIO.ctx.currentTime;
+      tone({ type: 'square', from: 520, to: 180, dur: 0.12, vol: 0.16, time: t, bus: AUDIO.sfxBus });
+      noiseBurst({ filter: 'bandpass', freq: 1800, sweepTo: 600, q: 1.2, dur: 0.14, vol: 0.14, time: t, bus: AUDIO.sfxBus });
+    },
     bossDeath: function () {
       if (!AUDIO.ctx) return;
       var t = AUDIO.ctx.currentTime;
@@ -1531,7 +3581,7 @@
   /* ============================================================
      9. GAME STATE / FORMATION / COLLISIONS / FLOW
      ============================================================ */
-  var ROWS = 4, COLS = 8, MAX_LEVEL = 12, BOSS_LEVEL = 6, FINAL_BOSS_LEVEL = 12;
+  var ROWS = 4, COLS = 8, MAX_LEVEL = 18, BOSS_LEVEL = 6, FINAL_BOSS_LEVEL = 12, FORTRESS_LEVEL = 18, MAX_LIVES = 3;
 
   /* Rush levels 7-11: shoot'em-up mode. Crabs stream in random columns and
      dive fast toward the ship line — do not let any of them pass. Speed and
@@ -1548,6 +3598,44 @@
     return n >= 7 && n < FINAL_BOSS_LEVEL;
   }
   function rushCfg() { return RUSH_CONFIGS[game.level] || null; }
+
+  /* Breakout waves 13-17 (after the second boss). The fleet is gone: the ship
+     stays at its line and becomes the paddle, the wave is a floating brick
+     wall, and the only weapon is the little energy ball it launches.
+
+       rows/cols  the wall's lattice (each cell is one block)
+       pattern    which cells hold a block — 'wall', 'checker', 'pyramid'
+       rowHp      hit points per row, far row first: 1 = one bounce, 2 = two…
+       hue        the wave's colour, wearing off as the wall gets thinner
+       speed      ball speed in world units per second
+
+     The payload grows wave after wave: 36 hits on 13, then 46, 56, 63, 64 —
+     a wall that fights back a little harder each time without ever turning
+     into a marathon. */
+  var BREAKOUT_CONFIGS = {
+    13: { rows: 4, cols: 9, pattern: 'wall',    rowHp: [1, 1, 1, 1],       hue: 0.55, speed: 11.4 },
+    14: { rows: 5, cols: 9, pattern: 'checker', rowHp: [2, 2, 2, 2, 2],    hue: 0.72, speed: 12.3 },
+    15: { rows: 5, cols: 8, pattern: 'pyramid', rowHp: [2, 2, 2, 2, 2],    hue: 0.08, speed: 13.1 },
+    16: { rows: 5, cols: 9, pattern: 'wall',    rowHp: [1, 2, 2, 2, 1],    hue: 0.15, speed: 13.9 },
+    17: { rows: 6, cols: 8, pattern: 'wall',    rowHp: [2, 1, 1, 1, 1, 2], hue: 0.93, speed: 14.7 },
+    /* 18 — la Forteresse Crabe. Same arena, but the wall is the boss's armour:
+       two courses of shell, crimson, the low one carrying the high one. Break
+       the low course and the high one drops; the wave is won on the crab, not
+       on the last block. */
+    18: { rows: 2, cols: 9, pattern: 'wall',    rowHp: [1, 1],             hue: 0.96, speed: 12.4 }
+  };
+  function isBreakoutLevel(n) {
+    n = (n === undefined) ? game.level : n;
+    return n >= FINAL_BOSS_LEVEL + 1 && n <= MAX_LEVEL;
+  }
+  /* Wave 18 is the breakout finale: same drone, same ball, same walls, but the
+     wall of blocks is the armour of a boss and the wave only ends when it dies. */
+  function isFortressLevel(n) {
+    n = (n === undefined) ? game.level : n;
+    return n === FORTRESS_LEVEL;
+  }
+  function breakoutCfg() { return BREAKOUT_CONFIGS[game.level] || null; }
+
   var SPACING_X = 2.05, SPACING_Z = 2.05;
   var ROW_POINTS = [150, 100, 75, 50];
   var ROW_HUES = [0.0, 0.12, 0.38, 0.55];
@@ -1562,7 +3650,12 @@
     formation: { dir: 1, fx: 0, fz: 0, tick: 0, step: 0.50, drop: 0.36, interval: 0.50 },
     crabs: [],
     exhaustT: 0,
-    throwT: 1.4
+    throwT: 1.4,
+    breakoutBoom: 0,       // holds the wave-up for a beat while the crab blows
+    winDelay: 0,           // the victory panel waits for the fireworks
+    winUntil: 0,           // ...and never longer than this, even without frames
+    winShown: false,       // the panel is on screen: it is shown exactly once
+    winRank: 0
   };
   var hi = 0;
   try { hi = parseInt(localStorage.getItem('si3d-hi') || '0', 10) || 0; } catch (e) {}
@@ -1655,11 +3748,13 @@
     game.crabs = [];
     applyFog();
     syncSky();
+    syncShipModel();          // fighter on the shooting waves, drone on 13-17
     var f = game.formation;
     f.fx = 0; f.fz = 0; f.tick = 0;
     if (game.level === BOSS_LEVEL) { game.rush = null; buildBossArena(); return; }
     if (game.level === FINAL_BOSS_LEVEL) { game.rush = null; buildFinalBossArena(); return; }
     if (isRushLevel()) { buildRushRun(); return; }
+    if (isBreakoutLevel()) { game.rush = null; buildBreakoutArena(); return; }
     game.rush = null;
     f.step = 0.50; f.drop = 0.36;
     f.dir = (game.level % 2 === 0) ? 1 : -1;
@@ -1759,11 +3854,22 @@
     crab.group.visible = false;
   }
 
+  /* The round button reads FIRE on the shooting waves and LAUNCH on the
+     breakout ones, where the very same press releases the energy ball. */
+  var fireBtnEl = null;
+  function syncFireLabel() {
+    if (!fireBtnEl) fireBtnEl = document.getElementById('fireBtn');
+    if (!fireBtnEl) return;
+    var label = isBreakoutLevel() ? 'LAUNCH' : 'FIRE';
+    if (fireBtnEl.textContent !== label) fireBtnEl.textContent = label;
+  }
+
   function updateHUD() {
     document.getElementById('score').textContent = String(game.score).padStart(6, '0');
     document.getElementById('level').textContent = String(game.level);
     document.getElementById('lives').textContent = '× ' + Math.max(0, game.lives);
     document.getElementById('hiScore').textContent = String(Math.max(hi, game.score)).padStart(6, '0');
+    syncFireLabel();
   }
 
   /* ---------- HUD/overlay ---------- */
@@ -1777,6 +3883,8 @@
   var ovBtn = document.getElementById('ovBtn');
   var ovBtn2 = document.getElementById('ovBtn2');
   var ovHint = document.getElementById('ovHint');
+  var ovCheat = document.getElementById('ovCheat');
+  var ovCheatBtn = document.getElementById('ovCheatBtn');
   var scoreBoard = document.getElementById('scoreBoard');
   var scoreBody = document.getElementById('scoreBody');
   var pauseBtn = document.getElementById('pauseBtn');
@@ -1818,8 +3926,24 @@
     }
   }
 
-  /* ---------- hidden cheat: type "taito" on the title screen ---------- */
-  var CHEAT_WORD = 'taito';
+  /* ---------- hidden cheat: five letters typed on the title screen ----------
+     The word is assembled from its character codes: it is meant to be found by
+     playing, never by reading this file. */
+  var CHEAT_WORD = String.fromCharCode(116, 97, 105, 116, 111);
+  /* the code is only *given* to the player once they have finished the run;
+     the unlock is remembered so the title screen can remind them of it */
+  var CHEAT_KEY = 'si3d-cheat';
+  var cheatUnlocked = false;
+  try { cheatUnlocked = localStorage.getItem(CHEAT_KEY) === '1'; } catch (e) {}
+  ovCheatBtn.classList.toggle('lit', cheatUnlocked);
+
+  function unlockCheat() {
+    if (cheatUnlocked) return false;
+    cheatUnlocked = true;
+    try { localStorage.setItem(CHEAT_KEY, '1'); } catch (e) {}
+    ovCheatBtn.classList.add('lit');
+    return true;
+  }
   var cheatBuf = '', cheatSel = 1;
   var levelPick = document.getElementById('levelPick');
   var levelBtnEls = [];
@@ -1849,7 +3973,7 @@
   }
 
   function openLevelSelect() {
-    if (game.state !== 'title') return;
+    if (game.state !== 'title' && game.state !== 'code') return;
     cheatSel = 1;
     game.state = 'cheat';
     initAudio(); resumeAudio();
@@ -1857,12 +3981,237 @@
     showOverlay('cheat');
   }
 
+  /* ---------- the door's sprite: a 16-bit poop, pixel by pixel ----------
+     A 12x12 grid, one letter per pixel, expanded into SVG rects: the art stays
+     readable and editable here instead of hiding in sixty <rect> elements, and
+     crispEdges keeps every pixel a hard square — no emoji font, no anti-aliased
+     glyph, and the same sprite on every system. */
+  var POOP_SPRITE = [
+    '......ooo...',
+    '.....obbbo..',
+    '.....obbbo..',
+    '....obbbbbo.',
+    '....obbbbbo.',
+    '...obbbbbdo.',
+    '...olbbbbbdo',
+    '..obbbbbbbdo',
+    '.obbbbbbbbdo',
+    'olbwwbbwwbdo',
+    '.olwkbbwkbo.',
+    '..oooooooo..'
+  ];
+  var POOP_COLORS = {
+    o: '#2a1408',   // outline
+    b: '#8a5a2b',   // body
+    l: '#a8703b',   // highlight along the upper left
+    d: '#633c14',   // shade along the lower right
+    w: '#ffffff',   // eye
+    k: '#1a0f06'    // pupil
+  };
+
+  (function buildPoopSprite() {
+    var svg = document.getElementById('ovCheatSprite');
+    var SVG_NS = 'http://www.w3.org/2000/svg';
+    for (var y = 0; y < POOP_SPRITE.length; y++) {
+      var row = POOP_SPRITE[y];
+      for (var x = 0; x < row.length; x++) {
+        var fill = POOP_COLORS[row.charAt(x)];
+        if (!fill) continue;
+        var px = document.createElementNS(SVG_NS, 'rect');
+        px.setAttribute('x', x);
+        px.setAttribute('y', y);
+        px.setAttribute('width', 1);
+        px.setAttribute('height', 1);
+        px.setAttribute('fill', fill);
+        svg.appendChild(px);
+      }
+    }
+  })();
+
+  /* ---------- the code screen — the door asks for the word ----------
+     Typing the word straight on the title screen still works; the door just
+     gives a place to type it, one letter at a time, with the sockets filling
+     up as it goes. A wrong word shakes them red and empties them.
+
+     Two ways in, one buffer: a phone types into the invisible field laid over
+     the sockets (its own keyboard), a desktop types on the window — the field
+     has the focus there too, so its `input` event does the work and the window
+     handler stands down while it does. */
+  var codeEntry = document.getElementById('codeEntry');
+  var codeSlots = document.getElementById('codeSlots');
+  var codeInput = document.getElementById('codeInput');
+  var codePanel = overlay.querySelector('.overlay-panel');
+  var codeBuf = '';
+
+  (function buildCodeSlots() {
+    for (var i = 0; i < CHEAT_WORD.length; i++) {
+      var slot = document.createElement('span');
+      slot.className = 'code-slot';
+      codeSlots.appendChild(slot);
+    }
+  })();
+
+  function renderCodeEntry() {
+    var slots = codeSlots.children;
+    for (var i = 0; i < slots.length; i++) {
+      var ch = codeBuf.charAt(i);
+      slots[i].textContent = ch ? ch.toUpperCase() : '';
+      slots[i].classList.toggle('on', !!ch);
+      slots[i].classList.toggle('next', !ch && i === codeBuf.length);
+    }
+  }
+
+  /* The line under the headline says what this screen needs next. On a phone
+     the keyboard is the thing that can go away — the system hides it the moment
+     the player touches its ▾ or leaves the page, and nothing on this screen
+     physically offers a key — so while the field is cold the line says how to
+     get the keyboard back instead of listing keys nobody has. */
+  function renderCodeHelp() {
+    var touch = !!(window.matchMedia && window.matchMedia('(pointer:coarse)').matches);
+    var typing = document.activeElement === codeInput;
+    var help;
+    if (!typing && touch) help = 'TAP THE BOXES TO BRING THE KEYBOARD BACK';
+    else if (touch) help = 'DELETE ERASES &nbsp;·&nbsp; BACK — TITLE';
+    else help = 'BACKSPACE ERASES &nbsp;·&nbsp; ESC — TITLE';
+    ovScore.innerHTML = 'TYPE THE ' + CHEAT_WORD.length + ' LETTERS' +
+      '<br><span style="color:#9db4d8">' + help + '</span>';
+  }
+
+  /* Keep the sockets the player is filling out of the keyboard's shadow.
+     A phone keyboard shrinks the *visual* viewport and leaves the layout one
+     alone, so the panel keeps the place it was centred in and its bottom ends up
+     behind the keys. Measured here: how much of the layout viewport the keyboard
+     covers, and what it takes to bring the sockets back into the band that is
+     still visible — never past that band's top edge, so the headline survives
+     too. Browsers that resize the layout instead (interactive-widget) report
+     nothing hidden and the panel needs no nudge. */
+  function syncCodeKeyboard() {
+    var vv = window.visualViewport;
+    var hidden = vv ? Math.round(window.innerHeight - (vv.height + vv.offsetTop)) : 0;
+    if (game.state !== 'code' || hidden <= 0) {
+      overlay.classList.remove('kb-up');
+      overlay.style.removeProperty('--kb-shift');
+      return;
+    }
+    /* measure with the lift off, then put it back: the rects have to be the
+       unshifted ones or the sum measures its own last result */
+    overlay.classList.remove('kb-up');
+    overlay.style.setProperty('--kb-shift', '0px');
+    var box = codePanel.getBoundingClientRect();
+    var slots = codeEntry.getBoundingClientRect();
+    var top = vv.offsetTop + 12;
+    var bottom = vv.offsetTop + vv.height - 12;
+    var need = bottom - slots.bottom;      // what it takes to show the sockets
+    var want = -hidden / 2;                // or simply centre the panel in the band
+    var lift = Math.min(want, need, 0);
+    lift = Math.max(lift, top - box.top);  // but never over the band's top edge
+    lift = Math.round(lift);
+    overlay.style.setProperty('--kb-shift', lift + 'px');
+    overlay.classList.toggle('kb-up', lift < 0);
+  }
+
+  /* both events redraw the help line, and the keyboard state is read from the
+     window rather than guessed, so a system hide that never blurs is caught by
+     the visual-viewport listeners instead */
+  codeInput.addEventListener('focus', function () {
+    if (game.state !== 'code') return;
+    renderCodeHelp(); syncCodeKeyboard();
+  });
+  codeInput.addEventListener('blur', function () {
+    if (game.state !== 'code') return;
+    renderCodeHelp(); syncCodeKeyboard();
+  });
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', syncCodeKeyboard);
+    window.visualViewport.addEventListener('scroll', syncCodeKeyboard);
+  }
+  window.addEventListener('resize', syncCodeKeyboard);
+
+  /* one letter through the door: returns false when it ends the attempt */
+  function typeCodeLetter(ch) {
+    if (codeBuf.length >= CHEAT_WORD.length) return false;
+    codeBuf += ch;
+    renderCodeEntry();
+    if (codeBuf === CHEAT_WORD) {
+      codeBuf = '';
+      codeInput.value = '';
+      openLevelSelect();
+      return false;
+    }
+    if (codeBuf.length === CHEAT_WORD.length) {
+      /* five letters, none of them the word: flash the sockets and start over */
+      SFX.denied();
+      codeEntry.classList.add('wrong');
+      codeBuf = '';
+      codeInput.value = '';
+      setTimeout(function () {
+        codeEntry.classList.remove('wrong');
+        if (game.state === 'code') renderCodeEntry();
+      }, 420);
+      return false;
+    }
+    SFX.select();
+    return true;
+  }
+
+  function eraseCodeLetter() {
+    if (!codeBuf) return;
+    codeBuf = codeBuf.slice(0, -1);
+    codeInput.value = codeBuf;
+    renderCodeEntry();
+    SFX.select();
+  }
+
+  /* Focus the field — inside the tap that asked for the code screen, which is
+     what makes an on-screen keyboard come up on a phone. Every later tap on the
+     sockets, on the panel or on the KEYBOARD button comes back here: a phone
+     gives no other way to raise the keyboard it has put away. */
+  function focusCodeInput() {
+    if (game.state !== 'code') return;
+    codeInput.value = codeBuf;
+    codeInput.focus();
+    renderCodeHelp();
+    syncCodeKeyboard();
+  }
+
+  codeInput.addEventListener('input', function () {
+    var raw = codeInput.value.replace(/[^a-z]/gi, '').toLowerCase().slice(0, CHEAT_WORD.length);
+    if (codeInput.value !== raw) codeInput.value = raw;
+    if (raw === codeBuf) return;
+    if (raw.length < codeBuf.length) {          // the player erased
+      codeBuf = raw;
+      codeEntry.classList.remove('wrong');
+      renderCodeEntry();
+      SFX.select();
+      return;
+    }
+    for (var i = codeBuf.length; i < raw.length; i++) {
+      if (!typeCodeLetter(raw.charAt(i))) break;
+    }
+  });
+
+  function openCodeEntry() {
+    if (game.state !== 'title') return;
+    codeBuf = '';
+    codeInput.value = '';
+    game.state = 'code';
+    initAudio(); resumeAudio();
+    SFX.select();
+    showOverlay('code');
+    focusCodeInput();
+  }
+
   function backToTitle() {
     game.state = 'title';
+    game.winDelay = 0;
+    game.winUntil = 0;
+    game.winShown = false;
+    clearFireworks();
     stopMusic();
     clearBullets();
     clearParticles();
     clearCubes();
+    clearBreakout();
     resetBoss();
     resetFinalBoss();
     game.score = 0; game.lives = 3; game.level = 1;
@@ -1870,6 +4219,7 @@
     game.firing = false; game.fireCooldown = 0;
     game.invuln = 0; game.shake = 0; game.throwT = 1.4;
     cheatBuf = '';
+    codeBuf = '';
     freshScore = null;
     buildFormation();
     updateHUD();
@@ -1894,16 +4244,30 @@
     ovBtn2.style.display = 'none';
     ovHint.style.display = '';
     levelPick.classList.add('hidden');
+    codeEntry.classList.add('hidden');
+    codeEntry.classList.remove('wrong');
+    /* leaving the code screen must drop the field, or a phone keeps its
+       keyboard up over whatever comes next */
+    if (kind !== 'code') { codeInput.blur(); codeInput.value = ''; }
+    /* the poop is the title screen's door to the cheat, and only its door */
+    ovCheatBtn.classList.toggle('show', kind === 'title');
     ovSub.classList.remove('ov-sub-lives');
+    ovCheat.classList.add('hidden');
+    ovCheat.innerHTML = '';
     var boardOn = (kind === 'title' || kind === 'over' || kind === 'win');
     scoreBoard.classList.toggle('hidden', !boardOn);
     if (boardOn) renderScoreboard();
     overlay.classList.remove('hidden');
+    overlay.classList.remove('celebrate');     // only the victory banner runs without a panel
     overlay.style.pointerEvents = 'auto';
     overlay.style.cursor = 'pointer';
     if (kind === 'title') {
       ovTitle.textContent = 'FIGHT INVADERS 3D';
       ovSub.textContent = 'VINTAGE NEON EDITION';
+      if (cheatUnlocked) {
+        ovCheat.innerHTML = 'CODE <b>' + CHEAT_WORD.toUpperCase() + '</b> — LEVEL SELECT';
+        ovCheat.classList.remove('hidden');
+      }
       ovText.textContent = 'PRESS ENTER OR TAP TO START';
       ovBtn.textContent = 'START';
       ovBtn.style.display = '';
@@ -1926,12 +4290,36 @@
     } else if (kind === 'win') {
       ovTitle.textContent = 'VICTORY!';
       ovSub.textContent = 'THE SECTOR IS CLEAN';
+      if (cheatUnlocked) {
+        ovCheat.innerHTML = 'CHEAT UNLOCKED — TYPE <b>' + CHEAT_WORD.toUpperCase() +
+          '</b><br>ON THE TITLE SCREEN';
+        ovCheat.classList.remove('hidden');
+      }
       ovScore.innerHTML = 'FINAL SCORE ' + pad6(game.score) + rankMessage(rank);
       ovText.textContent = 'PRESS ENTER OR TAP TO PLAY AGAIN';
       ovBtn.textContent = 'PLAY AGAIN';
       ovBtn.style.display = '';
+    } else if (kind === 'code') {
+      /* the headline must not spell the word out: the sockets are the only
+         place it appears, once the player has typed it */
+      ovTitle.textContent = 'SECRET CODE';
+      ovSub.textContent = '— ENTER THE CODE —';
+      renderCodeHelp();
+      ovText.textContent = '';
+      /* the primary slot asks for the keyboard: it is the visible half of what
+         the invisible field does, and the only way back once a phone has put its
+         keyboard away — a tap on the sockets does the same, this one says so */
+      ovBtn.textContent = 'KEYBOARD';
+      ovBtn.style.display = '';
+      ovBtn2.textContent = 'BACK';
+      ovBtn2.classList.remove('hidden');
+      ovBtn2.style.display = '';
+      ovHint.style.display = 'none';
+      codeEntry.classList.remove('hidden');
+      codeEntry.classList.remove('wrong');
+      renderCodeEntry();
     } else if (kind === 'cheat') {
-      ovTitle.textContent = 'TAITO CODE';
+      ovTitle.textContent = CHEAT_WORD.toUpperCase() + ' CODE';
       ovSub.textContent = '— SELECT STARTING LEVEL —';
       ovScore.innerHTML = '← → CHOOSE &nbsp;·&nbsp; ENTER LAUNCH<br><span style="color:#9db4d8">ESC — BACK TO TITLE</span>';
       ovText.textContent = '';
@@ -1950,11 +4338,17 @@
       overlay.style.pointerEvents = 'none';
       overlay.style.cursor = 'default';
     }
+    /* a lift only means something over the code screen: drop it on the way out
+       (the field's own blur may arrive after the state has already changed) */
+    syncCodeKeyboard();
     syncPauseBtn();
   }
 
   function hideOverlay() {
     overlay.classList.add('hidden');
+    codeInput.blur();
+    overlay.classList.remove('kb-up');
+    overlay.style.removeProperty('--kb-shift');
     /* showOverlay() writes these inline, and an inline value outranks the
        `.overlay.hidden { pointer-events:none }` rule. Left in place, the faded
        overlay kept catching every tap: after a pause/resume the invisible panel
@@ -1984,7 +4378,11 @@
     game.playerX = 0; game.playerVX = 0;
     game.firing = false; game.fireCooldown = 0;
     game.invuln = 0; game.shake = 0;
-    clearBullets(); clearParticles(); clearCubes();
+    game.winDelay = 0;
+    game.winUntil = 0;
+    game.winShown = false;
+    clearFireworks();
+    clearBullets(); clearParticles(); clearCubes(); clearBreakout();
     resetBoss();
     resetFinalBoss();
     game.throwT = 1.4;
@@ -2013,9 +4411,14 @@
   }
 
   function gameOver() {
+    /* the boss of level 18 is already down: the run is won. A last heart lost in
+       the same beat (a late block, a stray shot) must not read as a defeat. */
+    if (finalBossDown()) { victory(); return; }
+    if (game.state === 'win') return;
     var rank = submitScore(game.score, game.level);
     game.state = 'over';
     clearCubes();
+    clearBreakout();
     clearBossShots();
     clearFinalShots();
     hideBossBar();
@@ -2025,17 +4428,33 @@
   }
 
   function victory() {
+    if (game.state === 'win') return;     // one win, one score entry, one panel
     var rank = submitScore(game.score, game.level);
     game.state = 'win';
+    clearCubes();
+    clearBreakout();
     clearBossShots();
     clearFinalShots();
     hideBossBar();
     stopMusic();
     SFX.victory();
-    showOverlay('win', { rank: rank });
+
+    /* the run is over: the cheat code is earned, the sky opens, and the score
+       panel only comes in after the show — the reward is the fireworks and the
+       word itself, not a form */
+    unlockCheat();
+    game.winRank = rank;
+    game.winShown = false;
+    game.winDelay = 3.4;                       // the show, in game seconds
+    game.winUntil = Date.now() + 5200;         // the show, in wall-clock seconds
+    startFireworks();
+    showOverlay('levelup', { text: 'VICTORY!', sub: 'THE SECTOR IS CLEAN' });
+    overlay.classList.add('celebrate');
   }
 
-  function loseLife() {
+  /* `keepBall` is for a hit that did not come from a missed ball (the bolt of
+     the crab behind the wall): the heart goes, the ball stays in play. */
+  function loseLife(keepBall) {
     game.lives -= 1;
     SFX.loseLife();
     clearBullets();
@@ -2049,30 +4468,52 @@
       // Rush levels (7-11) are one continuous wave: a hit costs a life, but the
       // run keeps its progress — no reset to the first crab, no fresh spawn count.
       game.playerVX = 0;
+    } else if (isBreakoutLevel()) {
+      // Breakout waves (13-18) keep their wall up: the ship holds its line,
+      // only the ball is lost and comes back to the hull for the next launch.
+      game.playerVX = 0;
+      if (!keepBall) stickBall();
     } else {
       buildFormation();
       game.playerX = 0; game.playerVX = 0;
     }
-    game.invuln = 2.5;
+    game.invuln = isBreakoutLevel() ? 0.9 : 2.5;
     updateHUD();
+  }
+
+  /* the banner must promise what the HUD then shows: a crew already at full
+     strength gains nothing, and one heart left gains two */
+  function heartsRestoredLine(before) {
+    var gained = Math.max(0, MAX_LIVES - Math.max(0, before));
+    return gained ? 'HEARTS RESTORED x' + gained : 'ALL HEARTS KEPT';
   }
 
   function levelClear() {
     game.state = 'levelup';
     game.levelTimer = 2.3;
+    var heartsBefore = game.lives;
     if (game.level === BOSS_LEVEL) {
       game.score += 5000;
-      game.lives = 3;   // the crew is rallied up once the boss is down
+      game.lives = MAX_LIVES;   // the crew is rallied up once the boss is down
       SFX.levelUp();
-      showOverlay('levelup', { text: 'BOSS CRAB DESTROYED!', sub: 'HEARTS RESTORED x3' });
+      showOverlay('levelup', { text: 'BOSS CRAB DESTROYED!', sub: heartsRestoredLine(heartsBefore) });
     } else if (game.level === FINAL_BOSS_LEVEL) {
       game.score += 8000;
+      game.lives = MAX_LIVES;   // second boss down: the crew is rallied up again
       SFX.levelUp();
-      showOverlay('levelup', { text: 'PROF. CRABTNIK DESTROYED!' });
+      showOverlay('levelup', { text: 'PROF. CRABTNIK DESTROYED!', sub: heartsRestoredLine(heartsBefore) });
+    } else if (isFortressLevel()) {
+      game.score += 3000;
+      SFX.levelUp();
+      showOverlay('levelup', { text: 'FORTRESS DOWN!', sub: 'THE SHELL IS CRACKED OPEN' });
     } else if (isRushLevel()) {
       game.score += 400 * game.level;
       SFX.levelUp();
       showOverlay('levelup', { text: 'RUSH LEVEL ' + game.level + ' CLEARED!' });
+    } else if (isBreakoutLevel()) {
+      game.score += 600 + 150 * game.level;
+      SFX.levelUp();
+      showOverlay('levelup', { text: 'BRICKS CLEARED!' });
     } else {
       game.score += 250 * game.level;
       SFX.levelUp();
@@ -2080,6 +4521,7 @@
     }
     clearBullets();
     clearCubes();
+    clearBreakout();
     hideBossBar();
     updateHUD();
   }
@@ -2109,16 +4551,20 @@
     // rush levels (7-11): a slightly stronger pull so the ship can keep pace with
     // the faster crab descent, while staying controllable (balance difficulty/play)
     var rus = isRushLevel();
-    var maxV = rus ? 13.5 + (game.level - 7) * 0.6 : 12.5;   // L7: 13.5 → L11: 15.9
-    var lerpIn = rus ? 15 : 12;
+    /* the breakout drone is a paddle, not a fighter: it answers at once and
+       covers the lane in about a second, which is what dodging a lob needs */
+    var brk = isBreakoutLevel();
+    var maxV = brk ? 19.0 : (rus ? 13.5 + (game.level - 7) * 0.6 : 12.5);   // L7: 13.5 → L11: 15.9
+    var lerpIn = brk ? 20 : (rus ? 15 : 12);
+    var coast = brk ? 11 : 7;               // how fast it sheds speed when released
     if (activePointer !== null && touchTargetX !== null) {
       var d = touchTargetX - game.playerX;
-      game.playerX += d * Math.min(1, dt * (rus ? 11 : 9));
+      game.playerX += d * Math.min(1, dt * (brk ? 16 : (rus ? 11 : 9)));
     } else if (dir !== 0) {
       game.playerVX = lerp(game.playerVX, dir * maxV, 1 - Math.exp(-dt * lerpIn));
       game.playerX += game.playerVX * dt;
     } else {
-      game.playerVX = lerp(game.playerVX, 0, 1 - Math.exp(-dt * 7));
+      game.playerVX = lerp(game.playerVX, 0, 1 - Math.exp(-dt * coast));
       game.playerX += game.playerVX * dt;
     }
     game.playerX = clamp(game.playerX, -9.3, 9.3);
@@ -2141,7 +4587,10 @@
     // ---- fire
     game.fireCooldown -= dt;
     var firing = !!keys['Space'] || touchFiring;
-    if (firing && game.fireCooldown <= 0) {
+    if (isBreakoutLevel()) {
+      // waves 13-17: no cannon. The same button puts the energy ball in play.
+      if (firing && game.fireCooldown <= 0 && ball.stuck) launchBall();
+    } else if (firing && game.fireCooldown <= 0) {
       var b = spawnBullet(game.playerX);
       if (b) {
         game.fireCooldown = isRushLevel() ? Math.max(0.15, 0.19 - (game.level - 7) * 0.01) : (game.level === FINAL_BOSS_LEVEL ? 0.16 : 0.26);
@@ -2152,10 +4601,14 @@
 
     // ---- invulnerability timer
     if (game.invuln > 0) game.invuln -= dt;
+    // the crab's explosion gets its own beat before the wave is announced
+    if (game.breakoutBoom > 0) game.breakoutBoom -= dt;
 
     // ---- formation march / rush dive / final-boss volley
     if (isRushLevel()) {
       updateRush(dt, t);
+    } else if (isBreakoutLevel()) {
+      updateBreakout(dt, t);
     } else if (game.level === FINAL_BOSS_LEVEL) {
       updateFinalBossCrabs(dt, t);
     } else {
@@ -2277,12 +4730,16 @@
     }
 
     // ---- level clear? (boss levels also need the boss itself dead; rush levels
-    // must not be declared clear while crabs are still pending spawn)
+    // must not be declared clear while crabs are still pending spawn; breakout
+    // waves are clear when the last block is gone, whether or not crabs existed)
     var allDead = true;
     for (var q = 0; q < game.crabs.length; q++) { if (game.crabs[q].alive) { allDead = false; break; } }
     var rushPending = isRushLevel() && game.rush && game.rush.remaining > 0;
     var bossPending = (game.level === BOSS_LEVEL && boss.alive) || (game.level === FINAL_BOSS_LEVEL && FINAL_BOSS.alive);
-    if (allDead && !rushPending && !bossPending && game.state === 'playing') levelClear();
+    var cleared = isFortressLevel() ? (!fortress.alive && game.breakoutBoom <= 0)
+                : isBreakoutLevel() ? (bricksLeft() === 0 && game.breakoutBoom <= 0)
+                                    : (allDead && !rushPending && !bossPending);
+    if (cleared && game.state === 'playing') levelClear();
   }
 
   function hitCrab(crab, cp) {
@@ -3151,6 +5608,24 @@
      ============================================================ */
   var camX = 0, playerLookX = 0;
 
+  /* The Earth's bands are cut in framebuffer rows, so the material needs the
+     disc's centre row and its radius in pixels. Two projections a frame, and
+     only while the Earth is up (levels 13-18): the camera drifts, the window can
+     be resized under it, and a sprite would have given us the disc for free. */
+  var bandProbe = new THREE.Vector3();
+  function updateEarthBands() {
+    var el = renderer.domElement;
+    var r = earth.geometry.parameters.radius;
+    camera.updateMatrixWorld();                 // the camera drifts: refresh matrixWorldInverse first
+    bandProbe.copy(earth.position).project(camera);
+    var cy = (bandProbe.y * 0.5 + 0.5) * el.height;
+    var cx = (bandProbe.x * 0.5 + 0.5) * el.width;
+    bandProbe.set(earth.position.x + r, earth.position.y, earth.position.z).project(camera);
+    var rx = (bandProbe.x * 0.5 + 0.5) * el.width;
+    earthBandUniforms.uBandCenterY.value = cy;
+    earthBandUniforms.uBandRadius.value = Math.max(1, Math.abs(rx - cx));
+  }
+
   function updateCamera(dt, t) {
     camX = lerp(camX, game.playerX * 0.30, 1 - Math.exp(-dt * 4));
     playerLookX = lerp(playerLookX, game.playerX * 0.45, 1 - Math.exp(-dt * 4));
@@ -3173,10 +5648,16 @@
 
     // sun pulse by day, moon glow by night
     var sunPulse = 1 + Math.sin(t * 0.8) * 0.035;
-    sun.scale.set(58 * sunPulse, 58 * sunPulse, 1);
+    sun.scale.set(SKY_QUAD * sunPulse, SKY_QUAD * sunPulse, 1);
     sun.material.opacity = 0.85 + Math.sin(t * 1.1) * 0.1;
     moon.material.opacity = 0.88 + Math.sin(t * 0.55) * 0.08;
     moonHalo.material.opacity = 0.20 + (Math.sin(t * 0.7) + 1) * 0.05;
+
+    // the Earth turns, slowly, and its halo breathes
+    if (earth.visible) {
+      earth.rotation.y = t * 0.012;
+      earthHalo.material.opacity = 0.18 + (Math.sin(t * 0.6) + 1) * 0.04;
+    }
 
     // clouds (night levels only): slow drift across the sky, wrapping around,
     // and a soft breathing on each bar
@@ -3219,13 +5700,18 @@
     }
 
     // exhaust particle stream (only while playing or on the title screen)
-    if (game.state === 'playing' || game.state === 'title' || game.state === 'levelup' || game.state === 'cheat') {
+    if (game.state === 'playing' || game.state === 'title' || game.state === 'code' ||
+        game.state === 'levelup' || game.state === 'cheat') {
       game.exhaustT += dt;
       if (game.exhaustT > 0.055) {
         game.exhaustT = 0;
-        spawnParticle(game.playerX - 0.38, 0.78, 9.72, 0xffa040, 0.42, 0.45, 1.25,
+        // the drone's plumes sit on its own thrusters, not on the jet's nacelles
+        var exX = isBreakoutLevel() ? 1.30 : 0.38;
+        var exY = isBreakoutLevel() ? 1.11 : 0.78;
+        var exZ = isBreakoutLevel() ? 7.89 : 9.72;
+        spawnParticle(game.playerX - exX, exY, exZ, 0xffa040, 0.42, 0.45, 1.25,
           (Math.random() - 0.5) * 0.7, 0.3 + Math.random() * 0.5, 5.4 + Math.random() * 1.6);
-        spawnParticle(game.playerX + 0.38, 0.78, 9.72, 0xffa040, 0.42, 0.45, 1.25,
+        spawnParticle(game.playerX + exX, exY, exZ, 0xffa040, 0.42, 0.45, 1.25,
           (Math.random() - 0.5) * 0.7, 0.3 + Math.random() * 0.5, 5.4 + Math.random() * 1.6);
       }
     }
@@ -3234,16 +5720,55 @@
   /* ============================================================
      11. INPUT — keyboard, touch, buttons
      ============================================================ */
+
+  /* While the rockets are up, the end screen is not a button yet: a reflex tap
+     would restart the run and skip the code the victory is handing over. */
+  function canLeaveEndScreen() {
+    if (game.state === 'win' && game.winDelay > 0) return false;
+    return game.state === 'title' || game.state === 'over' || game.state === 'win';
+  }
+
   var keys = {};
   var activePointer = null, touchTargetX = null, touchFiring = false;
 
   window.addEventListener('keydown', function (e) {
     var code = e.code;
+    /* the poop has the focus: Enter and Space are meant for it. Space's default
+       is cancelled just below — that is exactly what a button needs to turn a
+       Space into a click — so its click is fired here instead. */
+    if (game.state === 'title' && document.activeElement === ovCheatBtn) {
+      if (code === 'Enter' || code === 'NumpadEnter') return;   // the button clicks itself
+      if (code === 'Space') { keys[code] = true; e.preventDefault(); ovCheatBtn.click(); return; }
+    }
     if (code === 'Space' || code === 'ArrowLeft' || code === 'ArrowRight' || code === 'ArrowUp' || code === 'ArrowDown') e.preventDefault();
     keys[code] = true;
     if (e.repeat) return;
 
-    /* hidden cheat — type "taito" while the title screen is showing */
+    /* the code screen — the word is typed here, letter by letter */
+    if (game.state === 'code') {
+      if (code === 'Escape') { backToTitle(); return; }
+      /* the field holds the focus (a phone's keyboard, or the desktop's own
+         typing into it): its `input` event carries the letters, and Backspace
+         reaches it as a shorter value. Handling them here too would type
+         every letter twice. */
+      if (document.activeElement === codeInput) {
+        if (code === 'Enter' || code === 'NumpadEnter') { codeInput.blur(); return; }
+        return;
+      }
+      if (code === 'Backspace') {
+        e.preventDefault();
+        eraseCodeLetter();
+        return;
+      }
+      if (e.key && e.key.length === 1 && /[a-z]/i.test(e.key) &&
+          !e.ctrlKey && !e.metaKey && !e.altKey) {
+        typeCodeLetter(e.key.toLowerCase());
+        return;
+      }
+      return;   // nothing else on this screen reaches the title's shortcuts
+    }
+
+    /* hidden cheat — the word typed while the title screen is showing */
     if (game.state === 'title' && !e.ctrlKey && !e.metaKey && !e.altKey) {
       if (e.key === 'Escape') {
         cheatBuf = '';
@@ -3281,16 +5806,23 @@
     if (game.state === 'paused' && code === 'Escape') { quitToTitle(); return; }
 
     if (code === 'Enter' || code === 'Space') {
-      if (game.state === 'title' || game.state === 'over' || game.state === 'win') startGame();
+      if (canLeaveEndScreen()) startGame();
     }
     if (code === 'KeyP') togglePause();
     if (code === 'KeyM') toggleMute();
-    if (code === 'KeyR' && game.state !== 'title') startGame();
+    /* R restarts a run, but not the run that has just been won: the victory
+       panel always gets its turn */
+    if (code === 'KeyR' && game.state !== 'title' && !victoryPending()) startGame();
   });
   window.addEventListener('keyup', function (e) { keys[e.code] = false; });
-  window.addEventListener('blur', function () { if (game.state === 'playing') togglePause(); });
+  window.addEventListener('blur', function () {
+    if (game.state === 'playing') togglePause();
+    catchUpEndShow();
+  });
+  window.addEventListener('focus', catchUpEndShow);
   document.addEventListener('visibilitychange', function () {
     if (document.hidden && game.state === 'playing') togglePause();
+    else catchUpEndShow();
   });
 
   /* ---------- mobile: no text selection, no press callout, no OS menus ----------
@@ -3331,14 +5863,43 @@
   root.addEventListener('pointercancel', endPointer);
 
   overlay.addEventListener('click', function () {
-    if (game.state === 'title' || game.state === 'over' || game.state === 'win') startGame();
+    if (canLeaveEndScreen()) startGame();
     else if (game.state === 'paused') togglePause();
+    /* the code screen: a tap brings the field (and a phone's keyboard) back;
+       the BACK button is the way out for a touch player with no ESC key */
+    else if (game.state === 'code') focusCodeInput();
   });
 
   /* pause menu — explicit secondary action, must not bubble up to "resume" */
   ovBtn2.addEventListener('click', function (e) {
     e.stopPropagation();
+    /* the code screen reuses the secondary slot: it is the touch player's
+       way out of a screen that otherwise only answers to a keyboard */
+    if (game.state === 'code') { SFX.select(); backToTitle(); return; }
     quitToTitle();
+  });
+
+  /* the code screen takes the primary slot for the keyboard itself — on any
+     other screen the click bubbles up to the overlay and starts / resumes the
+     run exactly as before */
+  ovBtn.addEventListener('click', function (e) {
+    if (game.state !== 'code') return;
+    e.stopPropagation();
+    focusCodeInput();
+  });
+
+  /* the title screen's secret door — a tap on the overlay starts the game,
+     this one must not: it opens the code screen, where the word is typed.
+     The screen is also opened on pointerup, before the click: a phone decides
+     whether a focus() may raise its keyboard by the gesture that carries it,
+     and a pointer release is the one every engine counts (a synthetic click,
+     as a keyboard-activated button sends, would not). */
+  ovCheatBtn.addEventListener('pointerup', function () {
+    openCodeEntry();
+  });
+  ovCheatBtn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    openCodeEntry();
   });
 
   var muteBtn = document.getElementById('muteBtn');
@@ -3396,6 +5957,9 @@
   updateHUD();
   renderScoreboard();
   scoreBoard.classList.remove('hidden');
+  /* the very first title screen is painted by hand here, never through
+     showOverlay(), so its door to the cheat has to be opened by hand too */
+  ovCheatBtn.classList.add('show');
   // hint text for touch devices
   if (window.matchMedia && window.matchMedia('(pointer:coarse)').matches) {
     ovHint.textContent = 'DRAG TO MOVE · FIRE BUTTON TO SHOOT';
@@ -3418,12 +5982,14 @@
     } else if (game.state === 'levelup') {
       updateLevelup(dt);
       updateCrabs(dt, t);
-    } else if (game.state === 'title' || game.state === 'cheat') {
+    } else if (game.state === 'title' || game.state === 'code' || game.state === 'cheat') {
       updateCrabs(dt, t);
     }
 
     updateParticles(dt);
+    updateEndShow(dt);
     updateCamera(dt, t);
+    if (earth.visible) updateEarthBands();
     renderer.render(scene, camera);
   }
   requestAnimationFrame(loop);
