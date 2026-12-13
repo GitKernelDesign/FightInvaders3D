@@ -1,5 +1,221 @@
 # Fight Invaders 3D
 
+<a id="en"></a>
+## English
+
+> **English** · [Français](#français)
+
+**Version 1.3.0** · A retro 3D arcade game in **a single HTML file**, 100% offline.
+
+Fight Invaders 3D revisits the *Space Invaders* classic with a neon synthwave look: procedural 3D
+rendering, chiptune music and sound effects synthesised on the fly — no network request, no server,
+no account.
+
+**Play online** — [kerneldesign.net/ressources/fightInvaders3D](https://kerneldesign.net/ressources/fightInvaders3D/)
+
+The same page, hosted on the web: nothing to install, the game starts in the tab and makes no
+request once loaded.
+
+![Fight Invaders 3D — level 6 and its crab boss](screenshots/gameplay.png)
+
+*Level 6 and its boss, in the Electron app.*
+
+### Download
+
+**Online (every platform)** — [kerneldesign.net/ressources/fightInvaders3D](https://kerneldesign.net/ressources/fightInvaders3D/)
+
+No file to download: the game runs directly in the browser, on desktop as well as on a phone.
+
+**Desktop app** — [latest release](https://github.com/GitKernelDesign/FightInvaders3D/releases/latest)
+
+Electron and Chromium are bundled in every package: nothing to install on the machine, no external
+dependency. Three packages are published with each version.
+
+| Platform | File | Format |
+| --- | --- | --- |
+| Linux x86_64 | `FightInvaders3D-1.3.0-x86_64.AppImage` | self-contained AppImage |
+| Windows x64 | `FightInvaders3D-1.3.0-Setup.exe` | installer (Start menu, desktop shortcut) |
+| Windows x64 | `FightInvaders3D-1.3.0-Portable.exe` | portable executable, no installation |
+
+**Linux**
+
+```bash
+chmod +x FightInvaders3D-1.3.0-x86_64.AppImage
+./FightInvaders3D-1.3.0-x86_64.AppImage
+```
+
+On a distribution without `libfuse2` (Ubuntu 22.04 and later):
+
+```bash
+APPIMAGE_EXTRACT_AND_RUN=1 ./FightInvaders3D-1.3.0-x86_64.AppImage
+```
+
+**Windows** — double-click `FightInvaders3D-1.3.0-Setup.exe` to install the game (an uninstaller is
+included, and installing needs no administrator rights), or run
+`FightInvaders3D-1.3.0-Portable.exe` straight away, without installing anything.
+
+The executables are not signed: on first launch, SmartScreen may show a warning and ask for a
+confirmation.
+
+**In the browser, without a network** — open the `index.html` file in a modern browser (Chrome,
+Firefox, Edge, Safari), by double-clicking it or through `file://`.
+
+### Features
+
+- **A single file**: everything is embedded (3D engine, typeface, icon, sounds). No external asset.
+- **No network request**: the page is locked down by a strict CSP
+  (`default-src 'none'`, `connect-src 'none'`); only internal `data:` resources are allowed.
+- **Procedural 3D**: geometry and animations generated on load, no model and no texture.
+- **18 levels** in three acts: the classic waves **1 to 5**, a **boss** on level 6, the *rush*
+  levels **7 to 11**, the **final boss** on level 12, then five **breakout waves** **13 to 17** and
+  the **Crab Fortress** on level 18.
+- **Breakout waves (13 to 17)**: the fleet disappears and the ship gives way to a **drone** that
+  stays on its line and acts as a **paddle**; its only weapon is an **energy ball** it launches. The
+  backdrop is a **floating wall of bricks** — solid pattern, checkerboard or pyramid, hit points per
+  row, increasing speed — flanked by **two energy walls** that light up on every bounce, with a
+  **crab posted behind the wall** that harries the player with shots. The wall thins as it is broken
+  down, and the wave is won when the last brick falls.
+- **The Crab Fortress (level 18)**: same arena, but the wall **is a boss's armour**, in two stacked
+  courses. Breaking the lower course brings the upper one down; the wave is won on the crab, not on
+  the last brick.
+- **A living sky**: stars, nebulae and a striped sun, plus — **on the night levels only** —
+  **translucent rectangular clouds** that drift slowly, overlap and pass in front of the moon.
+- **Night on levels 7 to 12**: the **moon takes the sun's exact place** — same anchor point, same
+  diameter, same lower half slipping behind the grid and reading as a reflection. A pale disc pitted
+  with craters, a cold halo, and **the bottom barely notched by thin horizontal bands** like the
+  sun's stripes — the cap of the disc stays whole, the haze only grazes it. The whole mood darkens:
+  a deeper background, dimmed lights and grid, nebulae almost extinguished, and the clouds appear
+  only here.
+- **The Earth on the breakout waves (13 to 18)**: the sky returns to daylight, and **the Earth takes
+  the sun's place** — same anchor point, same disc, oceans, coasts and continents drawn
+  procedurally, ice caps, and **the same retro stripes** as the sun across the lower half. Waves 1
+  to 6 keep their sunset and their clear sky.
+- **A triumphant victory**: when the Fortress falls, the score panel fades, **fireworks** fill the
+  sky, then the scoreboard comes back with the secret code.
+- **Synthesised audio**: chiptune music and SFX generated by the Web Audio API.
+- **Local scoreboard** (top 5) kept in `localStorage`.
+- **Responsive**: keyboard on desktop; on mobile, a finger swipe, the `FIRE` button (or `LAUNCH` in
+  breakout) and a **pause button** in the bottom-left corner of the screen.
+- **Screen-aware camera**: on a phone held upright, the framing keeps the desktop layout — ship at
+  the bottom of the screen, fleet just above it, sky and sun at the top. The field of view opens
+  instead of pulling the camera back, and the camera is **lowered at constant distance**: the field
+  is seen at a shallower angle, with nothing cropped and no change to the game's scale. Shakes
+  (impacts, explosions) have the same amplitude on screen as on desktop.
+- **Oriented fog**: its distance follows the framing — **pushed back by about 20%** on a wide screen
+  (desktop, landscape), **brought forward by 15%** in portrait and on a tablet, so that distant rows
+  fade the same way in both cases.
+- **Desktop app**: Electron, application icon, `F11` for fullscreen, one single instance at a time.
+
+### Controls
+
+| Action | Keyboard | Touch |
+| --- | --- | --- |
+| Move | `←` `→` or `A` `D` | swipe a finger horizontally |
+| Fire (waves 1 to 12) | `Space` | `FIRE` button |
+| Launch the ball (waves 13 to 18) | `Space` | `LAUNCH` button |
+| Pause | `P` | pause button, bottom-left |
+| Resume | `P` | tap the screen |
+| Restart | `R` | — |
+| Sound on/off | `M` | `♪` button |
+| Abandon the game (while paused) | `Esc` | `MAIN MENU` button |
+| Fullscreen (desktop app) | `F11` | — |
+
+On the breakout waves the drone stays on its line: `←` `→` move the paddle, `Space` launches the
+ball. The ball comes back to the paddle on its own; if it goes past it, a life is lost and the ball
+sets off again glued to the paddle.
+
+### Secret code
+
+The game hides **a five-letter secret code**. It opens **a choice of starting level**, from 1 to 18.
+
+The code is not handed out at random: it **is given to the player at the end of a won game**, then
+recalled on the title screen. A discreet door on the title screen — a small pixel-art sprite — opens
+the panel where it is typed in, letter by letter, with the keyboard as well as with a finger. Typing
+it directly on the title screen works too.
+
+The code itself is written nowhere in this repository: it is discovered by playing.
+
+### Building the app
+
+The desktop packages are produced by **electron-builder** from the repository's `index.html`.
+
+```bash
+npm install        # Electron + electron-builder
+npm run dist       # Linux AppImage + Windows Portable + Setup
+npm run dist:linux # AppImage only
+npm run dist:win   # Windows Portable + Setup only
+```
+
+The files land in `dist/`, named after the version declared in `index.html`
+(`<meta name="version">`) and in `package.json`. Building the Windows targets from Linux requires
+`wine` (electron-builder uses it for the icon and the executable's metadata).
+
+The repository holds no binary: the application icon is stored as base64 in `build/icon.b64`, and
+each packaging script rebuilds it into `build/icon.png` before running electron-builder
+(`npm run icon`).
+
+### Repository layout
+
+```
+index.html            # the whole game (3D engine, audio, UI)
+electron/main.js      # the Electron window (Linux and Windows)
+electron-builder.yml  # package targets: AppImage, portable, setup
+package.json          # version, build scripts, Electron
+build-appimage.sh     # standalone AppImage build script
+build/icon.b64        # 512x512 application icon, as base64
+scripts/make-icon.js  # rebuilds build/icon.png before packaging
+fightInvaders3D.svg   # game icon (source of the embedded favicon)
+screenshots/          # screenshots used in this README
+assets/               # asset set extracted from the game, with a FR/EN catalogue
+LICENSE               # GNU GPL v3.0
+README.md
+```
+
+### Version
+
+`1.3.0` — a cycle devoted to the end of the game and to its secrets. The run goes from 12 to
+**18 levels**: the five **breakout waves** (13 to 17) are joined by the **Crab Fortress** (18), an
+arena where the brick wall is the boss's armour. Waves 13 to 18 trade the sun for **the Earth**, at
+the same anchor point and the same diameter, and the ship for a **paddle drone** that fires nothing
+but an **energy ball**. Victory now plays out in two stages: the **fireworks** first, the score panel
+second. And the game gains a **secret code**, a pixel-art door on the title screen, a five-box entry
+panel that follows the phone's keyboard, and a **choice of starting level** once the code is found.
+The version is also declared in `index.html` (`<meta name="version" content="1.3.0" />`) and shown
+on the title screen.
+
+Previous version — `1.2.0`: mobile and tablet framing, oriented fog, translucent clouds, night and
+moon on levels 7 to 12. `1.1.1`: touch pause button, fix for the `FIRE` button after a resume,
+lives won announced on their own line, menu titles that no longer overflow on small screens, first
+distribution as an AppImage.
+
+### Credits
+
+- **three.js r128** — MIT, embedded in `index.html`.
+- **Press Start 2P** — SIL Open Font License 1.1, typeface embedded as a `data:` URI.
+- **Electron** — MIT, embedded in the desktop packages.
+- **electron-builder** — MIT, package-building tool.
+
+### License
+
+Copyright (C) 2026 GitKernelDesign.
+
+This program is free software: you can redistribute it and/or modify it under the terms of the
+**GNU General Public License** as published by the Free Software Foundation, version 3 of the
+License or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful, but **WITHOUT ANY WARRANTY**;
+without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+See the full text in [LICENSE](LICENSE).
+
+License: [GPL-3.0](https://www.gnu.org/licenses/gpl-3.0.html).
+
+---
+
+<a id="fr"></a>
+## Français
+
+> **Français** · [English](#english)
+
 **Version 1.3.0** · Un jeu d'arcade rétro en 3D, dans **un seul fichier HTML**, 100 % hors ligne.
 
 Fight Invaders 3D revisite le classique *Space Invaders* avec une esthétique synthwave néon :
@@ -15,7 +231,7 @@ n'émet aucune requête une fois chargé.
 
 *Le niveau 6 et son boss, dans l'application Electron.*
 
-## Télécharger
+### Télécharger
 
 **En ligne (toutes plateformes)** — [kerneldesign.net/ressources/fightInvaders3D](https://kerneldesign.net/ressources/fightInvaders3D/)
 
@@ -56,7 +272,7 @@ avertissement et demander une confirmation.
 **Dans le navigateur, sans réseau** — ouvrir le fichier `index.html` dans un navigateur moderne
 (Chrome, Firefox, Edge, Safari), en double-cliquant dessus ou via `file://`.
 
-## Fonctionnalités
+### Fonctionnalités
 
 - **Un seul fichier** : tout est embarqué (moteur 3D, police, icône, sons). Aucun asset externe.
 - **Aucune requête réseau** : la page est verrouillée par une CSP stricte
@@ -104,7 +320,7 @@ avertissement et demander une confirmation.
 - **Application de bureau** : Electron, icône applicative, `F11` pour le plein écran, une seule
   instance à la fois.
 
-## Contrôles
+### Contrôles
 
 | Action | Clavier | Tactile |
 | --- | --- | --- |
@@ -122,7 +338,7 @@ Sur les vagues breakout, le drone reste sur sa ligne : `←` `→` déplacent la
 lance la bille. La bille revient d'elle-même sur la palette ; si elle passe dessous, une vie est
 perdue et elle repart collée à la palette.
 
-## Code secret
+### Code secret
 
 Le jeu cache **un code secret de cinq lettres**. Il ouvre un **choix du niveau de départ**, de 1 à
 18.
@@ -134,7 +350,7 @@ sur l'écran titre fonctionne aussi.
 
 Le code lui-même n'est écrit nulle part dans ce dépôt : il se découvre en jouant.
 
-## Construire l'application
+### Construire l'application
 
 Les paquets de bureau sont produits par **electron-builder** à partir du `index.html` du dépôt.
 
@@ -153,22 +369,24 @@ Le dépôt ne contient aucun binaire : l'icône applicative est stockée en base
 `build/icon.b64`, et chaque script d'empaquetage la reconstruit en `build/icon.png` avant de
 lancer electron-builder (`npm run icon`).
 
-## Structure du dépôt
+### Structure du dépôt
 
 ```
 index.html            # le jeu complet (moteur 3D, audio, UI)
 electron/main.js      # la fenêtre Electron (Linux et Windows)
 electron-builder.yml  # cibles de paquet : AppImage, portable, setup
 package.json          # version, scripts de construction, Electron
+build-appimage.sh     # script de construction de l'AppImage
 build/icon.b64        # icône applicative 512x512, en base64
 scripts/make-icon.js  # reconstruit build/icon.png avant l'empaquetage
 fightInvaders3D.svg   # icône du jeu (source du favicon embarqué)
 screenshots/          # captures utilisées dans ce README
+assets/               # jeu d'assets extraits du jeu, catalogue FR/EN
 LICENSE               # GNU GPL v3.0
 README.md
 ```
 
-## Version
+### Version
 
 `1.3.0` — un cycle consacré à la fin du jeu et à ses secrets. Le parcours passe de 12 à
 **18 niveaux** : aux cinq **vagues breakout** (13 à 17) s'ajoute la **Forteresse Crabe** (18), une
@@ -186,14 +404,14 @@ nuit et lune sur les niveaux 7 à 12. `1.1.1` : bouton pause tactile, correctif 
 après une reprise, annonce des vies gagnées sur sa propre ligne, titres de menu qui ne débordent
 plus sur petit écran, première distribution sous forme d'AppImage.
 
-## Crédits
+### Crédits
 
 - **three.js r128** — MIT, embarqué dans `index.html`.
 - **Press Start 2P** — SIL Open Font License 1.1, police embarquée en `data:` URI.
 - **Electron** — MIT, embarqué dans les paquets de bureau.
 - **electron-builder** — MIT, outil de fabrication des paquets.
 
-## Licence
+### Licence
 
 Copyright (C) 2026 GitKernelDesign.
 
