@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  Fight Invaders 3D v1.3.0 — vintage neon arcade in a single HTML file
+  Fight Invaders 3D v1.4.0 — vintage neon arcade in a single HTML file
   Copyright (C) 2026 GitKernelDesign
 
   This program is free software: you can redistribute it and/or modify it under
@@ -16,7 +16,7 @@
      do not know the key ignore it; those are covered by the visual-viewport
      measurement in syncCodeKeyboard(). -->
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content" />
-<meta name="version" content="1.3.0" />
+<meta name="version" content="1.4.0" />
 <meta name="description" content="Fight Invaders 3D — a vintage retro arcade game in a single HTML file. Procedural 3D, synthwave aesthetics, synthesized chiptune music and SFX." />
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImxpbmVhci1ncmFkaWVudC0xIiB4MT0iMTIuODYzIiB5MT0iOC4yNzEiIHgyPSIxMi44NjMiIHkyPSIxNy4xMDEiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjYjFhMDc0Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzdkNDM1ZSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHRpdGxlPmZpZ2h0SW52YWRlcnMzRC5zdmc8L3RpdGxlPgogIDxnIGlkPSJMYXllcl8xIiBkYXRhLW5hbWU9IkxheWVyIDEiPgogICAgPHBhdGggZD0iTTUgMCBMMTkgMCBDMjEuNzYxIDAgMjQgMi4yMzkgMjQgNSBMMjQgMTkgQzI0IDIxLjc2MSAyMS43NjEgMjQgMTkgMjQgTDUgMjQgQzIuMjM5IDI0IDAgMjEuNzYxIDAgMTkgTDAgNSBDMCAyLjIzOSAyLjIzOSAwIDUgMCBaIiBmaWxsPSIjMGQwZTIyIi8+CiAgICA8cGF0aCBkPSJNMy40OTcgMTMuNDY1IEMyLjUxMSA4LjMzOSA2LjIxNiAzLjIyIDEyIDMuMjIgQzE3Ljc4NCAzLjIyIDIxLjQ4OSA4LjMzOSAyMC41MDMgMTMuNDY1IFogTTMuODI0IDE0LjY4NCBDMy43MjMgMTQuMzkzIDMuNjM2IDE0LjA5NCAzLjU2NCAxMy43ODUgTDIwLjQzNiAxMy43ODUgQzIwLjM2NCAxNC4wOTQgMjAuMjc3IDE0LjM5MyAyMC4xNzYgMTQuNjg0IFogTTQuNjc5IDE2LjQ1IEM0LjQ3IDE2LjEyMSA0LjI4MSAxNS43NzQgNC4xMTYgMTUuNDEgTDE5Ljg4NCAxNS40MSBDMTkuNzE5IDE1Ljc3NCAxOS41MyAxNi4xMjEgMTkuMzIxIDE2LjQ1IFogTTYuMDk4IDE4LjE1MyBDNS43OTggMTcuODc0IDUuNTE1IDE3LjU3MyA1LjI1NCAxNy4yNSBMMTguNzQ2IDE3LjI1IEMxOC40ODUgMTcuNTczIDE4LjIwMiAxNy44NzQgMTcuOTAyIDE4LjE1MyBaIE04LjYzMyAxOS43ODkgQzguMDYxIDE5LjU0OCA3LjUxNiAxOS4yNDUgNy4wMDkgMTguODg5IEwxNi45OTEgMTguODg5IEMxNi40ODQgMTkuMjQ1IDE1LjkzOSAxOS41NDggMTUuMzY3IDE5Ljc4OSBaIiBmaWxsPSJ1cmwoI2xpbmVhci1ncmFkaWVudC0xKSIvPgogICAgPGc+CiAgICAgIDxwYXRoIGQ9Ik05Ljc0IDEwLjgwOSBMMTQuMjYgMTAuODA5IEMxNC4zOCAxMC44MDkgMTQuNDc4IDEwLjkwNyAxNC40NzggMTEuMDI3IEwxNC40NzggMTIuNzcyIEMxNC40NzggMTIuODkyIDE0LjM4IDEyLjk5IDE0LjI2IDEyLjk5IEw5Ljc0IDEyLjk5IEM5LjYyIDEyLjk5IDkuNTIyIDEyLjg5MiA5LjUyMiAxMi43NzIgTDkuNTIyIDExLjAyNyBDOS41MjIgMTAuOTA3IDkuNjIgMTAuODA5IDkuNzQgMTAuODA5IFoiIGZpbGw9IiMwZDBlMjIiLz4KICAgICAgPHBhdGggZD0iTTExLjc4MSA3LjMyIEwxMi4yMTkgNy4zMiBDMTIuMjY2IDcuMzIgMTIuMzA0IDcuMzU4IDEyLjMwNCA3LjQwNSBMMTIuMzA0IDExLjMyIEMxMi4zMDQgMTEuMzY3IDEyLjI2NiAxMS40MDUgMTIuMjE5IDExLjQwNSBMMTEuNzgxIDExLjQwNSBDMTEuNzM0IDExLjQwNSAxMS42OTYgMTEuMzY3IDExLjY5NiAxMS4zMiBMMTEuNjk2IDcuNDA1IEMxMS42OTYgNy4zNTggMTEuNzM0IDcuMzIgMTEuNzgxIDcuMzIgWiIgZmlsbD0iIzBkMGUyMiIvPgogICAgICA8cGF0aCBkPSJNMTAuOTAyIDkuMzYzIEwxMy4wOTggOS4zNjMgQzEzLjE5NiA5LjM2MyAxMy4yNzUgOS40NDIgMTMuMjc1IDkuNTM5IEwxMy4yNzUgMTEuNzIzIEMxMy4yNzUgMTEuODIgMTMuMTk2IDExLjkgMTMuMDk4IDExLjkgTDEwLjkwMiAxMS45IEMxMC44MDQgMTEuOSAxMC43MjUgMTEuODIgMTAuNzI1IDExLjcyMyBMMTAuNzI1IDkuNTM5IEMxMC43MjUgOS40NDIgMTAuODA0IDkuMzYzIDEwLjkwMiA5LjM2MyBaIiBmaWxsPSIjMGQwZTIyIi8+CiAgICAgIDxwYXRoIGQ9Ik00LjQ2MSAxMiBMMTkuNTM5IDEyIEMxOS41ODMgMTIgMTkuNjE4IDEyLjAzNiAxOS42MTggMTIuMDc5IEwxOS42MTggMTIuNTA4IEMxOS42MTggMTIuNTUxIDE5LjU4MyAxMi41ODcgMTkuNTM5IDEyLjU4NyBMNC40NjEgMTIuNTg3IEM0LjQxNyAxMi41ODcgNC4zODIgMTIuNTUxIDQuMzgyIDEyLjUwOCBMNC4zODIgMTIuMDc5IEM0LjM4MiAxMi4wMzYgNC40MTcgMTIgNC40NjEgMTIgWiIgZmlsbD0iIzBkMGUyMiIvPgogICAgICA8cGF0aCBkPSJNNy45NDggMTEuMTY3IEwxNi4wNTIgMTEuMTY3IEMxNi4wNzYgMTEuMTY3IDE2LjA5NCAxMS4xODYgMTYuMDk0IDExLjIwOSBMMTYuMDk0IDExLjQ0IEMxNi4wOTQgMTEuNDYzIDE2LjA3NiAxMS40ODIgMTYuMDUyIDExLjQ4MiBMNy45NDggMTEuNDgyIEM3LjkyNCAxMS40ODIgNy45MDYgMTEuNDYzIDcuOTA2IDExLjQ0IEw3LjkwNiAxMS4yMDkgQzcuOTA2IDExLjE4NiA3LjkyNCAxMS4xNjcgNy45NDggMTEuMTY3IFoiIGZpbGw9IiMwZDBlMjIiLz4KICAgIDwvZz4KICA8L2c+Cjwvc3ZnPgo=" />
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'" />
@@ -74,7 +74,13 @@
   }
   .hud-item { font-size:clamp(9px,1.5vw,14px); letter-spacing:.1em; color:#cdd8ff; text-shadow:0 0 6px rgba(125,249,255,.55); white-space:nowrap; }
   .hud-item span { margin-left:8px; }
+  /* the LEVEL cell keeps its word in a span so training can rename it: that
+     word carries the cell's own text, so it takes no margin of its own */
+  #levelLabel { margin-left:0; }
   #score { color:var(--cyan); text-shadow:0 0 10px #39c7ff; }
+  /* training mode keeps no score at all: the two cells leave the bar instead of
+     sitting there empty, and the wave counter takes the LEVEL cell */
+  #hud.no-score .hud-score, #hud.no-score .hud-best { display:none; }
   #level { color:var(--yellow); text-shadow:0 0 10px #ffae00; }
   #lives { color:var(--green); text-shadow:0 0 10px #00e676; }
   #hiScore { color:var(--pink); text-shadow:0 0 10px #ff2fd6; }
@@ -351,10 +357,10 @@
 
   <div id="topHud">
     <header id="hud">
-      <div class="hud-item">SCORE<span id="score">000000</span></div>
-      <div class="hud-item">LEVEL<span id="level">1</span></div>
+      <div class="hud-item hud-score">SCORE<span id="score">000000</span></div>
+      <div class="hud-item"><span id="levelLabel">LEVEL</span><span id="level">1</span></div>
       <div class="hud-item">LIVES<span id="lives">3</span></div>
-      <div class="hud-item">BEST<span id="hiScore">000000</span></div>
+      <div class="hud-item hud-best">BEST<span id="hiScore">000000</span></div>
       <div class="hud-spacer"></div>
       <button id="muteBtn" class="mute-btn" aria-pressed="false" aria-label="Toggle sound">♪ SOUND ON</button>
     </header>
@@ -392,15 +398,15 @@
         </thead>
         <tbody id="scoreBody"></tbody>
       </table>
-      <p id="ovText" class="ov-text">PRESS ENTER OR TAP TO START</p>
+      <p id="ovText" class="ov-text">ENTER ARCADE · 2 TRAINING</p>
       <div id="ovActions" class="ov-actions">
-        <button id="ovBtn" class="ov-btn">START</button>
-        <button id="ovBtn2" class="ov-btn ov-btn-alt hidden" style="display:none">MAIN MENU</button>
+        <button id="ovBtn" class="ov-btn">ARCADE</button>
+        <button id="ovBtn2" class="ov-btn ov-btn-alt">TRAINING</button>
       </div>
       <!-- hidden cheat: a word typed (or entered on the title screen) opens the level select -->
       <div id="levelPick" class="hidden"></div>
       <p id="ovHint" class="ov-hint"><span class="keys">← → / A·D</span> MOVE &nbsp;·&nbsp; <span class="keys">SPACE</span> FIRE &nbsp;·&nbsp; <span class="keys">P</span> PAUSE &nbsp;·&nbsp; <span class="keys">M</span> SOUND</p>
-      <p id="ovVersion" class="ov-version">v1.3.0</p>
+      <p id="ovVersion" class="ov-version">v1.4.0</p>
       <!-- hidden cheat: the poop on the title screen asks for the code -->
       <button id="ovCheatBtn" class="ov-cheat-btn" type="button"
         title="Cheat code" aria-label="Cheat code — enter the code">
@@ -947,6 +953,10 @@
       opacity: 0.9, depthWrite: false, blending: THREE.AdditiveBlending, fog: false
     });
     stars = new THREE.Points(geo, starMat);
+    /* the starfield is the bottom of the sky: the discs (renderOrder -2) and the
+       horizon range (-1) are drawn over it, so no star crosses the sun, the moon
+       or the skyline */
+    stars.renderOrder = -4;
     scene.add(stars);
   })();
 
@@ -957,6 +967,9 @@
     }));
     sun.position.set(0, 15, -108);
     sun.scale.set(SKY_QUAD, SKY_QUAD, 1);
+    /* the discs are the deepest layer of the sky: the horizon range (renderOrder
+       -1) must be drawn over them, so the ridge can cut them to the pixel */
+    sun.renderOrder = -2;
     scene.add(sun);
   })();
 
@@ -975,6 +988,7 @@
     moonHalo.position.set(0, 15, -110);
     moonHalo.scale.set(96, 96, 1);
     moonHalo.visible = false;
+    moonHalo.renderOrder = -3;          // behind the moon, which cuts it on the ridge
     scene.add(moonHalo);
 
     moon = new THREE.Sprite(new THREE.SpriteMaterial({
@@ -983,6 +997,7 @@
     moon.position.set(0, 15, -108);
     moon.scale.set(SKY_QUAD, SKY_QUAD, 1);
     moon.visible = false;
+    moon.renderOrder = -2;
     scene.add(moon);
   })();
 
@@ -1018,6 +1033,431 @@
     earth.visible = false;
     scene.add(earth);
   })();
+
+  /* ---------- the horizon range: lightwave mountains ----------
+     Every scene but the Earth's draws a neon range on the horizon: the sunset
+     waves (1-6), the night rush and its bosses (7-12), and the title screen. The
+     breakout waves keep the open sky their globe needs.
+
+     The range is one painted plane, far behind the playfield and past the fog
+     (`fog:false`, like the sun and the moon it stands behind), and its
+     silhouette *is* the skyline: the crest is the last line the sky has, the
+     range's foot sinks under the grid floor, and the two cuts meet on the
+     horizon.
+
+     The sun and the moon follow that crest instead of floating in front of it.
+     The plane sits 8 units nearer than the discs (z=-100 against z=-108), so the
+     transparent pass draws it after them and every mountain pixel replaces the
+     sun's: the rim of the disc is sawn by the very line the eye reads as the
+     mountains, peak by peak, and the body of the range is opaque to the last
+     texel — a translucent range would let the disc shine through and read as a
+     stain rather than a silhouette. Explicit render orders keep that layering
+     whatever the camera does: the sky glows (-5), the starfield (-4), the discs
+     (-2), the range (-1), then the clouds and the rest of the transparent pass
+     at 0, and the grid floor last of all.
+
+     The palette is painted twice, warm for the sunset and cold for the night,
+     and syncSky swaps it with the sun/moon pair. Both keep a spill of hot light
+     around x=0, where the disc always stands, so the skyline catches the glow of
+     whichever body is up. */
+  var MOUNTAIN_W = 700;              // world width: a 5:1 window still cannot see its ends
+  var MOUNTAIN_H = 43.75;            // world height — the canvas keeps the same texel density
+  var MOUNTAIN_FOOT = -8;            // its foot, well under the floor: no edge ever shows
+  var MOUNTAIN_TOP = MOUNTAIN_FOOT + MOUNTAIN_H;
+  var MOUNTAIN_Z = -100;             // in front of the discs (-108), behind the whole play
+  var MOUNTAIN_TEX_W = 4096, MOUNTAIN_TEX_H = 256;
+  var MOUNTAIN_BASE = 3.2;           // where the range meets the horizon, under the floor's line
+  /* the range is painted a quarter further down than the horizon it stands on:
+     the crest keeps its place to the texel, the flanks carry on under the floor
+     for another quarter of their height, and the ground's colour ends the run */
+  var MOUNTAIN_DROP = 8.0;           // world units of flank below the horizon (~25% of the range)
+  var MOUNTAIN_END = MOUNTAIN_BASE - MOUNTAIN_DROP;
+
+  /* The skyline itself, in world units, left to right: one straight segment per
+     couplet — a plotted range, not a smooth noise, so the crest stays a vector
+     line the neon can follow. The discs stand at x=0 over a saddle, framed by two
+     tall peaks, and one horn cuts into the disc from the left: the skyline reads
+     as mountains because the sun is sawn by it, not because it is drawn. */
+  var RIDGE_LINE = [
+    [-350,  8.0], [-322,  6.4], [-300, 15.0], [-276,  5.6], [-248, 10.5],
+    [-224,  5.0], [-196, 12.0], [-172,  5.2], [-148,  8.5], [-126,  4.6],
+    [-104, 17.5], [ -86,  5.4], [ -66, 12.5], [ -48,  4.6], [ -30,  8.2],
+    [ -14, 11.8], [  -6,  6.2], [   0,  7.6], [  10,  5.0], [  22,  8.8],
+    [  34,  4.6], [  54, 13.2], [  74,  5.2], [  96, 17.0], [ 118,  4.8],
+    [ 140, 11.5], [ 166,  5.4], [ 194, 10.0], [ 224,  5.0], [ 256, 14.5],
+    [ 288,  6.0], [ 318, 12.0], [ 350,  7.5]
+  ];
+
+  /* the crest, straight segments and all — sampled by the painter, and the only
+     place the height of the skyline is written down */
+  function ridgeHeight(x) {
+    if (x <= RIDGE_LINE[0][0]) return RIDGE_LINE[0][1];
+    for (var i = 1; i < RIDGE_LINE.length; i++) {
+      var b = RIDGE_LINE[i];
+      if (x <= b[0]) {
+        var a = RIDGE_LINE[i - 1];
+        var t = (x - a[0]) / (b[0] - a[0]);
+        return a[1] + (b[1] - a[1]) * t;
+      }
+    }
+    return RIDGE_LINE[RIDGE_LINE.length - 1][1];
+  }
+
+
+  /* Warm range for the sunset sky, cold one for the night: same drawing, two
+     inks. The body stays nearly black — the wire is what draws the mountain.
+
+     These hexes look far darker than the colours they produce, on purpose: like
+     the sun, the moon, the grid and the Earth before it, this canvas is a plain
+     LinearEncoding texture, so the renderer hands its values to the shader as
+     they are and the sRGB output lifts them hard (0x05 comes out as 41/255). The
+     body is written around 0x01-0x1a to land on the deep violet it reads as on
+     screen, and the neon passes are written as themselves because the top of the
+     curve barely moves. */
+  var MOUNTAIN_INKS = {
+    day: {
+      fillTop: '#08020f', fillDeep: '#010002',
+      glow: '#ff2d78', core: '#ffe3f6', lit: '#ff9a3d',
+      wireA: '#59e2ff', wireB: '#ff5cb0', haze: '#ff3f8d', foot: '#000001',
+      facets: ['rgba(89,226,255,0.045)', 'rgba(89,226,255,0.095)', 'rgba(255,92,176,0.035)']
+    },
+    night: {
+      fillTop: '#040314', fillDeep: '#010004',
+      glow: '#2fe3ff', core: '#e4feff', lit: '#8fd8ff',
+      wireA: '#8f74ff', wireB: '#3fc8ff', haze: '#2f7dff', foot: '#000001',
+      facets: ['rgba(143,116,255,0.045)', 'rgba(63,200,255,0.095)', 'rgba(143,116,255,0.035)']
+    }
+  };
+
+  function makeMountainTexture(ink) {
+    var W = MOUNTAIN_TEX_W, H = MOUNTAIN_TEX_H;
+    var c = document.createElement('canvas');
+    c.width = W; c.height = H;
+    var g = c.getContext('2d');
+
+    function px(x) { return (x / MOUNTAIN_W + 0.5) * W; }
+    function py(y) { return (MOUNTAIN_TOP - y) / MOUNTAIN_H * H; }
+    function rgba(hex, a) {
+      var n = parseInt(hex.slice(1), 16);
+      return 'rgba(' + ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')';
+    }
+    function mixInk(a, b, t) {
+      var A = parseInt(a.slice(1), 16), B = parseInt(b.slice(1), 16), o = [];
+      for (var s = 16; s >= 0; s -= 8) {
+        o.push(Math.round(((A >> s) & 255) * (1 - t) + ((B >> s) & 255) * t));
+      }
+      return 'rgb(' + o.join(',') + ')';
+    }
+
+    /* --- the silhouette, sampled once: the body, the wire mesh and the neon all
+       read the same line, so the bottom of the disc is cut by the very edge the
+       eye takes for the skyline --- */
+    var N = 2100, crest = [], i, j, x, y;
+    for (i = 0; i <= N; i++) {
+      x = -MOUNTAIN_W / 2 + i * (MOUNTAIN_W / N);
+      crest.push([px(x), py(ridgeHeight(x))]);
+    }
+    function traceRidge() {
+      g.beginPath();
+      g.moveTo(crest[0][0], crest[0][1]);
+      for (var k = 1; k < crest.length; k++) g.lineTo(crest[k][0], crest[k][1]);
+    }
+    function traceBody() {
+      traceRidge();
+      g.lineTo(W, H);
+      g.lineTo(0, H);
+      g.closePath();
+    }
+
+    /* --- the bloom of the crest, painted first and on its own: the body is
+       filled over the lower half of it below, so the wide glow lights the sky
+       the range stands against and never smears the band under a flat crest.
+       A centred stroke would do exactly that, and on a skyline made of long
+       near-horizontal saddles it reads as a stripe, not as light. --- */
+    g.lineJoin = 'round';
+    g.lineCap = 'round';
+    g.globalCompositeOperation = 'source-over';
+    var bloom = [[15, 0.05], [8.5, 0.11], [4.4, 0.20]];
+    for (i = 0; i < bloom.length; i++) {
+      g.globalAlpha = bloom[i][1];
+      g.strokeStyle = ink.glow;
+      g.lineWidth = bloom[i][0];
+      traceRidge();
+      g.stroke();
+    }
+    g.globalAlpha = 1;
+
+    /* --- the body: opaque to the last texel, so the disc behind the range is
+       replaced pixel for pixel, and dark enough that the wire does the drawing --- */
+    /* the body's ramp is written as a curve sampled every eighth, not as three
+       colour stops: a stop leaves a corner in the slope, and on a near-black
+       flank lifted hard by the sRGB output that corner reads as a ruled line
+       drawn across the whole range. Nine stops of a smoothstep have no corner. */
+    var fill = g.createLinearGradient(0, py(19), 0, py(2.6));
+    for (i = 0; i <= 8; i++) {
+      var ft = i / 8;
+      var fe = ft <= 0.4 ? 0 : (ft - 0.4) / 0.6;
+      fe = fe * fe * (3 - 2 * fe);
+      fill.addColorStop(ft, mixInk(ink.fillTop, ink.fillDeep, Math.min(1, fe)));
+    }
+    traceBody();
+    g.fillStyle = fill;
+    g.fill();
+
+    g.save();
+    traceBody();
+    g.clip();
+
+    /* the disc is always at x=0: its light washes the flank standing in front of
+       it, brightest just under the crest and gone by the horizon */
+    g.globalCompositeOperation = 'lighter';
+    var spill = g.createRadialGradient(px(0), py(9), 2, px(0), py(9), W * 0.07);
+    spill.addColorStop(0, ink.haze);
+    spill.addColorStop(1, 'rgba(0,0,0,0)');
+    g.globalAlpha = 0.20;
+    g.fillStyle = spill;
+    g.fillRect(0, 0, W, H);
+
+    /* vintage scanlines first, under the wire: a hair darker every four texels,
+       the CRT overlay does the rest of the work on the near planes */
+    g.globalCompositeOperation = 'source-over';
+    g.globalAlpha = 0.11;
+    g.fillStyle = '#000';
+    for (y = 0; y < H; y += 4) g.fillRect(0, y, W, 1);
+
+    /* --- the plotted mesh ---
+       The flanks are one triangulated surface, drawn the way a low-poly model is
+       drawn: shaded facets closed by the wire of their own edges. The top row is
+       the skyline itself, so the outside contour and the inside edges belong to
+       the same geometry; the inner nodes are pulled both ways by a hash, which
+       tilts every shared edge and is what the eye reads as folded volume. Three
+       tones of face pick one facet out against its neighbour. The mesh is laid on
+       before the mist, so the haze swallows it as it comes down. --- */
+    (function mesh() {
+      var rows = 4;
+      function hash(a, b, salt) {
+        var h = (a * 73856093) ^ (b * 19349663) ^ (salt * 83492791);
+        h = (h ^ (h >> 13)) * 1274126177;
+        return ((h ^ (h >> 16)) >>> 0) / 4294967295;
+      }
+      /* the columns stand on the skyline's own vertices, one every corner and one
+         on every segment: a peak keeps a column of its own, and the edges of the
+         mesh leave it in a fan instead of sliding along the slope */
+      var xs = [], c0;
+      for (c0 = 0; c0 < RIDGE_LINE.length - 1; c0++) {
+        xs.push(RIDGE_LINE[c0][0]);
+        xs.push((RIDGE_LINE[c0][0] + RIDGE_LINE[c0 + 1][0]) / 2);
+      }
+      xs.push(RIDGE_LINE[RIDGE_LINE.length - 1][0]);
+      var cols = xs.length - 1;
+      function rowY(x, k) {                     // k = 0 on the crest, 1 on the base
+        var top = ridgeHeight(x) + 0.3;
+        return top - (top - MOUNTAIN_END + 1.1) * k;   // the last row sinks out of sight
+      }
+      var node = [], r, c;
+      for (r = 0; r <= rows; r++) {
+        var k = r / rows, line = [];
+        for (c = 0; c <= cols; c++) {
+          var nx = xs[c];
+          /* the inner nodes are pulled both ways by a hash of their own: the
+             shared edge tilts, and a tilted edge is a folded face */
+          if (r > 0 && c > 0 && c < cols) {
+            nx += (hash(r, c, 1) - 0.5) * (xs[c + 1] - xs[c - 1]) * 0.17;
+          }
+          var ny = rowY(nx, k);
+          if (r > 0) {
+            /* the swell reaches the last row too: converging on a flat base would
+               leave that row mathematically level, and a level row is a ruled
+               line drawn across the whole range */
+            ny += Math.sin(nx * 0.055 + r * 1.9) * (r === rows ? 1.3 : 0.8);
+            if (r < rows) {
+              ny += (hash(r, c, 2) - 0.5) * (rowY(nx, k - 1 / rows) - ny) * 0.30;
+            }
+          }
+          line.push([nx, ny]);
+        }
+        node.push(line);
+      }
+      function tri(a, b, d) {
+        g.beginPath();
+        g.moveTo(px(a[0]), py(a[1]));
+        g.lineTo(px(b[0]), py(b[1]));
+        g.lineTo(px(d[0]), py(d[1]));
+        g.closePath();
+      }
+      function seg(a, b) { g.moveTo(px(a[0]), py(a[1])); g.lineTo(px(b[0]), py(b[1])); }
+
+      /* the faces first: a facet leans to the light or away from it, and the
+         three tones are what turn the cut-out into folded planes */
+      var f, a;
+      for (r = 0; r < rows; r++) {
+        for (c = 0; c < cols; c++) {
+          var p00 = node[r][c], p01 = node[r][c + 1],
+              p10 = node[r + 1][c], p11 = node[r + 1][c + 1];
+          var t = [[p00, p01, p11], [p00, p11, p10]];
+          if ((r + c) % 2) t = [[p00, p01, p10], [p01, p11, p10]];
+          for (f = 0; f < 2; f++) {
+            a = t[f];
+            tri(a[0], a[1], a[2]);
+            g.fillStyle = ink.facets[Math.floor(hash(r * 2 + f, c, 3) * 3) % 3];
+            g.fill();
+          }
+        }
+      }
+
+      /* then the wire of every edge the facets share, one layer at a time: each
+         row of the mesh comes down dimmer than the one above, so the flanks
+         dissolve into the haze instead of ending on a ruled line */
+      function wire(alpha, width) {
+        g.lineWidth = width;
+        for (r = 0; r <= rows; r++) {
+          g.globalAlpha = alpha * (1 - 0.62 * (r / rows));
+          g.beginPath();
+          if (r < rows) for (c = 0; c < cols; c++) seg(node[r][c], node[r][c + 1]);
+          if (r > 0) {
+            for (c = 0; c <= cols; c++) {
+              seg(node[r][c], node[r - 1][c]);
+              if (c < cols) {
+                if ((r - 1 + c) % 2) seg(node[r - 1][c + 1], node[r][c]);
+                else seg(node[r - 1][c], node[r][c + 1]);
+              }
+            }
+          }
+          g.stroke();
+        }
+      }
+      g.globalCompositeOperation = 'lighter';
+      g.strokeStyle = ink.wireA;
+      wire(0.065, 4.4);                  // the cold halo the trace sits in
+      wire(0.36, 1.5);                   // the trace itself
+      g.globalAlpha = 1;
+    })();
+
+    /* --- the mist that climbs the range ---
+       One gradient, and only one: from the ground's own colour on the horizon up
+       to nothing high on the flanks — the feet go first, the saddles next, the
+       peaks last. It ends *exactly* on the horizon line and stays flat under it,
+       so the range has no effect past the end of the grid, and no second ramp is
+       laid inside the mountain: two gradients meeting on the same flank leave the
+       break this must never have. The wire is drawn after it, each trace
+       dissolving as it comes down, and nothing of the range survives below the
+       horizon except the flat body that hides the disc behind it. */
+    g.globalAlpha = 1;
+    g.globalCompositeOperation = 'source-over';
+    var mist = g.createLinearGradient(0, py(16), 0, py(MOUNTAIN_END));
+    mist.addColorStop(0.00, 'rgba(0,0,0,0)');
+    mist.addColorStop(0.30, rgba(ink.foot, 0.07));
+    mist.addColorStop(0.50, rgba(ink.foot, 0.17));
+    mist.addColorStop(0.66, rgba(ink.foot, 0.32));
+    mist.addColorStop(0.80, rgba(ink.foot, 0.52));
+    mist.addColorStop(0.90, rgba(ink.foot, 0.66));
+    mist.addColorStop(0.96, rgba(ink.foot, 0.84));
+    mist.addColorStop(1.00, rgba(ink.foot, 0.95));
+    g.fillStyle = mist;
+    g.fillRect(0, 0, W, H);
+
+    /* under the horizon line the paint is the ground's colour and nothing else:
+       the body still hides the disc standing behind it, but no trait, no glow and
+       no gradient is left there — the effect stops where the grid ends */
+    g.fillStyle = ink.foot;
+    g.fillRect(0, py(MOUNTAIN_END), W, H);
+
+    g.restore();
+
+    g.restore();
+
+    /* under the plane's own bottom edge nothing may show: the ground's colour to
+       the last texel */
+    g.globalCompositeOperation = 'source-over';
+    g.fillStyle = ink.foot;
+    g.fillRect(0, py(-7.2), W, H);
+    g.restore();
+
+    /* --- the crest line itself: two tight passes, the hot core inside a bright
+       edge — the neon the range is read by (no shadow filter: cheap on a 4096
+       canvas, and identical in every browser) --- */
+    g.globalCompositeOperation = 'source-over';
+    var line = [[3.2, 0.62], [1.6, 0.97]];
+    for (i = 0; i < line.length; i++) {
+      g.globalAlpha = line[i][1];
+      g.strokeStyle = i === line.length - 1 ? ink.core : ink.glow;
+      g.lineWidth = line[i][0];
+      traceRidge();
+      g.stroke();
+    }
+
+    /* the crest runs hotter where the disc stands behind it */
+    var rim = g.createLinearGradient(px(-130), 0, px(130), 0);
+    rim.addColorStop(0, 'rgba(0,0,0,0)');
+    rim.addColorStop(0.5, ink.lit);
+    rim.addColorStop(1, 'rgba(0,0,0,0)');
+    g.globalCompositeOperation = 'lighter';
+    g.globalAlpha = 0.34;
+    g.strokeStyle = rim;
+    g.lineWidth = 3.4;
+    traceRidge();
+    g.stroke();
+
+    g.globalAlpha = 1;
+    var t = new THREE.CanvasTexture(c);
+    t.anisotropy = renderer.capabilities.getMaxAnisotropy ? renderer.capabilities.getMaxAnisotropy() : 1;
+    return t;
+  }
+
+  /* the flat colour the range ends on, on a canvas of its own: the skirt is a
+     huge quad seen minified, and a mipmapped sample of the painted range would
+     average its neon back into bands under the horizon — a 2x2 swatch of the
+     ground colour, without mipmaps, is the one thing that never rings */
+  function makeFootTexture(ink) {
+    var c = document.createElement('canvas');
+    c.width = 2; c.height = 2;
+    var g = c.getContext('2d');
+    g.fillStyle = ink.foot;
+    g.fillRect(0, 0, 2, 2);
+    var t = new THREE.CanvasTexture(c);
+    t.generateMipmaps = false;
+    t.minFilter = THREE.LinearFilter;
+    t.magFilter = THREE.LinearFilter;
+    return t;
+  }
+
+  var mountainPlane, mountainMat, mountainTexDay, mountainTexNight, mountainSkirt,
+      mountainSkirtMat, footTexDay, footTexNight;
+  (function buildMountains() {
+    mountainTexDay = makeMountainTexture(MOUNTAIN_INKS.day);
+    mountainTexNight = makeMountainTexture(MOUNTAIN_INKS.night);
+    footTexDay = makeFootTexture(MOUNTAIN_INKS.day);
+    footTexNight = makeFootTexture(MOUNTAIN_INKS.night);
+    mountainMat = new THREE.MeshBasicMaterial({
+      map: mountainTexDay, transparent: true, depthWrite: false, fog: false
+    });
+    mountainSkirtMat = new THREE.MeshBasicMaterial({
+      map: footTexDay, transparent: true, depthWrite: false, fog: false
+    });
+    mountainPlane = new THREE.Mesh(new THREE.PlaneGeometry(MOUNTAIN_W, MOUNTAIN_H), mountainMat);
+    mountainPlane.position.set(0, MOUNTAIN_FOOT + MOUNTAIN_H / 2, MOUNTAIN_Z);
+    mountainPlane.renderOrder = -1;      // after the discs (-2), under the clouds (0)
+    scene.add(mountainPlane);
+
+    /* --- the skirt ---
+       The range's own plane ends at MOUNTAIN_FOOT, and on a screen that reaches
+       lower that edge cut a straight line across the sky — a rectangle of sky
+       under a rectangle of mountain, with the glow of the nebulae stopping dead
+       on it. This second quad hangs under the same foot, in a material of its
+       own, and every one of its texels reads a 2x2 swatch of the ground's flat
+       colour — the wire of the range is nowhere in it, so minifying the whole
+       quad to a few pixels cannot ring the neon back into the band. It carries
+       the silhouette past the bottom of any window (and keeps the disc's lower
+       bands behind it), so the only edge the eye can find below the horizon is
+       the horizon itself. */
+    var skirtH = 320;
+    var skirtGeo = new THREE.PlaneGeometry(MOUNTAIN_W, skirtH);
+    mountainSkirt = new THREE.Mesh(skirtGeo, mountainSkirtMat);
+    mountainSkirt.position.set(0, MOUNTAIN_FOOT - skirtH / 2 + 0.05, MOUNTAIN_Z);
+    mountainSkirt.renderOrder = -1;
+    scene.add(mountainSkirt);
+  })();
+
 
   /* ---------- clouds ----------
      Simple rectangular bars, stacked a few per cloud and kept half transparent.
@@ -1062,14 +1502,88 @@
     });
   })();
 
+  /* ---------- the grid: a floor, and the wall it folds into ----------
+     One texture, two meshes. The floor is the ground of the arcade; the training
+     hall adds a wall to it, raised at the far end of the floor and cut from the
+     same cells, so the room reads as a single surface creased at right angles —
+     the columns of the wall line up with the columns of the floor across the
+     crease, and the pattern keeps one size in world units on both. */
+  var GRID_SPAN = 340;          // side of the grid plane, in world units
+  var GRID_Y = -1.35;           // the floor's height, and the wall's foot
+  var GRID_BEND_Z = -46;        // where the floor stops and the wall climbs
+
   var gridTex = makeGridTexture();
   var gridMat = new THREE.MeshBasicMaterial({
     map: gridTex, transparent: true, opacity: 0.72, depthWrite: false, fog: true
   });
-  var gridPlane = new THREE.Mesh(new THREE.PlaneGeometry(340, 340), gridMat);
+  var gridPlane = new THREE.Mesh(new THREE.PlaneGeometry(GRID_SPAN, GRID_SPAN), gridMat);
   gridPlane.rotation.x = -Math.PI / 2;
-  gridPlane.position.y = -1.35;
+  gridPlane.position.y = GRID_Y;
   scene.add(gridPlane);
+
+  /* the wall only exists in the training hall: in the arcade the crease would
+     stand inside the horizon, where the floor has already dissolved. Same cells
+     as the floor (3.5 units wide, 1.9 high), so the two grids are one.
+     It carries no fog of its own: the room's backdrop has to stay drawn while
+     the floor fades into the distance. */
+  var gridWallTex = makeGridTexture();
+  var gridWallMat = new THREE.MeshBasicMaterial({
+    map: gridWallTex, transparent: true, opacity: 0.28, depthWrite: false, fog: false
+  });
+  var gridWall = new THREE.Mesh(new THREE.PlaneGeometry(GRID_SPAN, GRID_SPAN), gridWallMat);
+  gridWall.position.set(0, GRID_Y + GRID_SPAN / 2, GRID_BEND_Z);
+  gridWall.visible = false;
+  scene.add(gridWall);
+
+  /* the floor dissolves before its own far edge. The grid is a rectangle laid
+     under the camera, and its far side used to end on a straight cut that ran
+     across the range's foot — the one horizontal line the eye caught inside the
+     mountains. The fade follows the plane's own depth (its local Y, before the
+     rotation), so the floor goes on as far as the horizon and simply stops being
+     there, whatever the window's aspect. */
+  var gridFadeStart = { value: 84 };  // where the dissolve begins, in the plane's own depth
+  var gridFadeEnd = { value: 168 };   // where the floor is gone
+  gridMat.onBeforeCompile = function (shader) {
+    shader.uniforms.uGridFadeStart = gridFadeStart;
+    shader.uniforms.uGridFadeEnd = gridFadeEnd;
+    shader.vertexShader = shader.vertexShader
+      .replace('#include <common>', '#include <common>\nvarying float vGridFade;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvGridFade = position.y;');
+    shader.fragmentShader = shader.fragmentShader
+      .replace('#include <common>', '#include <common>\nvarying float vGridFade;\nuniform float uGridFadeStart;\nuniform float uGridFadeEnd;')
+      .replace('#include <dithering_fragment>',
+        '#include <dithering_fragment>\ngl_FragColor.a *= 1.0 - smoothstep(uGridFadeStart, uGridFadeEnd, vGridFade);');
+  };
+
+  /* ---------- the floor, and the wall at its end ----------
+     In the arcade the grid is the ground the whole game stands on, and it
+     dissolves before its own far edge. In training the floor stops at the crease
+     instead — the plane is shortened until its far edge lands exactly on the wall
+     — and the wall climbs from there, so the room has a ground and a backdrop
+     and the grid turns the corner between them. The cells keep the arcade's size
+     in both cases: the repeat follows the plane's length. */
+  function syncGrid() {
+    gridPlane.rotation.x = -Math.PI / 2;        // the floor is under the game in both modes
+    gridPlane.position.set(0, GRID_Y, 0);
+    if (trainingMode()) {
+      /* the plane's far edge is pulled onto the crease: 2 * 170 * scale = -Z */
+      var bendScale = Math.abs(GRID_BEND_Z) / (GRID_SPAN / 2);
+      gridPlane.scale.set(1, bendScale, 1);
+      gridTex.repeat.set(12, 6);                // the arcade's cells, on a floor this long
+      gridWallTex.repeat.set(12, 22);           // the very same cells, rolled up the wall
+      gridFadeStart.value = 146;                // the last few units dissolve on the crease
+      gridFadeEnd.value = 170;                  // and hand the eye to the wall's foot
+      gridWall.visible = true;
+      if (gridMat.fog !== false) { gridMat.fog = false; gridMat.needsUpdate = true; }
+    } else {
+      gridPlane.scale.set(1, 1, 1);
+      gridTex.repeat.set(12, 22);
+      gridFadeStart.value = 84;
+      gridFadeEnd.value = 168;
+      gridWall.visible = false;
+      if (gridMat.fog !== true) { gridMat.fog = true; gridMat.needsUpdate = true; }
+    }
+  }
 
   var nebulae = [];
   (function buildNebulae() {
@@ -1086,6 +1600,10 @@
       var s = new THREE.Sprite(m);
       s.position.set(d.x, d.y, d.z);
       s.scale.set(d.s, d.s, 1);
+      /* the sky glows sit under everything: drawn before the starfield, the discs
+         and the horizon range, they wash the sky without staining the mountains
+         that stand in front of them (renderOrder -1) */
+      s.renderOrder = -5;
       scene.add(s); nebulae.push(s);
     });
   })();
@@ -1102,7 +1620,10 @@
   var nightMode = false;
   function syncSky() {
     var lvl = game ? game.level : 1;
-    nightMode = !!game && lvl >= 7 && lvl <= FINAL_BOSS_LEVEL;   // rush waves + the two bosses
+    /* the training room has no sky and no mood: the waves it draws change every
+       few seconds, and the hall must not flip from sunset to night between two */
+    var bare = trainingMode();
+    nightMode = !bare && !!game && lvl >= 7 && lvl <= FINAL_BOSS_LEVEL;   // rush waves + the two bosses
 
     var bg = nightMode ? 0x02040c : 0x05010f;
     scene.background.setHex(bg);
@@ -1112,11 +1633,20 @@
     /* the day breakout waves swap the sun for the Earth: same anchor, same disc
        (the globe's radius is SKY_R, the very disc the sprites draw) */
     var dayEarth = !!game && !nightMode && isBreakoutLevel();
-    sun.visible = !nightMode && !dayEarth;
-    moon.visible = nightMode;
-    moonHalo.visible = nightMode;
-    earth.visible = dayEarth;
-    earthHalo.visible = dayEarth;
+    sun.visible = !bare && !nightMode && !dayEarth;
+    moon.visible = !bare && nightMode;
+    moonHalo.visible = !bare && nightMode;
+    earth.visible = !bare && dayEarth;
+    earthHalo.visible = !bare && dayEarth;
+
+    /* the horizon range belongs to every sky but the Earth's: it draws the
+       skyline the sun or the moon sets behind. The globe keeps its open horizon,
+       the only scene where a range would sit in front of the planet. The
+       training hall has no horizon to draw: nothing stands over the grid. */
+    mountainPlane.visible = !bare && !dayEarth;
+    mountainSkirt.visible = !bare && !dayEarth;
+    mountainMat.map = nightMode ? mountainTexNight : mountainTexDay;
+    mountainSkirtMat.map = nightMode ? footTexNight : footTexDay;
 
     hemi.intensity = nightMode ? 0.40 : 0.65;
     ambient.intensity = nightMode ? 0.70 : 0.90;
@@ -1128,7 +1658,14 @@
        they only drift in from the rush waves on (7-12). */
     var cloudColor = nightMode ? 0x4a5a86 : 0xa79ad8;
     for (var i = 0; i < cloudBars.length; i++) cloudBars[i].material.color.setHex(cloudColor);
-    for (var ci = 0; ci < clouds.length; ci++) clouds[ci].visible = nightMode;
+    for (var ci = 0; ci < clouds.length; ci++) clouds[ci].visible = !bare && nightMode;
+
+    /* the bare room: no star, no nebula, no disc, no range — the wall is the
+       whole of the scenery */
+    stars.visible = !bare;
+    for (var ni = 0; ni < nebulae.length; ni++) nebulae[ni].visible = !bare;
+
+    syncGrid();
   }
 
   function setEmissivePulse(t) {
@@ -1136,6 +1673,8 @@
     tmpColor.setHSL(hue, 0.95, 0.55);
     gridMat.color.copy(tmpColor);
     if (nightMode) gridMat.color.multiplyScalar(0.68);
+    /* the wall is the floor's own colour: one surface, creased */
+    gridWallMat.color.copy(gridMat.color);
     starMat.color.setHSL(0.55 + Math.sin(t * 0.09) * 0.05, 0.28, 0.78);
   }
 
@@ -2537,7 +3076,7 @@
       b.mat.emissive.copy(col);
       b.mat.emissiveIntensity = 1.6;
       b.flash = 0.9;
-      game.score += 25;
+      addScore(25);
       burst(b.x, BRICK_Y, b.z, glow, 5, 3.0, 0.28);
       SFX.brickHit();
     } else {
@@ -2545,7 +3084,7 @@
       b.mesh.visible = false;
       scene.remove(b.mesh);
       b.mat.dispose();
-      game.score += 40 + 30 * (b.hpMax - 1);
+      addScore(40 + 30 * (b.hpMax - 1));
       burst(b.x, BRICK_Y, b.z, glow, 14, 5.5, 0.55);
       burst(b.x, BRICK_Y, b.z, 0xffffff, 5, 3.5, 0.34);
       SFX.brickBreak();
@@ -3244,7 +3783,7 @@
     fortress.flash = 0.5;
     fortress.punch = 1;
     game.shake = Math.max(game.shake, 0.6);
-    game.score += 600;
+    addScore(600);
     burst(x, 2.7, FORTRESS_Z + 1.0, 0xffd36b, 16, 6.5, 0.6);
     burst(x, 2.7, FORTRESS_Z + 1.0, 0xffffff, 8, 4.0, 0.35);
     SFX.bossHit();
@@ -3254,7 +3793,7 @@
       fortress.alive = false;
       if (fortress.core) fortress.core.visible = false;
       if (fortress.glow) fortress.glow.visible = false;
-      game.score += 12000;
+      addScore(12000);
       hideBossBar();
       explodeBackCrab(1.6);        // long beat: let the boss come apart
     }
@@ -3643,6 +4182,8 @@
 
   var game = {
     state: 'title',           // title | playing | paused | levelup | over | win
+    mode: 'arcade',           // arcade | training — chosen on the title screen
+    waveNo: 1,                // training only: the nth wave of the session
     score: 0, lives: 3, level: 1,
     playerX: 0, playerVX: 0,
     firing: false, fireCooldown: 0,
@@ -3657,6 +4198,27 @@
     winShown: false,       // the panel is on screen: it is shown exactly once
     winRank: 0
   };
+  /* ---------- the two ways to play ----------
+     ARCADE is the run the game has always been: eighteen waves, two bosses, the
+     wall of blocks and the fortress, every one of them scored. TRAINING is a
+     gallery: the waves worth practising come in a random order and follow one
+     another for as long as the player holds on — no bosses, no opening wave, no
+     rush opener, no wall opener, and no score at all. The room is bare: no sun,
+     no moon, no Earth, no clouds, no stars and no range, just the grid standing
+     up behind the field like the wall of a simulator. */
+  var TRAINING_POOL = [2, 3, 4, 5, 8, 9, 10, 11, 14, 15, 16, 17];
+  function trainingMode() { return !!game && game.mode === 'training'; }
+  function pickTrainingLevel(prev) {
+    var out = TRAINING_POOL[Math.floor(Math.random() * TRAINING_POOL.length)];
+    /* never the same exercise twice in a row */
+    for (var guard = 0; guard < 6 && out === prev; guard++) {
+      out = TRAINING_POOL[Math.floor(Math.random() * TRAINING_POOL.length)];
+    }
+    return out;
+  }
+  /* every point of the game goes through here: training never banks one */
+  function addScore(n) { if (!trainingMode()) game.score += n; }
+
   var hi = 0;
   try { hi = parseInt(localStorage.getItem('si3d-hi') || '0', 10) || 0; } catch (e) {}
 
@@ -3865,8 +4427,13 @@
   }
 
   function updateHUD() {
+    var train = trainingMode();
+    document.getElementById('hud').classList.toggle('no-score', train);
     document.getElementById('score').textContent = String(game.score).padStart(6, '0');
-    document.getElementById('level').textContent = String(game.level);
+    /* in the gallery the counter is the nth wave of the session, not the number
+       of a level the player did not choose */
+    document.getElementById('levelLabel').textContent = train ? 'WAVE' : 'LEVEL';
+    document.getElementById('level').textContent = String(train ? game.waveNo : game.level);
     document.getElementById('lives').textContent = '× ' + Math.max(0, game.lives);
     document.getElementById('hiScore').textContent = String(Math.max(hi, game.score)).padStart(6, '0');
     syncFireLabel();
@@ -3931,7 +4498,8 @@
      playing, never by reading this file. */
   var CHEAT_WORD = String.fromCharCode(116, 97, 105, 116, 111);
   /* the code is only *given* to the player once they have finished the run;
-     the unlock is remembered so the title screen can remind them of it */
+     the unlock is remembered so the level select stays open — the title screen
+     announces it, but never spells the word out */
   var CHEAT_KEY = 'si3d-cheat';
   var cheatUnlocked = false;
   try { cheatUnlocked = localStorage.getItem(CHEAT_KEY) === '1'; } catch (e) {}
@@ -3972,13 +4540,29 @@
     levelBtnEls.forEach(function (b, idx) { b.classList.toggle('sel', idx + 1 === cheatSel); });
   }
 
-  function openLevelSelect() {
+  /* `jingle` is the little cheat fanfare: it belongs to the word being typed, not
+     to the ARCADE door, which opens the same panel for a player who already
+     knows the code — that one gets the ordinary menu click. */
+  function openLevelSelect(jingle) {
     if (game.state !== 'title' && game.state !== 'code') return;
     cheatSel = 1;
     game.state = 'cheat';
     initAudio(); resumeAudio();
-    SFX.cheat();
+    if (jingle) SFX.cheat(); else SFX.select();
     showOverlay('cheat');
+  }
+
+  /* ---------- the arcade door ----------
+     Once the code has been found, ARCADE no longer drops the player on wave one
+     blind: it opens the level select, where 01 is that very run — the same
+     eighteen waves, picked by hand. Until then nothing changes, and the run
+     still starts on the first tap. Every road out of the title screen comes
+     through here, so the button, Enter, a tap on the panel and the `1` key all
+     lead to the same place. */
+  function startArcadeFromTitle() {
+    if (game.state !== 'title') return;
+    if (cheatUnlocked) { openLevelSelect(); return; }
+    startGame(1, 'arcade');
   }
 
   /* ---------- the door's sprite: a 16-bit poop, pixel by pixel ----------
@@ -4135,7 +4719,7 @@
     if (codeBuf === CHEAT_WORD) {
       codeBuf = '';
       codeInput.value = '';
-      openLevelSelect();
+      openLevelSelect(true);
       return false;
     }
     if (codeBuf.length === CHEAT_WORD.length) {
@@ -4215,6 +4799,7 @@
     resetBoss();
     resetFinalBoss();
     game.score = 0; game.lives = 3; game.level = 1;
+    game.mode = 'arcade'; game.waveNo = 1;
     game.playerX = 0; game.playerVX = 0;
     game.firing = false; game.fireCooldown = 0;
     game.invuln = 0; game.shake = 0; game.throwT = 1.4;
@@ -4254,7 +4839,10 @@
     ovSub.classList.remove('ov-sub-lives');
     ovCheat.classList.add('hidden');
     ovCheat.innerHTML = '';
-    var boardOn = (kind === 'title' || kind === 'over' || kind === 'win');
+    /* the local records belong to the arcade runs only: a training session that
+       ends has nothing to file and nothing to read */
+    var boardOn = (kind === 'title' || kind === 'over' || kind === 'win') &&
+      !(kind === 'over' && trainingMode());
     scoreBoard.classList.toggle('hidden', !boardOn);
     if (boardOn) renderScoreboard();
     overlay.classList.remove('hidden');
@@ -4264,13 +4852,22 @@
     if (kind === 'title') {
       ovTitle.textContent = 'FIGHT INVADERS 3D';
       ovSub.textContent = 'VINTAGE NEON EDITION';
+      /* the word itself never reaches the menu: the panel only says the door is
+         open, so a captured screen tells nothing away. The code is handed over on
+         the victory panel, to the player who finished the run. */
       if (cheatUnlocked) {
-        ovCheat.innerHTML = 'CODE <b>' + CHEAT_WORD.toUpperCase() + '</b> — LEVEL SELECT';
+        ovCheat.textContent = 'LEVEL SELECT UNLOCKED';
         ovCheat.classList.remove('hidden');
       }
-      ovText.textContent = 'PRESS ENTER OR TAP TO START';
-      ovBtn.textContent = 'START';
+      ovText.textContent = 'ENTER ARCADE · 2 TRAINING';
+      /* the two doors: ARCADE is the run as ever, TRAINING the endless gallery.
+         The primary button keeps the slot the panel has always had, so a tap
+         anywhere on the screen still starts the arcade run. */
+      ovBtn.textContent = 'ARCADE';
       ovBtn.style.display = '';
+      ovBtn2.textContent = 'TRAINING';
+      ovBtn2.classList.remove('hidden');
+      ovBtn2.style.display = '';
     } else if (kind === 'paused') {
       ovTitle.textContent = 'PAUSED';
       ovSub.textContent = '— SYSTEM STANDBY —';
@@ -4281,12 +4878,23 @@
       ovBtn2.classList.remove('hidden');
       ovBtn2.style.display = '';
     } else if (kind === 'over') {
-      ovTitle.textContent = 'GAME OVER';
-      ovSub.textContent = 'THE CRABS PREVAIL';
-      ovScore.innerHTML = 'SCORE ' + pad6(game.score) + rankMessage(rank);
-      ovText.textContent = 'PRESS ENTER OR TAP TO RETRY';
-      ovBtn.textContent = 'RETRY';
-      ovBtn.style.display = '';
+      if (trainingMode()) {
+        /* no score, no rank, no board: the panel counts the exercises done */
+        var done = Math.max(0, game.waveNo - 1);
+        ovTitle.textContent = 'TRAINING OVER';
+        ovSub.textContent = done + ' WAVE' + (done === 1 ? '' : 'S') + ' CLEARED';
+        ovScore.textContent = '';
+        ovText.textContent = 'PRESS ENTER OR TAP TO GO AGAIN';
+        ovBtn.textContent = 'RETRY';
+        ovBtn.style.display = '';
+      } else {
+        ovTitle.textContent = 'GAME OVER';
+        ovSub.textContent = 'THE CRABS PREVAIL';
+        ovScore.innerHTML = 'SCORE ' + pad6(game.score) + rankMessage(rank);
+        ovText.textContent = 'PRESS ENTER OR TAP TO RETRY';
+        ovBtn.textContent = 'RETRY';
+        ovBtn.style.display = '';
+      }
     } else if (kind === 'win') {
       ovTitle.textContent = 'VICTORY!';
       ovSub.textContent = 'THE SECTOR IS CLEAN';
@@ -4319,7 +4927,9 @@
       codeEntry.classList.remove('wrong');
       renderCodeEntry();
     } else if (kind === 'cheat') {
-      ovTitle.textContent = CHEAT_WORD.toUpperCase() + ' CODE';
+      /* the panel that follows the word must not print it either: a stream would
+         hand the code to every viewer who never earned it */
+      ovTitle.textContent = 'LEVEL SELECT';
       ovSub.textContent = '— SELECT STARTING LEVEL —';
       ovScore.innerHTML = '← → CHOOSE &nbsp;·&nbsp; ENTER LAUNCH<br><span style="color:#9db4d8">ESC — BACK TO TITLE</span>';
       ovText.textContent = '';
@@ -4367,14 +4977,22 @@
   }
 
   /* ---------- flow ---------- */
-  function startGame(startAtLevel) {
+  /* `mode` is only passed when the player picks one on the title screen; every
+     other start (retry, R, Enter on an end panel) keeps the mode of the run it
+     follows, so retrying a training session opens another training session. */
+  function startGame(startAtLevel, mode) {
     if (game.state === 'playing') return;
     initAudio();
     resumeAudio();
     stopMusic();
+    if (mode === 'arcade' || mode === 'training') game.mode = mode;
     var startLvl = clamp(Math.round(Number(startAtLevel) || 1), 1, MAX_LEVEL);
     cheatBuf = '';
     game.score = 0; game.lives = 3; game.level = startLvl;
+    game.waveNo = 1;
+    /* the training gallery opens on a wave drawn from the pool, never on a wave
+       the seed level would have picked */
+    if (trainingMode()) game.level = pickTrainingLevel(startLvl);
     game.playerX = 0; game.playerVX = 0;
     game.firing = false; game.fireCooldown = 0;
     game.invuln = 0; game.shake = 0;
@@ -4415,7 +5033,8 @@
        the same beat (a late block, a stray shot) must not read as a defeat. */
     if (finalBossDown()) { victory(); return; }
     if (game.state === 'win') return;
-    var rank = submitScore(game.score, game.level);
+    /* a training run is never a record: nothing is filed, nothing is ranked */
+    var rank = trainingMode() ? 0 : submitScore(game.score, game.level);
     game.state = 'over';
     clearCubes();
     clearBreakout();
@@ -4491,31 +5110,43 @@
   function levelClear() {
     game.state = 'levelup';
     game.levelTimer = 2.3;
+    if (trainingMode()) {
+      /* the gallery has nothing to pay: no bonus, no heart, no score — the wave
+         is simply done and the next exercise is drawn */
+      SFX.levelUp();
+      showOverlay('levelup', { text: 'WAVE ' + game.waveNo + ' CLEARED', sub: 'NEXT EXERCISE' });
+      clearBullets();
+      clearCubes();
+      clearBreakout();
+      hideBossBar();
+      updateHUD();
+      return;
+    }
     var heartsBefore = game.lives;
     if (game.level === BOSS_LEVEL) {
-      game.score += 5000;
+      addScore(5000);
       game.lives = MAX_LIVES;   // the crew is rallied up once the boss is down
       SFX.levelUp();
       showOverlay('levelup', { text: 'BOSS CRAB DESTROYED!', sub: heartsRestoredLine(heartsBefore) });
     } else if (game.level === FINAL_BOSS_LEVEL) {
-      game.score += 8000;
+      addScore(8000);
       game.lives = MAX_LIVES;   // second boss down: the crew is rallied up again
       SFX.levelUp();
       showOverlay('levelup', { text: 'PROF. CRABTNIK DESTROYED!', sub: heartsRestoredLine(heartsBefore) });
     } else if (isFortressLevel()) {
-      game.score += 3000;
+      addScore(3000);
       SFX.levelUp();
       showOverlay('levelup', { text: 'FORTRESS DOWN!', sub: 'THE SHELL IS CRACKED OPEN' });
     } else if (isRushLevel()) {
-      game.score += 400 * game.level;
+      addScore(400 * game.level);
       SFX.levelUp();
       showOverlay('levelup', { text: 'RUSH LEVEL ' + game.level + ' CLEARED!' });
     } else if (isBreakoutLevel()) {
-      game.score += 600 + 150 * game.level;
+      addScore(600 + 150 * game.level);
       SFX.levelUp();
       showOverlay('levelup', { text: 'BRICKS CLEARED!' });
     } else {
-      game.score += 250 * game.level;
+      addScore(250 * game.level);
       SFX.levelUp();
       showOverlay('levelup', { text: 'LEVEL ' + game.level + ' CLEARED!' });
     }
@@ -4529,8 +5160,15 @@
   function updateLevelup(dt) {
     game.levelTimer -= dt;
     if (game.levelTimer <= 0) {
-      game.level += 1;
-      if (game.level > MAX_LEVEL) { victory(); return; }
+      if (trainingMode()) {
+        /* the sequence has no end: the next wave is drawn, and the run only
+           stops when the player loses the last heart */
+        game.level = pickTrainingLevel(game.level);
+        game.waveNo += 1;
+      } else {
+        game.level += 1;
+        if (game.level > MAX_LEVEL) { victory(); return; }
+      }
       clearParticles();
       clearCubes();
       game.throwT = 1.3 + Math.random();
@@ -4744,7 +5382,7 @@
 
   function hitCrab(crab, cp) {
     removeCrabNow(crab);
-    game.score += ROW_POINTS[crab.row];
+    addScore(ROW_POINTS[crab.row]);
     SFX.squish();
     var cfg = CRAB_TIERS[crab.row < 3 ? 0 : 1];
     burst(cp.x, cp.y, cp.z, cfg.glow, 11, 5.5, 0.55);
@@ -5126,7 +5764,7 @@
   function hitBoss(cp) {
     boss.hp -= 1;
     boss.hitT = 0.16;
-    game.score += 20;
+    addScore(20);
     SFX.bossHit();
     burst(cp.x, cp.y, cp.z, 0xffe14f, 7, 4.5, 0.40);
     updateHUD();
@@ -5139,7 +5777,7 @@
     boss.alive = false;
     boss.hp = 0;
     boss.group.visible = false;
-    game.score += 4000;
+    addScore(4000);
     game.shake = 1.6;
     SFX.bossDeath();
     burst(bp.x, bp.y, bp.z, 0xff2fd6, 42, 13, 1.2);
@@ -5152,7 +5790,7 @@
       if (!c.alive) continue;
       var cp = c.group.position;
       burst(cp.x, cp.y, cp.z, CRAB_TIERS[c.row < 3 ? 0 : 1].glow, 9, 5, 0.5);
-      game.score += ROW_POINTS[c.row];
+      addScore(ROW_POINTS[c.row]);
       removeCrabNow(c);
     }
     hideBossBar();
@@ -5522,7 +6160,7 @@
     FINAL_BOSS.hp -= 1;
     FINAL_BOSS.hitT = 0.22;
     FINAL_BOSS.flashT = 0.20;
-    game.score += 20;
+    addScore(20);
     SFX.bossHit();
     var hit = ip || { x: cp.x, y: cp.y, z: cp.z + 1.45 };
     burst(hit.x, hit.y, hit.z, 0xff4dff, 6, 3.4, 0.30);
@@ -5538,7 +6176,7 @@
     FINAL_BOSS.defeated = true;
     FINAL_BOSS.hp = 0;
     FINAL_BOSS.group.visible = false;
-    game.score += 8000;
+    addScore(8000);
     game.shake = 1.7;
     SFX.bossDeath();
     burst(p.x, p.y, p.z, 0xff4dff, 44, 13, 1.2);
@@ -5551,7 +6189,7 @@
       if (!c.alive) continue;
       var cp = c.group.position;
       burst(cp.x, cp.y, cp.z, 0xff4dff, 9, 5, 0.5);
-      game.score += ROW_POINTS[c.row];
+      addScore(ROW_POINTS[c.row]);
       removeCrabNow(c);
     }
     hideBossBar();
@@ -5644,7 +6282,17 @@
 
     // scrolling retro grid + hue cycle
     gridTex.offset.y = (t * 0.42) % 1;
-    gridMat.opacity = (nightMode ? 0.44 : 0.62) + Math.sin(t * 1.4) * 0.12;
+    /* the wall scrolls at the floor's pace and in step with it: the two grids
+       then travel as one, the pattern turning the crease without a seam */
+    if (gridWall.visible) gridWallTex.offset.y = gridTex.offset.y;
+    /* the hall's backdrop stands behind the field, so it breathes far quieter
+       than the floor it folds out of: never competing with the crabs */
+    if (trainingMode()) {
+      gridMat.opacity = 0.58 + Math.sin(t * 1.4) * 0.10;
+      gridWallMat.opacity = 0.26 + Math.sin(t * 1.4) * 0.05;
+    } else {
+      gridMat.opacity = (nightMode ? 0.44 : 0.62) + Math.sin(t * 1.4) * 0.12;
+    }
 
     // sun pulse by day, moon glow by night
     var sunPulse = 1 + Math.sin(t * 0.8) * 0.035;
@@ -5774,7 +6422,7 @@
         cheatBuf = '';
       } else if (e.key && e.key.length === 1 && /[a-z]/i.test(e.key)) {
         cheatBuf = (cheatBuf + e.key.toLowerCase()).slice(-CHEAT_WORD.length);
-        if (cheatBuf === CHEAT_WORD) { cheatBuf = ''; openLevelSelect(); return; }
+        if (cheatBuf === CHEAT_WORD) { cheatBuf = ''; openLevelSelect(true); return; }
       }
     }
 
@@ -5802,11 +6450,19 @@
       return;
     }
 
+    /* title screen: 1 (or Enter) is the arcade run, 2 the training gallery.
+       Digits, because a letter here is already the cheat word's business. */
+    if (game.state === 'title') {
+      if (code === 'Digit2' || code === 'Numpad2') { startGame(1, 'training'); return; }
+      if (code === 'Digit1' || code === 'Numpad1') { startArcadeFromTitle(); return; }
+    }
+
     /* pause menu — ESC leaves the run and goes back to the main menu */
     if (game.state === 'paused' && code === 'Escape') { quitToTitle(); return; }
 
     if (code === 'Enter' || code === 'Space') {
-      if (canLeaveEndScreen()) startGame();
+      if (game.state === 'title') startArcadeFromTitle();
+      else if (canLeaveEndScreen()) startGame();
     }
     if (code === 'KeyP') togglePause();
     if (code === 'KeyM') toggleMute();
@@ -5863,7 +6519,10 @@
   root.addEventListener('pointercancel', endPointer);
 
   overlay.addEventListener('click', function () {
-    if (canLeaveEndScreen()) startGame();
+    /* a tap anywhere on the title is the ARCADE button: the same door, with the
+       same detour through the level select once the code is known */
+    if (game.state === 'title') startArcadeFromTitle();
+    else if (canLeaveEndScreen()) startGame();
     else if (game.state === 'paused') togglePause();
     /* the code screen: a tap brings the field (and a phone's keyboard) back;
        the BACK button is the way out for a touch player with no ESC key */
@@ -5876,6 +6535,8 @@
     /* the code screen reuses the secondary slot: it is the touch player's
        way out of a screen that otherwise only answers to a keyboard */
     if (game.state === 'code') { SFX.select(); backToTitle(); return; }
+    /* ...and the title screen makes it the second door: the gallery */
+    if (game.state === 'title') { SFX.select(); startGame(1, 'training'); return; }
     quitToTitle();
   });
 
@@ -5960,6 +6621,12 @@
   /* the very first title screen is painted by hand here, never through
      showOverlay(), so its door to the cheat has to be opened by hand too */
   ovCheatBtn.classList.add('show');
+  /* a returning player keeps the level select; the first title screen says so
+     without naming the word, exactly as showOverlay('title') does */
+  if (cheatUnlocked) {
+    ovCheat.textContent = 'LEVEL SELECT UNLOCKED';
+    ovCheat.classList.remove('hidden');
+  }
   // hint text for touch devices
   if (window.matchMedia && window.matchMedia('(pointer:coarse)').matches) {
     ovHint.textContent = 'DRAG TO MOVE · FIRE BUTTON TO SHOOT';
