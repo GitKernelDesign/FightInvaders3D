@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  Fight Invaders 3D v1.4.0 — vintage neon arcade in a single HTML file
+  Fight Invaders 3D v1.5.0 — vintage neon arcade in a single HTML file
   Copyright (C) 2026 GitKernelDesign
 
   This program is free software: you can redistribute it and/or modify it under
@@ -16,7 +16,7 @@
      do not know the key ignore it; those are covered by the visual-viewport
      measurement in syncCodeKeyboard(). -->
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content" />
-<meta name="version" content="1.4.0" />
+<meta name="version" content="1.5.0" />
 <meta name="description" content="Fight Invaders 3D — a vintage retro arcade game in a single HTML file. Procedural 3D, synthwave aesthetics, synthesized chiptune music and SFX." />
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB3aWR0aD0iMjQiIGhlaWdodD0iMjQiIHZpZXdCb3g9IjAgMCAyNCAyNCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImxpbmVhci1ncmFkaWVudC0xIiB4MT0iMTIuODYzIiB5MT0iOC4yNzEiIHgyPSIxMi44NjMiIHkyPSIxNy4xMDEiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KICAgICAgPHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjYjFhMDc0Ii8+CiAgICAgIDxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzdkNDM1ZSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHRpdGxlPmZpZ2h0SW52YWRlcnMzRC5zdmc8L3RpdGxlPgogIDxnIGlkPSJMYXllcl8xIiBkYXRhLW5hbWU9IkxheWVyIDEiPgogICAgPHBhdGggZD0iTTUgMCBMMTkgMCBDMjEuNzYxIDAgMjQgMi4yMzkgMjQgNSBMMjQgMTkgQzI0IDIxLjc2MSAyMS43NjEgMjQgMTkgMjQgTDUgMjQgQzIuMjM5IDI0IDAgMjEuNzYxIDAgMTkgTDAgNSBDMCAyLjIzOSAyLjIzOSAwIDUgMCBaIiBmaWxsPSIjMGQwZTIyIi8+CiAgICA8cGF0aCBkPSJNMy40OTcgMTMuNDY1IEMyLjUxMSA4LjMzOSA2LjIxNiAzLjIyIDEyIDMuMjIgQzE3Ljc4NCAzLjIyIDIxLjQ4OSA4LjMzOSAyMC41MDMgMTMuNDY1IFogTTMuODI0IDE0LjY4NCBDMy43MjMgMTQuMzkzIDMuNjM2IDE0LjA5NCAzLjU2NCAxMy43ODUgTDIwLjQzNiAxMy43ODUgQzIwLjM2NCAxNC4wOTQgMjAuMjc3IDE0LjM5MyAyMC4xNzYgMTQuNjg0IFogTTQuNjc5IDE2LjQ1IEM0LjQ3IDE2LjEyMSA0LjI4MSAxNS43NzQgNC4xMTYgMTUuNDEgTDE5Ljg4NCAxNS40MSBDMTkuNzE5IDE1Ljc3NCAxOS41MyAxNi4xMjEgMTkuMzIxIDE2LjQ1IFogTTYuMDk4IDE4LjE1MyBDNS43OTggMTcuODc0IDUuNTE1IDE3LjU3MyA1LjI1NCAxNy4yNSBMMTguNzQ2IDE3LjI1IEMxOC40ODUgMTcuNTczIDE4LjIwMiAxNy44NzQgMTcuOTAyIDE4LjE1MyBaIE04LjYzMyAxOS43ODkgQzguMDYxIDE5LjU0OCA3LjUxNiAxOS4yNDUgNy4wMDkgMTguODg5IEwxNi45OTEgMTguODg5IEMxNi40ODQgMTkuMjQ1IDE1LjkzOSAxOS41NDggMTUuMzY3IDE5Ljc4OSBaIiBmaWxsPSJ1cmwoI2xpbmVhci1ncmFkaWVudC0xKSIvPgogICAgPGc+CiAgICAgIDxwYXRoIGQ9Ik05Ljc0IDEwLjgwOSBMMTQuMjYgMTAuODA5IEMxNC4zOCAxMC44MDkgMTQuNDc4IDEwLjkwNyAxNC40NzggMTEuMDI3IEwxNC40NzggMTIuNzcyIEMxNC40NzggMTIuODkyIDE0LjM4IDEyLjk5IDE0LjI2IDEyLjk5IEw5Ljc0IDEyLjk5IEM5LjYyIDEyLjk5IDkuNTIyIDEyLjg5MiA5LjUyMiAxMi43NzIgTDkuNTIyIDExLjAyNyBDOS41MjIgMTAuOTA3IDkuNjIgMTAuODA5IDkuNzQgMTAuODA5IFoiIGZpbGw9IiMwZDBlMjIiLz4KICAgICAgPHBhdGggZD0iTTExLjc4MSA3LjMyIEwxMi4yMTkgNy4zMiBDMTIuMjY2IDcuMzIgMTIuMzA0IDcuMzU4IDEyLjMwNCA3LjQwNSBMMTIuMzA0IDExLjMyIEMxMi4zMDQgMTEuMzY3IDEyLjI2NiAxMS40MDUgMTIuMjE5IDExLjQwNSBMMTEuNzgxIDExLjQwNSBDMTEuNzM0IDExLjQwNSAxMS42OTYgMTEuMzY3IDExLjY5NiAxMS4zMiBMMTEuNjk2IDcuNDA1IEMxMS42OTYgNy4zNTggMTEuNzM0IDcuMzIgMTEuNzgxIDcuMzIgWiIgZmlsbD0iIzBkMGUyMiIvPgogICAgICA8cGF0aCBkPSJNMTAuOTAyIDkuMzYzIEwxMy4wOTggOS4zNjMgQzEzLjE5NiA5LjM2MyAxMy4yNzUgOS40NDIgMTMuMjc1IDkuNTM5IEwxMy4yNzUgMTEuNzIzIEMxMy4yNzUgMTEuODIgMTMuMTk2IDExLjkgMTMuMDk4IDExLjkgTDEwLjkwMiAxMS45IEMxMC44MDQgMTEuOSAxMC43MjUgMTEuODIgMTAuNzI1IDExLjcyMyBMMTAuNzI1IDkuNTM5IEMxMC43MjUgOS40NDIgMTAuODA0IDkuMzYzIDEwLjkwMiA5LjM2MyBaIiBmaWxsPSIjMGQwZTIyIi8+CiAgICAgIDxwYXRoIGQ9Ik00LjQ2MSAxMiBMMTkuNTM5IDEyIEMxOS41ODMgMTIgMTkuNjE4IDEyLjAzNiAxOS42MTggMTIuMDc5IEwxOS42MTggMTIuNTA4IEMxOS42MTggMTIuNTUxIDE5LjU4MyAxMi41ODcgMTkuNTM5IDEyLjU4NyBMNC40NjEgMTIuNTg3IEM0LjQxNyAxMi41ODcgNC4zODIgMTIuNTUxIDQuMzgyIDEyLjUwOCBMNC4zODIgMTIuMDc5IEM0LjM4MiAxMi4wMzYgNC40MTcgMTIgNC40NjEgMTIgWiIgZmlsbD0iIzBkMGUyMiIvPgogICAgICA8cGF0aCBkPSJNNy45NDggMTEuMTY3IEwxNi4wNTIgMTEuMTY3IEMxNi4wNzYgMTEuMTY3IDE2LjA5NCAxMS4xODYgMTYuMDk0IDExLjIwOSBMMTYuMDk0IDExLjQ0IEMxNi4wOTQgMTEuNDYzIDE2LjA3NiAxMS40ODIgMTYuMDUyIDExLjQ4MiBMNy45NDggMTEuNDgyIEM3LjkyNCAxMS40ODIgNy45MDYgMTEuNDYzIDcuOTA2IDExLjQ0IEw3LjkwNiAxMS4yMDkgQzcuOTA2IDExLjE4NiA3LjkyNCAxMS4xNjcgNy45NDggMTEuMTY3IFoiIGZpbGw9IiMwZDBlMjIiLz4KICAgIDwvZz4KICA8L2c+Cjwvc3ZnPgo=" />
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; media-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'" />
@@ -270,6 +270,8 @@
     box-shadow:0 0 14px rgba(125,249,255,.3), inset 0 0 10px rgba(125,249,255,.12);
   }
   .ov-btn-alt:hover { filter:brightness(1.25); }
+  /* the earned door — LEVELS, in the pink of the bosses that open it */
+  .ov-btn-gate { color:#ff9de6; border-color:rgba(255,47,214,.6); }
 
   /* ---------- local scoreboard (localStorage) ---------- */
   .score-board { width:100%; border-collapse:collapse; margin:0 0 18px;
@@ -300,9 +302,12 @@
   .ov-cheat b { color:#fff; letter-spacing:.26em; animation:cheatBlink 1.5s ease-in-out infinite; }
   @keyframes cheatBlink { 0%,100% { opacity:1; text-shadow:0 0 14px #fff; } 50% { opacity:.45; text-shadow:none; } }
 
-  /* ---------- hidden cheat level select ---------- */
-  #levelPick { display:flex; flex-wrap:wrap; gap:clamp(8px,1.6vw,14px); justify-content:center; margin:18px 0 0; }
-  #levelPick.hidden { display:none; }
+  /* ---------- level panels: the hidden cheat's select, and LEVELS ---------- */
+  #levelPick, #gatePick { display:flex; flex-wrap:wrap; gap:clamp(8px,1.6vw,14px); justify-content:center; margin:18px 0 0; }
+  #levelPick.hidden, #gatePick.hidden { display:none; }
+  /* the gate buttons carry a second line: the mode the level opens */
+  .lvl-btn .lvl-note { display:block; margin-top:3px; font-size:.62em; letter-spacing:.18em; opacity:.75; }
+  .lvl-btn.sel .lvl-note { opacity:.9; }
   .lvl-btn {
     font-family:inherit; font-size:clamp(10px,2vw,14px); letter-spacing:.1em; color:var(--cyan);
     background:rgba(9,4,28,.92); border:2px solid rgba(125,249,255,.55); border-radius:10px;
@@ -402,11 +407,15 @@
       <div id="ovActions" class="ov-actions">
         <button id="ovBtn" class="ov-btn">ARCADE</button>
         <button id="ovBtn2" class="ov-btn ov-btn-alt">TRAINING</button>
+        <!-- the third door, opened by the bosses: shortcuts into the run -->
+        <button id="ovBtn3" class="ov-btn ov-btn-alt ov-btn-gate hidden">LEVELS</button>
       </div>
       <!-- hidden cheat: a word typed (or entered on the title screen) opens the level select -->
       <div id="levelPick" class="hidden"></div>
+      <!-- progression: the short cuts the two bosses have opened -->
+      <div id="gatePick" class="hidden"></div>
       <p id="ovHint" class="ov-hint"><span class="keys">← → / A·D</span> MOVE &nbsp;·&nbsp; <span class="keys">SPACE</span> FIRE &nbsp;·&nbsp; <span class="keys">P</span> PAUSE &nbsp;·&nbsp; <span class="keys">M</span> SOUND</p>
-      <p id="ovVersion" class="ov-version">v1.4.0</p>
+      <p id="ovVersion" class="ov-version">v1.5.0</p>
       <!-- hidden cheat: the poop on the title screen asks for the code -->
       <button id="ovCheatBtn" class="ov-cheat-btn" type="button"
         title="Cheat code" aria-label="Cheat code — enter the code">
@@ -4181,8 +4190,9 @@
   var ROW_SIZES = [0.80, 0.92, 1.02, 1.14];
 
   var game = {
-    state: 'title',           // title | playing | paused | levelup | over | win
+    state: 'title',           // title | code | cheat | levels | playing | paused | levelup | over | win
     mode: 'arcade',           // arcade | training — chosen on the title screen
+    shortcut: false,          // opened from LEVELS: starts deep, ends without the code
     waveNo: 1,                // training only: the nth wave of the session
     score: 0, lives: 3, level: 1,
     playerX: 0, playerVX: 0,
@@ -4449,6 +4459,7 @@
   var ovText = document.getElementById('ovText');
   var ovBtn = document.getElementById('ovBtn');
   var ovBtn2 = document.getElementById('ovBtn2');
+  var ovBtn3 = document.getElementById('ovBtn3');
   var ovHint = document.getElementById('ovHint');
   var ovCheat = document.getElementById('ovCheat');
   var ovCheatBtn = document.getElementById('ovCheatBtn');
@@ -4563,6 +4574,117 @@
     if (game.state !== 'title') return;
     if (cheatUnlocked) { openLevelSelect(); return; }
     startGame(1, 'arcade');
+  }
+
+  /* ---------- LEVELS — the shortcuts the bosses hand over ----------
+     Two doors open from the inside of the run, and only from there: the crab of
+     level 6 opens the rush at level 7, Prof. Crabtnik of level 12 opens the wall
+     at level 13. The menu that lists them appears on the title screen the moment
+     the first boss goes down, and a shortcut appears in it the moment its boss
+     does — no word to find, nothing to type.
+
+     A run opened here is a *shortcut*: it is played, scored and ranked like any
+     other, but it starts past the waves it skipped, so it never earns the cheat
+     code — that one belongs to the eighteen waves fought from level 1. Its
+     victory panel says so, and hands over nothing. The word typed on the title
+     screen is the other road: its level select opens the whole run by hand and
+     still ends on the full victory, code included. */
+  var GATE_KEYS = ['si3d-gate-1', 'si3d-gate-2'];
+  var gates = [false, false];          // [0] level 07 earned, [1] level 13 earned
+  try {
+    gates[0] = localStorage.getItem(GATE_KEYS[0]) === '1';
+    gates[1] = localStorage.getItem(GATE_KEYS[1]) === '1';
+  } catch (e) {}
+  /* level 13 is only ever reached through a run that has beaten the first boss:
+     a stored second gate implies the first one, whatever localStorage says */
+  if (gates[1]) gates[0] = true;
+
+  function gatesOpen() { return gates[0] || gates[1]; }
+
+  /* the entries of the panel, in the order the player earns them */
+  function gateEntries() {
+    var list = [];
+    if (gates[0]) list.push({ level: BOSS_LEVEL + 1, label: '07', note: 'RUSH' });
+    if (gates[1]) list.push({ level: FINAL_BOSS_LEVEL + 1, label: '13', note: 'WALL' });
+    return list;
+  }
+
+  /* `which` is 1 for the first boss, 2 for the second. Returns true when the
+     unlock is news, so the level-clear banner can announce it once. */
+  function unlockGate(which) {
+    var i = which === 2 ? 1 : 0;
+    if (gates[i]) return false;
+    gates[i] = true;
+    if (i === 1) gates[0] = true;
+    try { localStorage.setItem(GATE_KEYS[i], '1'); } catch (e) {}
+    refreshTitleGates();
+    return true;
+  }
+
+  /* the title screen offers LEVELS only once a shortcut exists */
+  function refreshTitleGates() {
+    var open = gatesOpen();
+    ovBtn3.classList.toggle('hidden', !open);
+    ovBtn3.style.display = open ? '' : 'none';
+    if (game.state === 'title') {
+      ovText.textContent = open ? 'ENTER ARCADE · 2 TRAINING · 3 LEVELS'
+        : 'ENTER ARCADE · 2 TRAINING';
+    }
+  }
+
+  var gatePick = document.getElementById('gatePick');
+  var gateBtnEls = [], gateEntriesNow = [], gateSel = 0;
+
+  function buildGateButtons() {
+    while (gatePick.firstChild) gatePick.removeChild(gatePick.firstChild);
+    gateBtnEls = [];
+    gateEntriesNow = gateEntries();
+    gateSel = clamp(gateSel, 0, Math.max(0, gateEntriesNow.length - 1));
+    function addBtn(label, cls, note, onClick) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'lvl-btn' + (cls ? ' ' + cls : '');
+      b.textContent = label;
+      if (note) {
+        var s = document.createElement('span');
+        s.className = 'lvl-note';
+        s.textContent = note;
+        b.appendChild(s);
+      }
+      b.addEventListener('click', function (e) { e.stopPropagation(); onClick(); });
+      gatePick.appendChild(b);
+      return b;
+    }
+    for (var i = 0; i < gateEntriesNow.length; i++) {
+      (function (idx) {
+        var g = gateEntriesNow[idx];
+        var b = addBtn(g.label, '', g.note, function () { launchGate(idx); });
+        b.setAttribute('aria-label', 'Start at level ' + g.level + ' — ' + g.note);
+        gateBtnEls.push(b);
+      })(i);
+    }
+    addBtn('BACK', 'lvl-back', '', function () { backToTitle(); });
+  }
+
+  function syncGateSel() {
+    gateBtnEls.forEach(function (b, idx) { b.classList.toggle('sel', idx === gateSel); });
+  }
+
+  function launchGate(idx) {
+    var g = gateEntriesNow[idx];
+    if (!g) return;
+    /* the third argument is what marks the run: a shortcut, never a full run */
+    startGame(g.level, 'arcade', true);
+  }
+
+  function openLevels() {
+    if (game.state !== 'title' || !gatesOpen()) return;
+    gateSel = 0;
+    buildGateButtons();
+    game.state = 'levels';
+    initAudio(); resumeAudio();
+    SFX.select();
+    showOverlay('levels');
   }
 
   /* ---------- the door's sprite: a 16-bit poop, pixel by pixel ----------
@@ -4800,6 +4922,7 @@
     resetFinalBoss();
     game.score = 0; game.lives = 3; game.level = 1;
     game.mode = 'arcade'; game.waveNo = 1;
+    game.shortcut = false;
     game.playerX = 0; game.playerVX = 0;
     game.firing = false; game.fireCooldown = 0;
     game.invuln = 0; game.shake = 0; game.throwT = 1.4;
@@ -4827,8 +4950,11 @@
     ovBtn.style.display = '';
     ovBtn2.classList.add('hidden');
     ovBtn2.style.display = 'none';
+    ovBtn3.classList.add('hidden');
+    ovBtn3.style.display = 'none';
     ovHint.style.display = '';
     levelPick.classList.add('hidden');
+    gatePick.classList.add('hidden');
     codeEntry.classList.add('hidden');
     codeEntry.classList.remove('wrong');
     /* leaving the code screen must drop the field, or a phone keeps its
@@ -4862,12 +4988,15 @@
       ovText.textContent = 'ENTER ARCADE · 2 TRAINING';
       /* the two doors: ARCADE is the run as ever, TRAINING the endless gallery.
          The primary button keeps the slot the panel has always had, so a tap
-         anywhere on the screen still starts the arcade run. */
+         anywhere on the screen still starts the arcade run. LEVELS joins them
+         once a boss has opened a shortcut — it never appears before that; it
+         also rewrites the line above when it does. */
       ovBtn.textContent = 'ARCADE';
       ovBtn.style.display = '';
       ovBtn2.textContent = 'TRAINING';
       ovBtn2.classList.remove('hidden');
       ovBtn2.style.display = '';
+      refreshTitleGates();
     } else if (kind === 'paused') {
       ovTitle.textContent = 'PAUSED';
       ovSub.textContent = '— SYSTEM STANDBY —';
@@ -4896,17 +5025,33 @@
         ovBtn.style.display = '';
       }
     } else if (kind === 'win') {
-      ovTitle.textContent = 'VICTORY!';
-      ovSub.textContent = 'THE SECTOR IS CLEAN';
-      if (cheatUnlocked) {
-        ovCheat.innerHTML = 'CHEAT UNLOCKED — TYPE <b>' + CHEAT_WORD.toUpperCase() +
-          '</b><br>ON THE TITLE SCREEN';
+      if (game.shortcut) {
+        /* the shortcut's own ending. The sector is clean, the run is scored and
+           ranked, but the player started past the waves they skipped: the code
+           is not theirs to take, and the panel says exactly why instead of
+           faking a reward. FULL RUN restarts at level 1, code included again. */
+        ovTitle.textContent = 'SECTOR CLEAN';
+        ovSub.textContent = '— SHORTCUT RUN —';
+        ovCheat.innerHTML = 'NO CHEAT CODE ON A SHORTCUT<br>' +
+          '<span style="color:#9db4d8">FIGHT ALL EIGHTEEN WAVES FROM LEVEL 1</span>';
         ovCheat.classList.remove('hidden');
+        ovScore.innerHTML = 'FINAL SCORE ' + pad6(game.score) + rankMessage(rank);
+        ovText.textContent = 'PRESS ENTER OR TAP FOR THE FULL RUN';
+        ovBtn.textContent = 'FULL RUN';
+        ovBtn.style.display = '';
+      } else {
+        ovTitle.textContent = 'VICTORY!';
+        ovSub.textContent = 'THE SECTOR IS CLEAN';
+        if (cheatUnlocked) {
+          ovCheat.innerHTML = 'CHEAT UNLOCKED — TYPE <b>' + CHEAT_WORD.toUpperCase() +
+            '</b><br>ON THE TITLE SCREEN';
+          ovCheat.classList.remove('hidden');
+        }
+        ovScore.innerHTML = 'FINAL SCORE ' + pad6(game.score) + rankMessage(rank);
+        ovText.textContent = 'PRESS ENTER OR TAP TO PLAY AGAIN';
+        ovBtn.textContent = 'PLAY AGAIN';
+        ovBtn.style.display = '';
       }
-      ovScore.innerHTML = 'FINAL SCORE ' + pad6(game.score) + rankMessage(rank);
-      ovText.textContent = 'PRESS ENTER OR TAP TO PLAY AGAIN';
-      ovBtn.textContent = 'PLAY AGAIN';
-      ovBtn.style.display = '';
     } else if (kind === 'code') {
       /* the headline must not spell the word out: the sockets are the only
          place it appears, once the player has typed it */
@@ -4937,6 +5082,18 @@
       ovHint.style.display = 'none';
       levelPick.classList.remove('hidden');
       syncLevelSel();
+    } else if (kind === 'levels') {
+      /* the earned menu: only the shortcuts the bosses have opened, with a plain
+         warning that this shorter road pays no code */
+      ovTitle.textContent = 'LEVELS';
+      ovSub.textContent = '— SHORTCUT RUNS —';
+      ovScore.innerHTML = '← → CHOOSE &nbsp;·&nbsp; ENTER LAUNCH<br>' +
+        '<span style="color:#9db4d8">A SHORTCUT NEVER EARNS THE CHEAT CODE</span>';
+      ovText.textContent = '';
+      ovBtn.style.display = 'none';
+      ovHint.style.display = 'none';
+      gatePick.classList.remove('hidden');
+      syncGateSel();
     } else if (kind === 'levelup') {
       ovTitle.textContent = data.text || 'LEVEL CLEARED!';
       ovSub.textContent = data.sub || '';
@@ -4979,13 +5136,18 @@
   /* ---------- flow ---------- */
   /* `mode` is only passed when the player picks one on the title screen; every
      other start (retry, R, Enter on an end panel) keeps the mode of the run it
-     follows, so retrying a training session opens another training session. */
-  function startGame(startAtLevel, mode) {
+     follows, so retrying a training session opens another training session.
+     `shortcut` is the LEVELS menu's mark and nothing else's: a run opened there
+     starts past the waves it skipped, and its victory hands over no code. Every
+     other start — the arcade door, the gallery, a retry, the typed word's level
+     select — is a full run. */
+  function startGame(startAtLevel, mode, shortcut) {
     if (game.state === 'playing') return;
     initAudio();
     resumeAudio();
     stopMusic();
     if (mode === 'arcade' || mode === 'training') game.mode = mode;
+    game.shortcut = !!shortcut;
     var startLvl = clamp(Math.round(Number(startAtLevel) || 1), 1, MAX_LEVEL);
     cheatBuf = '';
     game.score = 0; game.lives = 3; game.level = startLvl;
@@ -5058,16 +5220,22 @@
     stopMusic();
     SFX.victory();
 
-    /* the run is over: the cheat code is earned, the sky opens, and the score
-       panel only comes in after the show — the reward is the fireworks and the
-       word itself, not a form */
-    unlockCheat();
+    /* the run is over. A full run — all eighteen waves from level 1 — earns the
+       cheat code: the sky opens, and the score panel only comes in after the
+       show, the reward being the fireworks and the word itself, not a form. A
+       shortcut run has skipped the waves that pay for it: same fireworks, its
+       own panel, and nothing handed over. */
+    if (!game.shortcut) unlockCheat();
     game.winRank = rank;
     game.winShown = false;
     game.winDelay = 3.4;                       // the show, in game seconds
     game.winUntil = Date.now() + 5200;         // the show, in wall-clock seconds
     startFireworks();
-    showOverlay('levelup', { text: 'VICTORY!', sub: 'THE SECTOR IS CLEAN' });
+    if (game.shortcut) {
+      showOverlay('levelup', { text: 'SECTOR CLEAN', sub: 'SHORTCUT RUN COMPLETE' });
+    } else {
+      showOverlay('levelup', { text: 'VICTORY!', sub: 'THE SECTOR IS CLEAN' });
+    }
     overlay.classList.add('celebrate');
   }
 
@@ -5127,12 +5295,25 @@
       addScore(5000);
       game.lives = MAX_LIVES;   // the crew is rallied up once the boss is down
       SFX.levelUp();
-      showOverlay('levelup', { text: 'BOSS CRAB DESTROYED!', sub: heartsRestoredLine(heartsBefore) });
+      /* the first boss opens the rush: LEVELS appears on the title screen, and
+         the banner says so once — a returning player is not told again */
+      var openedRush = unlockGate(1);
+      showOverlay('levelup', {
+        text: 'BOSS CRAB DESTROYED!',
+        sub: (openedRush ? 'LEVEL ' + (BOSS_LEVEL + 1) + ' UNLOCKED · ' : '') +
+          heartsRestoredLine(heartsBefore)
+      });
     } else if (game.level === FINAL_BOSS_LEVEL) {
       addScore(8000);
       game.lives = MAX_LIVES;   // second boss down: the crew is rallied up again
       SFX.levelUp();
-      showOverlay('levelup', { text: 'PROF. CRABTNIK DESTROYED!', sub: heartsRestoredLine(heartsBefore) });
+      /* the second boss opens the wall */
+      var openedWall = unlockGate(2);
+      showOverlay('levelup', {
+        text: 'PROF. CRABTNIK DESTROYED!',
+        sub: (openedWall ? 'LEVEL ' + (FINAL_BOSS_LEVEL + 1) + ' UNLOCKED · ' : '') +
+          heartsRestoredLine(heartsBefore)
+      });
     } else if (isFortressLevel()) {
       addScore(3000);
       SFX.levelUp();
@@ -6450,10 +6631,34 @@
       return;
     }
 
-    /* title screen: 1 (or Enter) is the arcade run, 2 the training gallery.
-       Digits, because a letter here is already the cheat word's business. */
+    /* the LEVELS menu: only the shortcuts already earned, arrows between them */
+    if (game.state === 'levels') {
+      var gdir = 0;
+      if (code === 'ArrowLeft' || code === 'KeyA') gdir = -1;
+      else if (code === 'ArrowRight' || code === 'KeyD') gdir = 1;
+      if (gdir) {
+        var many = gateEntriesNow.length;
+        if (many > 1) {
+          gateSel = (gateSel + gdir + many) % many;
+          syncGateSel();
+          SFX.select();
+        }
+        return;
+      }
+      if (code === 'Enter' || code === 'NumpadEnter' || code === 'Space') { launchGate(gateSel); return; }
+      if (code === 'Escape') { backToTitle(); return; }
+      if (code === 'KeyM') { toggleMute(); return; }
+      var gateNum = /^(?:Digit|Numpad)([12])$/.exec(code);
+      if (gateNum) { launchGate(parseInt(gateNum[1], 10) - 1); return; }
+      return;
+    }
+
+    /* title screen: 1 (or Enter) is the arcade run, 2 the training gallery,
+       3 the shortcuts the bosses have opened. Digits, because a letter here is
+       already the cheat word's business. */
     if (game.state === 'title') {
       if (code === 'Digit2' || code === 'Numpad2') { startGame(1, 'training'); return; }
+      if (code === 'Digit3' || code === 'Numpad3') { openLevels(); return; }
       if (code === 'Digit1' || code === 'Numpad1') { startArcadeFromTitle(); return; }
     }
 
@@ -6549,6 +6754,14 @@
     focusCodeInput();
   });
 
+  /* the third door: the shortcuts the two bosses opened. It only ever exists on
+     the title screen, and its click must not bubble up to the panel's own
+     "start the arcade" tap. */
+  ovBtn3.addEventListener('click', function (e) {
+    e.stopPropagation();
+    if (game.state === 'title') openLevels();
+  });
+
   /* the title screen's secret door — a tap on the overlay starts the game,
      this one must not: it opens the code screen, where the word is typed.
      The screen is also opened on pointerup, before the click: a phone decides
@@ -6627,6 +6840,9 @@
     ovCheat.textContent = 'LEVEL SELECT UNLOCKED';
     ovCheat.classList.remove('hidden');
   }
+  /* ...and a returning player who has beaten a boss keeps LEVELS, painted here
+     by the same helper showOverlay('title') calls */
+  refreshTitleGates();
   // hint text for touch devices
   if (window.matchMedia && window.matchMedia('(pointer:coarse)').matches) {
     ovHint.textContent = 'DRAG TO MOVE · FIRE BUTTON TO SHOOT';
@@ -6649,7 +6865,8 @@
     } else if (game.state === 'levelup') {
       updateLevelup(dt);
       updateCrabs(dt, t);
-    } else if (game.state === 'title' || game.state === 'code' || game.state === 'cheat') {
+    } else if (game.state === 'title' || game.state === 'code' ||
+               game.state === 'cheat' || game.state === 'levels') {
       updateCrabs(dt, t);
     }
 

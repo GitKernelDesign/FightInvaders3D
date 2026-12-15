@@ -5,7 +5,7 @@
 
 > **English** · [Français](#français)
 
-**Version 1.4.0** · A retro 3D arcade game in **a single HTML file**, 100% offline.
+**Version 1.5.0** · A retro 3D arcade game in **a single HTML file**, 100% offline.
 
 Fight Invaders 3D revisits the *Space Invaders* classic with a neon synthwave look: procedural 3D
 rendering, chiptune music and sound effects synthesised on the fly — no network request, no server,
@@ -33,26 +33,26 @@ dependency. Three packages are published with each version.
 
 | Platform | File | Format |
 | --- | --- | --- |
-| Linux x86_64 | `FightInvaders3D-1.4.0-x86_64.AppImage` | self-contained AppImage |
-| Windows x64 | `FightInvaders3D-1.4.0-Setup.exe` | installer (Start menu, desktop shortcut) |
-| Windows x64 | `FightInvaders3D-1.4.0-Portable.exe` | portable executable, no installation |
+| Linux x86_64 | `FightInvaders3D-1.5.0-x86_64.AppImage` | self-contained AppImage |
+| Windows x64 | `FightInvaders3D-1.5.0-Setup.exe` | installer (Start menu, desktop shortcut) |
+| Windows x64 | `FightInvaders3D-1.5.0-Portable.exe` | portable executable, no installation |
 
 **Linux**
 
 ```bash
-chmod +x FightInvaders3D-1.4.0-x86_64.AppImage
-./FightInvaders3D-1.4.0-x86_64.AppImage
+chmod +x FightInvaders3D-1.5.0-x86_64.AppImage
+./FightInvaders3D-1.5.0-x86_64.AppImage
 ```
 
 On a distribution without `libfuse2` (Ubuntu 22.04 and later):
 
 ```bash
-APPIMAGE_EXTRACT_AND_RUN=1 ./FightInvaders3D-1.4.0-x86_64.AppImage
+APPIMAGE_EXTRACT_AND_RUN=1 ./FightInvaders3D-1.5.0-x86_64.AppImage
 ```
 
-**Windows** — double-click `FightInvaders3D-1.4.0-Setup.exe` to install the game (an uninstaller is
+**Windows** — double-click `FightInvaders3D-1.5.0-Setup.exe` to install the game (an uninstaller is
 included, and installing needs no administrator rights), or run
-`FightInvaders3D-1.4.0-Portable.exe` straight away, without installing anything.
+`FightInvaders3D-1.5.0-Portable.exe` straight away, without installing anything.
 
 The executables are not signed: on first launch, SmartScreen may show a warning and ask for a
 confirmation.
@@ -80,6 +80,15 @@ Firefox, Edge, Safari), by double-clicking it or through `file://`.
   floor keeps the arcade's cells and runs back to a crease, where the very same grid turns **ninety
   degrees up** and becomes the wall the field plays against — one surface folded, the columns of the
   wall lining up with the floor's across the fold. The HUD reads `WAVE` instead of `LEVEL`.
+- **LEVELS, the shortcuts won from the bosses**: the title screen grows a third door the moment the
+  first boss goes down — the **Crab of level 6** opens **level 7**, the first *rush* wave, and
+  **Prof. Crabtnik of level 12** opens **level 13**, the first *breakout* wave. Both are kept in
+  `localStorage` and announced on the level-clear banner, so they are still there on the next
+  launch. A run opened from that menu is a **shortcut run**: it is played, scored and ranked like
+  any other, but it begins past the waves it skipped, so it **never earns the cheat code** — its
+  victory panel says so, and offers the full run instead. The code stays the reward of the eighteen
+  waves fought from level 1; the secret word typed on the title screen still opens the whole level
+  select, and still ends on the **full victory**, code included.
 - **Breakout waves (13 to 17)**: the fleet disappears and the ship gives way to a **drone** that
   stays on its line and acts as a **paddle**; its only weapon is an **energy ball** it launches. The
   backdrop is a **floating wall of bricks** — solid pattern, checkerboard or pyramid, hit points per
@@ -200,6 +209,18 @@ README.md
 
 ### Version
 
+`1.5.0` — the bosses now open doors. The title screen gains a third button, **LEVELS**, which
+appears the moment the first boss is beaten: the **Crab of level 6** unlocks a start at **level 7**,
+in the *rush*; **Prof. Crabtnik of level 12** unlocks a start at **level 13**, in the wall. Both are
+remembered in `localStorage`, each unlock is announced on the level-clear banner, and the button
+itself never shows before that. A run opened from that menu is a **shortcut run**: it is
+scored and ranked like any other, but it starts past the waves it skipped, so it does not earn the
+**cheat code** — its victory panel, headed `SECTOR CLEAN`, says so plainly and sends the player back
+to the full run. The code remains the reward of the eighteen waves fought from level 1, and the
+secret word typed on the title screen still opens the whole level select and still ends on the
+**full victory**. The version is also declared in `index.html`
+(`<meta name="version" content="1.5.0" />`) and shown on the title screen.
+
 `1.4.0` — two ways to play, and a new horizon. The title screen now offers **two modes**:
 **ARCADE**, the run as it has always been, and **TRAINING**, an endless gallery that draws its waves
 at random from the eighteen levels — no boss, no level 1, 7 or 13 — where nothing is scored and the
@@ -254,7 +275,7 @@ License: [GPL-3.0](https://www.gnu.org/licenses/gpl-3.0.html).
 
 > **Français** · [English](#english)
 
-**Version 1.4.0** · Un jeu d'arcade rétro en 3D, dans **un seul fichier HTML**, 100 % hors ligne.
+**Version 1.5.0** · Un jeu d'arcade rétro en 3D, dans **un seul fichier HTML**, 100 % hors ligne.
 
 Fight Invaders 3D revisite le classique *Space Invaders* avec une esthétique synthwave néon :
 rendu 3D procédural, musique chiptune et effets sonores synthétisés à la volée — sans aucune
@@ -283,26 +304,26 @@ dépendance externe. Trois paquets sont publiés à chaque version.
 
 | Plateforme | Fichier | Format |
 | --- | --- | --- |
-| Linux x86_64 | `FightInvaders3D-1.4.0-x86_64.AppImage` | AppImage autonome |
-| Windows x64 | `FightInvaders3D-1.4.0-Setup.exe` | installeur (menu Démarrer, raccourci bureau) |
-| Windows x64 | `FightInvaders3D-1.4.0-Portable.exe` | exécutable portable, sans installation |
+| Linux x86_64 | `FightInvaders3D-1.5.0-x86_64.AppImage` | AppImage autonome |
+| Windows x64 | `FightInvaders3D-1.5.0-Setup.exe` | installeur (menu Démarrer, raccourci bureau) |
+| Windows x64 | `FightInvaders3D-1.5.0-Portable.exe` | exécutable portable, sans installation |
 
 **Linux**
 
 ```bash
-chmod +x FightInvaders3D-1.4.0-x86_64.AppImage
-./FightInvaders3D-1.4.0-x86_64.AppImage
+chmod +x FightInvaders3D-1.5.0-x86_64.AppImage
+./FightInvaders3D-1.5.0-x86_64.AppImage
 ```
 
 Sur une distribution sans `libfuse2` (Ubuntu 22.04 et suivants) :
 
 ```bash
-APPIMAGE_EXTRACT_AND_RUN=1 ./FightInvaders3D-1.4.0-x86_64.AppImage
+APPIMAGE_EXTRACT_AND_RUN=1 ./FightInvaders3D-1.5.0-x86_64.AppImage
 ```
 
-**Windows** — double-cliquer sur `FightInvaders3D-1.4.0-Setup.exe` pour installer le jeu (le
+**Windows** — double-cliquer sur `FightInvaders3D-1.5.0-Setup.exe` pour installer le jeu (le
 désinstalleur est fourni, l'installation ne demande pas de droits administrateur), ou lancer
-`FightInvaders3D-1.4.0-Portable.exe` directement, sans rien installer.
+`FightInvaders3D-1.5.0-Portable.exe` directement, sans rien installer.
 
 Les exécutables ne sont pas signés : au premier lancement, SmartScreen peut afficher un
 avertissement et demander une confirmation.
@@ -331,6 +352,16 @@ avertissement et demander une confirmation.
   jusqu'à une arête, où la même grille se **relève à quatre-vingt-dix degrés** et devient le mur
   contre lequel se joue le terrain — une seule surface pliée, dont les colonnes se répondent de part
   et d'autre du pli. Le HUD affiche `WAVE` à la place de `LEVEL`.
+- **LEVELS, les raccourcis gagnés sur les boss** : l'écran titre gagne une troisième porte dès que
+  le premier boss tombe — le **crabe du niveau 6** ouvre le **niveau 7**, première vague *rush*, et
+  **le professeur Crabtnik du niveau 12** ouvre le **niveau 13**, première vague *breakout*. Les
+  deux sont conservés dans `localStorage` et annoncés sur le bandeau de fin de niveau : ils sont
+  toujours là au lancement suivant. Une partie ouverte depuis ce menu est une **partie raccourcie**
+  — elle se joue, se compte et se classe comme une autre, mais elle commence après les vagues
+  qu'elle a sautées, donc elle **ne gagne jamais le code de triche** ; son panneau de victoire le
+  dit, et propose la partie complète à la place. Le code reste la récompense des dix-huit vagues
+  jouées depuis le niveau 1 ; le mot secret tapé sur l'écran titre ouvre toujours le choix du niveau
+  de départ et se termine toujours sur la **victoire complète**, code compris.
 - **Vagues breakout (13 à 17)** : la flotte disparaît, le vaisseau cède la place à un **drone** qui
   reste sur sa ligne et sert de **palette** ; la seule arme est une **bille d'énergie** qu'il lance.
   Le décor est un **mur de briques flottant** — motif plein, damier ou pyramide, points de vie par
@@ -455,6 +486,19 @@ README.md
 ```
 
 ### Version
+
+`1.5.0` — les boss ouvrent des portes. L'écran titre gagne un troisième bouton, **LEVELS**, qui
+apparaît dès que le premier boss est battu : le **crabe du niveau 6** débloque un départ au
+**niveau 7**, dans le *rush* ; **le professeur Crabtnik du niveau 12** débloque un départ au
+**niveau 13**, dans le mur. Les deux sont mémorisés dans `localStorage`, chaque déblocage est annoncé
+sur le bandeau de fin de niveau, et le bouton n'apparaît qu'une fois l'un des deux acquis. Une
+partie ouverte depuis ce menu est une **partie raccourcie** : elle se compte et se classe comme une
+autre, mais elle commence après les vagues qu'elle a sautées, donc elle ne gagne pas le **code de
+triche** — son panneau de victoire, titré `SECTOR CLEAN`, le dit clairement et renvoie le joueur vers
+la partie complète. Le code reste la récompense des dix-huit vagues jouées depuis le niveau 1, et le
+mot secret tapé sur l'écran titre ouvre toujours tout le choix du niveau de départ et se termine
+toujours sur la **victoire complète**. La version est aussi déclarée dans `index.html`
+(`<meta name="version" content="1.5.0" />`) et affichée sur l'écran titre.
 
 `1.4.0` — deux façons de jouer, et un nouvel horizon. L'écran titre propose désormais **deux
 modes** : **ARCADE**, la partie telle qu'elle a toujours été, et **ENTRAÎNEMENT**, une galerie sans
